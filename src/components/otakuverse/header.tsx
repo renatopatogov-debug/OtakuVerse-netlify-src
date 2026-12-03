@@ -187,6 +187,66 @@ export function Header({
   const liveAnimes = liveState?.q === debouncedTerm ? liveState.animes : [];
   const liveMangas = liveState?.q === debouncedTerm ? liveState.mangas : [];
 
+  /* ----- Combobox ARIA: navegação por teclado nas sugestões (↑↓/Enter) -----
+     O input é um `combobox` cujo popup é um `listbox` (#ov-instant-results).
+     Cada sugestão é uma `option` (#ov-opt-N); Enter abre a opção ativa e
+     só cai para a busca completa quando nenhuma está selecionada.       */
+  const [activeIdx, setActiveIdx] = useState(-1);
+
+  // Popup listbox visível = dropdown aberto, termo válido e sugestões prontas
+  const listboxVisible =
+    dropdownOpen &&
+    term.trim().length >= 2 &&
+    !liveLoading &&
+    (liveAnimes.length > 0 || liveMangas.length > 0);
+
+  // Opções na ordem plana renderizada (animes primeiro, depois mangás)
+  const flatOptions = listboxVisible
+    ? [
+        ...liveAnimes.map((a) => ({ kind: "a" as const, a })),
+        ...liveMangas.map((m) => ({ kind: "m" as const, m })),
+      ]
+    : [];
+
+  useEffect(() => {
+    setActiveIdx(-1);
+  }, [debouncedTerm, dropdownOpen]);
+
+  // Mantém a opção ativa visível na lista
+  useEffect(() => {
+    if (activeIdx < 0) return;
+    document
+      .getElementById(`ov-opt-${activeIdx}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [activeIdx]);
+
+  const openSuggestion = (opt: (typeof flatOptions)[number] | undefined) => {
+    if (!opt) return;
+    addRecentSearch(term.trim());
+    setActiveIdx(-1);
+    setDropdownOpen(false);
+    inputRef.current?.blur();
+    if (opt.kind === "a") {
+      openTarget({ t: "anime-detail", cid: opt.a.upstreamCid });
+    } else {
+      openTarget({ t: "manga-detail", id: opt.m.id });
+    }
+  };
+
+  const onSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!listboxVisible || flatOptions.length === 0) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIdx((i) => Math.min(i + 1, flatOptions.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIdx((i) => Math.max(i - 1, -1));
+    } else if (e.key === "Enter" && activeIdx >= 0) {
+      e.preventDefault();
+      openSuggestion(flatOptions[activeIdx]);
+    }
+  };
+
   const active =
     current.t === "home"
       ? "home"
@@ -227,6 +287,7 @@ export function Header({
         <div className="mx-auto flex w-full max-w-7xl items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
           {canBack ? (
             <button
+              type="button"
               onClick={onBack}
               className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               aria-label="Voltar"
@@ -240,11 +301,11 @@ export function Header({
             className="flex shrink-0 items-center gap-2"
             aria-label="OtakuVerse — Início"
           >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-600 to-violet-700 shadow-md shadow-fuchsia-950/50">
+            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-grape-700 shadow-md shadow-brand-950/50">
               <Sparkles className="h-4 w-4 text-white" />
             </span>
             <span className="hidden text-lg font-extrabold tracking-tight sm:block">
-              <span className="bg-gradient-to-r from-fuchsia-400 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand-400 to-grape-400 bg-clip-text text-transparent">
                 OtakuVerse
               </span>
             </span>
@@ -290,9 +351,19 @@ export function Header({
                   setTermState({ queryKey: searchQuery, value: e.target.value });
                   setDropdownOpen(true);
                 }}
+                onKeyDown={onSearchKeyDown}
                 placeholder="Buscar animes e mangás..."
-                className="h-10 w-full rounded-lg border border-input bg-card/70 pl-9 pr-8 text-sm text-foreground placeholder:text-muted-foreground focus:border-fuchsia-500/70 focus:outline-none focus:ring-1 focus:ring-fuchsia-500/70 lg:pr-14"
+                className="h-10 w-full rounded-lg border border-input bg-card/70 pl-9 pr-8 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-500/70 focus:outline-none focus:ring-1 focus:ring-brand-500/70 lg:pr-14"
                 aria-label="Buscar animes e mangás"
+                role="combobox"
+                aria-expanded={listboxVisible}
+                aria-controls="ov-instant-results"
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  listboxVisible && activeIdx >= 0
+                    ? `ov-opt-${activeIdx}`
+                    : undefined
+                }
               />
               {term ? (
                 <button
@@ -336,7 +407,7 @@ export function Header({
                             key={r}
                             type="button"
                             onClick={() => submitSearch(r)}
-                            className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-secondary/60 px-2.5 py-1 text-xs font-medium hover:border-fuchsia-500/50 hover:text-foreground"
+                            className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-secondary/60 px-2.5 py-1 text-xs font-medium hover:border-brand-500/50 hover:text-foreground"
                           >
                             <Clock className="h-3 w-3 text-muted-foreground" />
                             {r}
@@ -346,7 +417,7 @@ export function Header({
                     </div>
                   ) : liveLoading ? (
                     <div className="flex items-center justify-center gap-2 py-6 text-xs text-muted-foreground">
-                      <Loader2 className="h-4 w-4 animate-spin text-fuchsia-400" />
+                      <Loader2 className="h-4 w-4 animate-spin text-brand-400" />
                       Buscando sugestões...
                     </div>
                   ) : liveAnimes.length === 0 && liveMangas.length === 0 ? (
@@ -357,32 +428,36 @@ export function Header({
                       <button
                         type="button"
                         onClick={() => submitSearch(term)}
-                        className="rounded-lg bg-fuchsia-600/90 px-3 py-1.5 text-xs font-semibold text-white hover:bg-fuchsia-500"
+                        className="rounded-lg bg-brand-600/90 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
                       >
                         Pesquisar em todas as fontes (Enter)
                       </button>
                     </div>
                   ) : (
                     <div className="space-y-2.5">
+                      <div
+                        role="listbox"
+                        id="ov-instant-results"
+                        aria-label="Sugestões de busca"
+                      >
                       {liveAnimes.length > 0 ? (
                         <div>
-                          <p className="mb-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">
+                          <p className="mb-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-400">
                             Animes
                           </p>
                           <div className="space-y-1">
-                            {liveAnimes.map((a) => (
+                            {liveAnimes.map((a, i) => (
                               <button
                                 key={a.id}
                                 type="button"
-                                onClick={() => {
-                                  addRecentSearch(term.trim());
-                                  setDropdownOpen(false);
-                                  openTarget({
-                                    t: "anime-detail",
-                                    cid: a.upstreamCid,
-                                  });
-                                }}
-                                className="flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80"
+                                role="option"
+                                id={`ov-opt-${i}`}
+                                aria-selected={i === activeIdx}
+                                onClick={() => openSuggestion(flatOptions[i])}
+                                className={cn(
+                                  "flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80",
+                                  i === activeIdx && "bg-secondary/80",
+                                )}
                               >
                                 <div className="h-11 w-8 shrink-0 overflow-hidden rounded border border-border/60">
                                   <Poster
@@ -408,20 +483,27 @@ export function Header({
 
                       {liveMangas.length > 0 ? (
                         <div>
-                          <p className="mb-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                          <p className="mb-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-success-400">
                             Mangás
                           </p>
                           <div className="space-y-1">
-                            {liveMangas.map((m) => (
+                            {liveMangas.map((m, i) => (
                               <button
                                 key={m.id}
                                 type="button"
-                                onClick={() => {
-                                  addRecentSearch(term.trim());
-                                  setDropdownOpen(false);
-                                  openTarget({ t: "manga-detail", id: m.id });
-                                }}
-                                className="flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80"
+                                role="option"
+                                id={`ov-opt-${liveAnimes.length + i}`}
+                                aria-selected={
+                                  liveAnimes.length + i === activeIdx
+                                }
+                                onClick={() =>
+                                  openSuggestion(flatOptions[liveAnimes.length + i])
+                                }
+                                className={cn(
+                                  "flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80",
+                                  liveAnimes.length + i === activeIdx &&
+                                    "bg-secondary/80",
+                                )}
                               >
                                 <div className="h-11 w-8 shrink-0 overflow-hidden rounded border border-border/60">
                                   <Poster
@@ -444,6 +526,7 @@ export function Header({
                           </div>
                         </div>
                       ) : null}
+                      </div>
 
                       <button
                         type="button"
@@ -467,17 +550,17 @@ export function Header({
               title={`${THEME_LABELS[theme]} (clique para alternar)`}
             >
               {theme === "light" ? (
-                <Sun className="h-5 w-5 text-amber-500" />
+                <Sun className="h-5 w-5 text-warning-500" />
               ) : (
                 <Moon
                   className={cn(
                     "h-5 w-5",
-                    theme === "amoled" && "text-fuchsia-400",
+                    theme === "amoled" && "text-brand-400",
                   )}
                 />
               )}
               {theme === "amoled" ? (
-                <span className="absolute -bottom-0.5 right-0 rounded bg-fuchsia-600 px-1 text-[7px] font-extrabold leading-tight text-white">
+                <span className="absolute -bottom-0.5 right-0 rounded bg-brand-600 px-1 text-[7px] font-extrabold leading-tight text-white">
                   OLED
                 </span>
               ) : null}
@@ -491,15 +574,15 @@ export function Header({
               className={cn(
                 "relative hidden shrink-0 rounded-lg p-2 transition-colors sm:inline-flex",
                 active === "downloads"
-                  ? "bg-secondary text-emerald-400"
-                  : "text-muted-foreground hover:bg-secondary hover:text-emerald-300",
+                  ? "bg-secondary text-success-400"
+                  : "text-muted-foreground hover:bg-secondary hover:text-success-300",
               )}
               aria-label={`Downloads offline (${dls.length})`}
               title="Downloads offline"
             >
               <DownloadIcon className="h-5 w-5" />
               {dls.length > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-bold text-white shadow">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-600 px-1 text-[9px] font-bold text-white shadow">
                   {dls.length > 99 ? "99+" : dls.length}
                 </span>
               ) : null}
@@ -513,8 +596,8 @@ export function Header({
               className={cn(
                 "relative shrink-0 rounded-lg p-2 transition-colors",
                 active === "favorites"
-                  ? "bg-secondary text-rose-400"
-                  : "text-muted-foreground hover:bg-secondary hover:text-rose-300",
+                  ? "bg-secondary text-love-400"
+                  : "text-muted-foreground hover:bg-secondary hover:text-love-300",
               )}
               aria-label={`Meus favoritos (${favs.length})`}
               title="Meus favoritos"
@@ -527,7 +610,7 @@ export function Header({
                 fill={favs.length > 0 ? "currentColor" : "none"}
               />
               {favs.length > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[9px] font-bold text-white shadow">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-love-600 px-1 text-[9px] font-bold text-white shadow">
                   {favs.length > 99 ? "99+" : favs.length}
                 </span>
               ) : null}
@@ -551,7 +634,7 @@ export function Header({
               className={cn(
                 "relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold transition-colors",
                 active === tab.key
-                  ? "text-fuchsia-400"
+                  ? "text-brand-400"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -568,7 +651,7 @@ export function Header({
               )}
               <span>{tab.label}</span>
               {tab.key === "downloads" && dls.length > 0 ? (
-                <span className="absolute right-[24%] top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-emerald-600 px-1 text-[8px] font-bold text-white">
+                <span className="absolute right-[24%] top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-success-600 px-1 text-[8px] font-bold text-white">
                   {dls.length > 9 ? "9+" : dls.length}
                 </span>
               ) : null}
