@@ -53,7 +53,7 @@ export function Poster({
     return (
       <div
         className={cn(
-          "flex items-center justify-center bg-gradient-to-br from-zinc-800 via-zinc-900 to-fuchsia-950 text-zinc-600",
+          "flex items-center justify-center bg-gradient-to-br from-secondary via-muted to-brand-950 text-muted-foreground/60",
           className,
         )}
       >
@@ -94,12 +94,12 @@ export function AudioBadges({ audioMix }: { audioMix?: string | null }) {
   return (
     <div className="flex gap-1">
       {parts.includes("DUB") && (
-        <span className="rounded bg-fuchsia-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
+        <span className="rounded bg-brand-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
           DUB
         </span>
       )}
       {parts.includes("LEG") && (
-        <span className="rounded bg-emerald-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
+        <span className="rounded bg-success-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
           LEG
         </span>
       )}
@@ -117,7 +117,7 @@ const STATUS_PT: Record<string, string> = {
 export function StatusBadge({ status }: { status?: string | null }) {
   if (!status) return null;
   return (
-    <span className="rounded bg-zinc-700/80 px-1.5 py-0.5 text-[10px] font-medium text-zinc-200">
+    <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-secondary-foreground">
       {STATUS_PT[status] ?? status}
     </span>
   );
@@ -150,7 +150,7 @@ export function AnimeCard({
       className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
       aria-label={`Ver ${anime.name}`}
     >
-      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-fuchsia-500/60 group-hover:shadow-lg group-hover:shadow-fuchsia-950/40">
+      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand-500/60 group-hover:shadow-lg group-hover:shadow-brand-950/40">
         <div className="aspect-[2/3] w-full">
           <Poster
             src={anime.posterUrl}
@@ -160,7 +160,7 @@ export function AnimeCard({
           />
         </div>
         {anime.hasNewEpisode && (
-          <span className="absolute left-1.5 top-1.5 animate-pulse rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-black">
+          <span className="absolute left-1.5 top-1.5 animate-pulse rounded bg-warning-500 px-1.5 py-0.5 text-[10px] font-bold text-black">
             NOVO EP
           </span>
         )}
@@ -168,13 +168,13 @@ export function AnimeCard({
           <AudioBadges audioMix={anime.audioMix} />
         </div>
         {score ? (
-          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-amber-400 backdrop-blur">
+          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-warning-400 backdrop-blur">
             <Star className="h-2.5 w-2.5" fill="currentColor" />
             {(score / 10).toFixed(1)}
           </span>
         ) : null}
       </div>
-      <p className="mt-2 line-clamp-2 text-sm font-medium leading-tight text-foreground group-hover:text-fuchsia-300">
+      <p className="mt-2 line-clamp-2 text-sm font-medium leading-tight text-foreground group-hover:text-brand-300">
         {anime.name}
       </p>
       {anime.year ? (
@@ -207,7 +207,7 @@ export function MangaCard({
       className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
       aria-label={`Ver ${manga.title}`}
     >
-      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-emerald-500/60 group-hover:shadow-lg group-hover:shadow-emerald-950/40">
+      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-success-500/60 group-hover:shadow-lg group-hover:shadow-success-950/40">
         <div className="aspect-[2/3] w-full">
           <Poster
             src={manga.coverUrl}
@@ -220,7 +220,7 @@ export function MangaCard({
           <StatusBadge status={manga.status} />
         </div>
       </div>
-      <p className="mt-2 line-clamp-2 text-sm font-medium leading-tight text-foreground group-hover:text-emerald-300">
+      <p className="mt-2 line-clamp-2 text-sm font-medium leading-tight text-foreground group-hover:text-success-300">
         {manga.title}
       </p>
       {manga.year ? (
@@ -245,9 +245,9 @@ export function GridSkeleton({ count = 12 }: { count?: number }) {
     <CardGrid>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="animate-pulse">
-          <div className="aspect-[2/3] w-full rounded-xl bg-zinc-800/70" />
-          <div className="mt-2 h-3.5 w-4/5 rounded bg-zinc-800/70" />
-          <div className="mt-1.5 h-3 w-1/3 rounded bg-zinc-800/50" />
+          <div className="aspect-[2/3] w-full rounded-xl bg-secondary/70" />
+          <div className="mt-2 h-3.5 w-4/5 rounded bg-secondary/70" />
+          <div className="mt-1.5 h-3 w-1/3 rounded bg-secondary/50" />
         </div>
       ))}
     </CardGrid>

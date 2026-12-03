@@ -51,6 +51,91 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* ---------- Camada A — tokens semânticos de cor ----------
+     As accent colors viviam hardcoded (fuchsia/emerald/amber/rose/
+     sky/violet em ~420 pontos). Os aliases abaixo mapeiam cada tom 1:1
+     para a paleta padrão do Tailwind v4, mantendo o visual idêntico e
+     permitindo trocar a paleta inteira (Camada B do DESIGN_BRIEF)
+     mexendo só daqui.
+
+     brand   = fuchsia  (animes, DUB, CTAs)
+     grape   = violet   (parceiro de gradiente do brand)
+     success = emerald  (mangás, LEG, downloads)
+     warning = amber    (NOVO EP, notas, trending)
+     love    = rose     (favoritos)
+     info    = sky      (chips informativos)
+
+     Enquanto a renomeação dos arquivos restantes acontece
+     (scripts/rename_tokens.py), a paleta crua (fuchsia-* etc.)
+     também pode ser sobrescrita aqui — os dois caminhos mudam
+     o tema sem tocar nos componentes.                            */
+  --color-brand-50: var(--color-fuchsia-50);
+  --color-brand-100: var(--color-fuchsia-100);
+  --color-brand-200: var(--color-fuchsia-200);
+  --color-brand-300: var(--color-fuchsia-300);
+  --color-brand-400: var(--color-fuchsia-400);
+  --color-brand-500: var(--color-fuchsia-500);
+  --color-brand-600: var(--color-fuchsia-600);
+  --color-brand-700: var(--color-fuchsia-700);
+  --color-brand-800: var(--color-fuchsia-800);
+  --color-brand-900: var(--color-fuchsia-900);
+  --color-brand-950: var(--color-fuchsia-950);
+  --color-grape-50: var(--color-violet-50);
+  --color-grape-100: var(--color-violet-100);
+  --color-grape-200: var(--color-violet-200);
+  --color-grape-300: var(--color-violet-300);
+  --color-grape-400: var(--color-violet-400);
+  --color-grape-500: var(--color-violet-500);
+  --color-grape-600: var(--color-violet-600);
+  --color-grape-700: var(--color-violet-700);
+  --color-grape-800: var(--color-violet-800);
+  --color-grape-900: var(--color-violet-900);
+  --color-grape-950: var(--color-violet-950);
+  --color-success-50: var(--color-emerald-50);
+  --color-success-100: var(--color-emerald-100);
+  --color-success-200: var(--color-emerald-200);
+  --color-success-300: var(--color-emerald-300);
+  --color-success-400: var(--color-emerald-400);
+  --color-success-500: var(--color-emerald-500);
+  --color-success-600: var(--color-emerald-600);
+  --color-success-700: var(--color-emerald-700);
+  --color-success-800: var(--color-emerald-800);
+  --color-success-900: var(--color-emerald-900);
+  --color-success-950: var(--color-emerald-950);
+  --color-warning-50: var(--color-amber-50);
+  --color-warning-100: var(--color-amber-100);
+  --color-warning-200: var(--color-amber-200);
+  --color-warning-300: var(--color-amber-300);
+  --color-warning-400: var(--color-amber-400);
+  --color-warning-500: var(--color-amber-500);
+  --color-warning-600: var(--color-amber-600);
+  --color-warning-700: var(--color-amber-700);
+  --color-warning-800: var(--color-amber-800);
+  --color-warning-900: var(--color-amber-900);
+  --color-warning-950: var(--color-amber-950);
+  --color-love-50: var(--color-rose-50);
+  --color-love-100: var(--color-rose-100);
+  --color-love-200: var(--color-rose-200);
+  --color-love-300: var(--color-rose-300);
+  --color-love-400: var(--color-rose-400);
+  --color-love-500: var(--color-rose-500);
+  --color-love-600: var(--color-rose-600);
+  --color-love-700: var(--color-rose-700);
+  --color-love-800: var(--color-rose-800);
+  --color-love-900: var(--color-rose-900);
+  --color-love-950: var(--color-rose-950);
+  --color-info-50: var(--color-sky-50);
+  --color-info-100: var(--color-sky-100);
+  --color-info-200: var(--color-sky-200);
+  --color-info-300: var(--color-sky-300);
+  --color-info-400: var(--color-sky-400);
+  --color-info-500: var(--color-sky-500);
+  --color-info-600: var(--color-sky-600);
+  --color-info-700: var(--color-sky-700);
+  --color-info-800: var(--color-sky-800);
+  --color-info-900: var(--color-sky-900);
+  --color-info-950: var(--color-sky-950);
 }
 
 :root {
