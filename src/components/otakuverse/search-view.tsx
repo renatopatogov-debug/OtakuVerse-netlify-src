@@ -35,14 +35,14 @@ export function SearchView({ q, nav }: { q: string; nav: Nav }) {
       <div>
         <h1 className="text-2xl font-bold">
           Resultados para{" "}
-          <span className="text-fuchsia-400">“{q}”</span>
+          <span className="text-brand-400">“{q}”</span>
         </h1>
       </div>
 
       {/* Animes */}
       <section>
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-          <Clapperboard className="h-5 w-5 text-fuchsia-400" />
+          <Clapperboard className="h-5 w-5 text-brand-400" />
           Animes
           {animes.data ? (
             <span className="text-sm font-normal text-muted-foreground">
@@ -82,7 +82,7 @@ export function SearchView({ q, nav }: { q: string; nav: Nav }) {
       {/* Mangás */}
       <section>
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-          <BookOpen className="h-5 w-5 text-emerald-400" />
+          <BookOpen className="h-5 w-5 text-success-400" />
           Mangás
           {mangas.data ? (
             <span className="text-sm font-normal text-muted-foreground">

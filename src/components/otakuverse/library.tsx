@@ -38,8 +38,8 @@ export function FavButton({
       className={cn(
         "group/fav inline-flex items-center gap-1.5 rounded-full border backdrop-blur transition-all duration-200 active:scale-90",
         active
-          ? "border-rose-500/60 bg-rose-950/50 text-rose-400"
-          : "border-white/20 bg-black/40 text-muted-foreground hover:border-rose-500/40 hover:text-rose-300",
+          ? "border-love-500/60 bg-love-950/50 text-love-400"
+          : "border-white/20 bg-black/40 text-muted-foreground hover:border-love-500/40 hover:text-love-300",
         size === "lg" ? "px-4 py-2 text-sm font-semibold" : "px-3 py-1.5 text-xs font-semibold",
         className,
       )}
@@ -82,8 +82,8 @@ export function AudioPrefToggle({
       <Volume2 className="mx-1 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
       {(
         [
-          { key: "leg", label: "Legendado", short: "LEG", cls: "bg-emerald-600 text-white" },
-          { key: "dub", label: "Dublado", short: "DUB", cls: "bg-fuchsia-600 text-white" },
+          { key: "leg", label: "Legendado", short: "LEG", cls: "bg-success-600 text-white" },
+          { key: "dub", label: "Dublado", short: "DUB", cls: "bg-brand-600 text-white" },
         ] as const
       ).map((opt) => (
         <button
@@ -150,14 +150,14 @@ export function ResumeChip({
     <button
       onClick={onResume}
       className={cn(
-        "resume-glow group inline-flex items-center gap-2 rounded-full border border-fuchsia-500/50 bg-gradient-to-r from-fuchsia-950/70 to-violet-950/70 px-3.5 py-1.5 text-xs font-semibold text-fuchsia-100 transition-transform hover:scale-[1.03] active:scale-95",
+        "resume-glow group inline-flex items-center gap-2 rounded-full border border-brand-500/50 bg-gradient-to-r from-brand-950/70 to-grape-950/70 px-3.5 py-1.5 text-xs font-semibold text-brand-100 transition-transform hover:scale-[1.03] active:scale-95",
         className,
       )}
       title={`Retomar de onde parou${pct != null ? ` (${pct}%)` : ""}`}
     >
       <Play className="h-3.5 w-3.5 fill-current" aria-hidden />
       Continuar {label}
-      {pct != null ? <span className="text-fuchsia-300/80">· {pct}%</span> : null}
+      {pct != null ? <span className="text-brand-300/80">· {pct}%</span> : null}
     </button>
   );
 }

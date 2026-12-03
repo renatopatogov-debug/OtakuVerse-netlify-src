@@ -56,7 +56,7 @@ export function AnimeRecs({
               aria-label={`Abrir ${title} no OtakuVerse`}
               title={`Abrir "${title}"`}
             >
-              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-fuchsia-500/60 group-hover:shadow-lg">
+              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand-500/60 group-hover:shadow-lg">
                 <Poster
                   src={m.coverImage?.large ?? m.coverImage?.extraLarge ?? null}
                   alt={title}
@@ -65,11 +65,11 @@ export function AnimeRecs({
                 />
                 {isOpening ? (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/55 backdrop-blur-[1px]">
-                    <Loader2 className="h-5 w-5 animate-spin text-fuchsia-400" />
+                    <Loader2 className="h-5 w-5 animate-spin text-brand-400" />
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 line-clamp-2 text-xs font-medium leading-tight group-hover:text-fuchsia-300">
+              <p className="mt-2 line-clamp-2 text-xs font-medium leading-tight group-hover:text-brand-300">
                 {title}
               </p>
               {m.seasonYear ? (

@@ -59,10 +59,10 @@ export function ChapterDlButton({
         className={cn(
           "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
           downloaded
-            ? "border-emerald-500/60 text-emerald-400 hover:bg-emerald-950/40"
+            ? "border-success-500/60 text-success-400 hover:bg-success-950/40"
             : failed
-              ? "border-amber-500/60 text-amber-400 hover:bg-amber-950/40"
-              : "border-border text-muted-foreground hover:border-emerald-500/60 hover:text-emerald-400",
+              ? "border-warning-500/60 text-warning-400 hover:bg-warning-950/40"
+              : "border-border text-muted-foreground hover:border-success-500/60 hover:text-success-400",
           running && "cursor-wait opacity-80",
           className,
         )}

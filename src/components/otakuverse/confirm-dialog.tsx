@@ -55,8 +55,8 @@ export function ConfirmDialog({
             className={cn(
               "rounded-lg px-4 py-2 text-xs font-bold text-white transition-colors",
               variant === "danger"
-                ? "bg-rose-600 hover:bg-rose-500"
-                : "bg-fuchsia-600 hover:bg-fuchsia-500",
+                ? "bg-love-600 hover:bg-love-500"
+                : "bg-brand-600 hover:bg-brand-500",
             )}
           >
             {confirmLabel}

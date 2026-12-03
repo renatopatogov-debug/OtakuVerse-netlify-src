@@ -23,7 +23,7 @@ function ShelfTitle({
 }) {
   return (
     <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-      <span className="text-fuchsia-400">{icon}</span>
+      <span className="text-brand-400">{icon}</span>
       {children}
     </h2>
   );
@@ -56,7 +56,7 @@ export function HomeView({ nav }: { nav: Nav }) {
           <button
             type="button"
             onClick={() => nav.push({ t: "anime-detail", cid: featured.upstreamCid })}
-            className="group relative block h-44 w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 md:h-60"
+            className="group relative block h-44 w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 md:h-60"
           >
             <Poster
               src={featured.posterUrl}
@@ -75,7 +75,7 @@ export function HomeView({ nav }: { nav: Nav }) {
                 />
               </div>
               <div className="min-w-0">
-                <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-fuchsia-400">
+                <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand-400">
                   <Flame className="h-3.5 w-3.5" /> Lançamento recente
                 </p>
                 <h3 className="truncate text-xl font-bold md:text-3xl">
@@ -84,7 +84,7 @@ export function HomeView({ nav }: { nav: Nav }) {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {featured.year ?? ""} {featured.audioMix ? `• ${featured.audioMix}` : ""}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur transition-colors group-hover:bg-fuchsia-600">
+                <span className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur transition-colors group-hover:bg-brand-600">
                   Ver episódios →
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function HomeView({ nav }: { nav: Nav }) {
       <section>
         <ShelfTitle
           icon={
-            <span className="text-emerald-400">
+            <span className="text-success-400">
               <BookOpen className="h-5 w-5" />
             </span>
           }

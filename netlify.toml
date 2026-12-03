@@ -1,5 +1,5 @@
 # OtakuVerse no Netlify — site de teste
-# O plugin oficial @netlify/plugin-nextjs converte as 29 API routes
+# O plugin oficial @netlify/plugin-nextjs converte as 34 API routes
 # em Netlify Functions automaticamente; o resto vira estático (PWA).
 
 [build]
