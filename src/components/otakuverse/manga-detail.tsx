@@ -56,6 +56,37 @@ function formatDate(iso: string) {
   }
 }
 
+/** Monta o item do leitor a partir de um capítulo legível no app */
+function buildReaderItem(
+  mangaId: string,
+  data: MangaDetailResult,
+  chapters: MangaDetailResult["chapters"],
+  targetId: string,
+) {
+  const target = chapters.find((c) => c.id === targetId);
+  if (!target || target.externalUrl) return null;
+  const readable = chapters.filter((x) => !x.externalUrl);
+  const idx = readable.findIndex((c) => c.id === targetId);
+  if (idx < 0) return null;
+  const c = readable[idx];
+  return {
+    t: "reader" as const,
+    chapterId: c.id,
+    chapterLabel: c.chapter ? `Cap. ${c.chapter}` : "Capítulo",
+    mangaTitle: data.manga.title,
+    lang: c.lang,
+    chapters: readable.map((x) => ({
+      id: x.id,
+      chapter: x.chapter,
+      title: x.title,
+    })),
+    index: idx,
+    mangaId,
+    mangaCoverUrl: data.manga.coverUrl,
+    chapterNumber: c.chapter,
+  };
+}
+
 export function MangaDetail({
   id,
   nav,
@@ -181,43 +212,13 @@ export function MangaDetail({
     }
   };
 
-  /** Monta o item do leitor a partir de um capítulo legível no app */
-  const readerItemFor = (
-    data: MangaDetailResult,
-    chapters: MangaDetailResult["chapters"],
-    targetId: string,
-  ) => {
-    const target = chapters.find((c) => c.id === targetId);
-    if (!target || target.externalUrl) return null;
-    const readable = chapters.filter((x) => !x.externalUrl);
-    const idx = readable.findIndex((c) => c.id === targetId);
-    if (idx < 0) return null;
-    const c = readable[idx];
-    return {
-      t: "reader" as const,
-      chapterId: c.id,
-      chapterLabel: c.chapter ? `Cap. ${c.chapter}` : "Capítulo",
-      mangaTitle: data.manga.title,
-      lang: c.lang,
-      chapters: readable.map((x) => ({
-        id: x.id,
-        chapter: x.chapter,
-        title: x.title,
-      })),
-      index: idx,
-      mangaId: id,
-      mangaCoverUrl: data.manga.coverUrl,
-      chapterNumber: c.chapter,
-    };
-  };
-
   // Retomada: deep-link do histórico abre direto o capítulo salvo,
   // limpando `chapterId` da entrada `manga-detail` atual para que o botão
   // Voltar do leitor retorne à página do mangá sem reabrir o leitor em loop.
   useEffect(() => {
     if (resumedRef.current || !chapterId || !data) return;
     const all = langChapters[selectedLang] ?? data.chapters ?? [];
-    const item = readerItemFor(data, all, chapterId);
+    const item = buildReaderItem(id, data, all, chapterId);
     if (item) {
       resumedRef.current = true;
       nav.replaceCurrent({ t: "manga-detail", id });
@@ -300,7 +301,12 @@ export function MangaDetail({
                 entry={lastRead}
                 onResume={() => {
                   const targetChapterId = lastRead.episodeId ?? "";
-                  const item = readerItemFor(data, currentChapters, targetChapterId);
+                  const item = buildReaderItem(
+                    id,
+                    data,
+                    currentChapters,
+                    targetChapterId,
+                  );
                   if (item) {
                     nav.push(item);
                   } else {
@@ -413,7 +419,7 @@ export function MangaDetail({
             chapters={currentChapters}
             lastReadId={lastRead?.episodeId ?? null}
             onSelectChapter={(targetId) => {
-              const item = readerItemFor(data, currentChapters, targetId);
+              const item = buildReaderItem(id, data, currentChapters, targetId);
               if (item) nav.push(item);
             }}
             mangaId={id}

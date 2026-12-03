@@ -28,11 +28,15 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
     "categories",
   );
 
-  const mode: Mode = categoryId
-    ? { kind: "cat", categoryId }
-    : debounced
-      ? { kind: "search", q: debounced }
-      : { kind: "latest" };
+  const mode = useMemo<Mode>(
+    () =>
+      categoryId
+        ? { kind: "cat", categoryId }
+        : debounced
+          ? { kind: "search", q: debounced }
+          : { kind: "latest" },
+    [categoryId, debounced],
+  );
 
   const listKey = useMemo(() => {
     if (mode.kind === "cat") return `cat:${mode.categoryId}:${audio}`;

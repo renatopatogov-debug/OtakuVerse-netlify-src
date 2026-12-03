@@ -8,7 +8,14 @@
 // - Inclui atalhos de teclado, duplo-toque (±10s), velocidade (1x–2x), PiP,
 //   AniSkip OP/ED e contagem automática para o próximo episódio.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type SyntheticEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Loader2, RefreshCw, ServerCog, Wifi } from "lucide-react";
 import type { SkipTimes } from "@/lib/aniskip";
 import {
@@ -75,7 +82,7 @@ export function HlsPlayer({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const failedRef = useRef<Set<string>>(new Set());
-  const lastSaveRef = useRef(0);
+  const lastSaveRef = useRef(-5000);
   const seekedForKeyRef = useRef<string>("");
   const resumeTimeRef = useRef<number>(startAt ?? 0);
   const usingHlsJsRef = useRef(false);
@@ -153,21 +160,22 @@ export function HlsPlayer({
   };
 
   const { updateSkipForTime } = vc;
-  const handleTimeUpdate = useCallback(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.currentTime > 0 && Number.isFinite(v.currentTime)) {
-      resumeTimeRef.current = v.currentTime;
-    }
-    updateSkipForTime(v.currentTime);
-    if (!onProgress) return;
-    const now = Date.now();
-    if (now - lastSaveRef.current < 5000) return;
-    lastSaveRef.current = now;
-    if (v.duration > 0 && Number.isFinite(v.duration)) {
-      onProgress(v.currentTime, v.duration);
-    }
-  }, [onProgress, updateSkipForTime]);
+  const handleTimeUpdate = useCallback(
+    (e: SyntheticEvent<HTMLVideoElement>) => {
+      const v = e.currentTarget;
+      if (v.currentTime > 0 && Number.isFinite(v.currentTime)) {
+        resumeTimeRef.current = v.currentTime;
+      }
+      updateSkipForTime(v.currentTime);
+      if (!onProgress) return;
+      if (e.timeStamp - lastSaveRef.current < 5000) return;
+      lastSaveRef.current = e.timeStamp;
+      if (v.duration > 0 && Number.isFinite(v.duration)) {
+        onProgress(v.currentTime, v.duration);
+      }
+    },
+    [onProgress, updateSkipForTime],
+  );
 
   useEffect(() => {
     failedRef.current = new Set();
