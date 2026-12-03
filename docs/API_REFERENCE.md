@@ -1,7 +1,7 @@
 # OtakuVerse — API Reference
 
 > Documento de referência vivo: TODAS as APIs externas usadas pelo projeto, todas as rotas internas, a camada de cache e o diário de investigações de fontes (incluindo as negativas — para nunca repetir trabalho).
-> Última atualização: 2026-12-02 · Release v2.0.0 · 33 rotas · 14 libs server-side.
+> Última atualização: 2026-12-03 · Release v2.1.0 · 34 rotas · 15 libs server-side.
 
 ---
 
@@ -33,10 +33,11 @@ O **browser nunca fala direto com as fontes**: tudo passa por rotas Next.js (`sr
 | **Google Drive API v3** | `https://www.googleapis.com/drive/v3/files` (requer `GDRIVE_API_KEY`) | `arcade/acervo` | Acervo Print & Play sem expor a chave no HTML |
 | **Cloudflare TURN** | `https://rtc.live.cloudflare.com/v1/turn/keys/` (requer `CF_TURN_*`/`TURN_*`) | `ghostchat/ice` | Credenciais efêmeras TURN para NAT simétrico (GhostChat) |
 | **Firebase RTDB** | `https://ghostapp-b5dfc-default-rtdb.firebaseio.com` | `ghostchat/signal`, `p2p/signal` | Sinalização WebRTC (salas/códigos de pareamento) |
+| **MangaPlus (Shueisha)** | `https://jumpg-webapi.tokyo-cdn.com/api` | `mangaplus.ts` | **Piloto v2.1.0** (`/api/manga/mangaplus/pilot`): catálogo/ranking pt-BR oficial; integração completa pendente do resultado do teste |
 
 ---
 
-## 3. Rotas internas (33)
+## 3. Rotas internas (34)
 
 ### 3.1 AniList (4)
 
@@ -71,7 +72,7 @@ O **browser nunca fala direto com as fontes**: tudo passa por rotas Next.js (`sr
 | `/api/anime/tomato-match` | GET | `title`, `audio` | node | no-store |
 | `/api/anime/tomato-source` | GET | `animeId`, `episodeId`, `seasonNumber`, `epNumber`, `audio` | node | no-store |
 
-### 3.4 Mangá (8)
+### 3.4 Mangá (9)
 
 | Rota | Método | Params | Runtime | Cache CDN |
 |---|---|---|---|---|
@@ -83,6 +84,7 @@ O **browser nunca fala direto com as fontes**: tudo passa por rotas Next.js (`sr
 | `/api/manga/recommendations` | GET | `id` (cadeia AniList → MangaDex `nodes`) | edge | SWR |
 | `/api/manga/page/[...slug]` | GET | `b` (b64 do alvo no CDN MangaDex/KakaManga) | node | no-store |
 | `/api/manga/cover/[mangaId]/[fileName]` | GET | `title`, `al` | edge | TTL 7 dias, nunca cacheia placeholder/SVG |
+| `/api/manga/mangaplus/pilot` | GET | — | node | **Piloto diagnóstico MangaPlus** (§7): `ok`/`blocked` + amostra; sucesso TTL 15min, bloqueio/falha `no-store` |
 
 ### 3.5 Proxies de mídia (2)
 
@@ -139,12 +141,12 @@ Sem as opcionais o app degrada com elegância: fontes/TURN desativados e cache s
 | **NiAdd** (`br.niadd.com`) | ❌ Descartada (2026-11) | Investigação concluída sem integração — "bola pra frente" |
 | **MangaPark** | ⚰️ Morto (2026-12) | `.com` → 302 para `.net`; `.net` inacessível; `.me` erro 436; comunidade reporta fim do site |
 | **ComicPark** (`comicpark.org`) | ⚰️ Novelo fechado (2026-12) | O redirect do MangaPark levava aqui; o domínio agora cai em `forsale.godaddy.com` — **estacionado à venda**. Não há nada para integrar |
-| **MangaPlus (Shueisha)** | 🟢 **Recomendada — ver §7** | API oficial, JSON, pt-BR oficial; pendente só o teste real nas Functions da Netlify |
+| **MangaPlus (Shueisha)** | 🧪 Piloto em produção | Lib `mangaplus.ts` + rota `/api/manga/mangaplus/pilot` implantadas (v2.1.0). O resultado do teste nas Functions decide: `ok:true` → integração completa; `blocked:true` → Cloudflare Worker na frente (§7.3) |
 | **Kamirama-Plugin** (GitHub) | ⏳ Lead pendente | Repositório de plugins a garimpar |
 
 ---
 
-## 7. MangaPlus — rascunho de integração (próxima fonte recomendada)
+## 7. MangaPlus — rascunho de integração (em pilotagem)
 
 API **oficial** da Shueisha (mesma que o site/app MangaPlus consome). Não precisa de RE agressiva nem de headers exóticos.
 
@@ -171,16 +173,17 @@ O viewer retorna `multi_page_image` com `encryptionKey` (0–63). As imagens vê
 
 | Risco | Realidade | Mitigação |
 |---|---|---|
-| **Ban de IP de datacenter** | Confirmado: sandbox e faixas de nuvem recebem `403` do nginx (também relatado em `kerbaras/mangas` issue #28). IPs residenciais respondem normal | Primeiro teste: chamar de dentro de uma Netlify Function. Se as faixas da Netlify forem banidas, usar proxy intermediário barato (Cloudflare Worker / Deno Deploy) na frente |
+| **Ban de IP de datacenter** | Confirmado: sandbox e faixas de nuvem recebem `403` do nginx (também relatado em `kerbaras/mangas` issue #28). IPs residenciais respondem normal | Primeiro teste: chamar de dentro de uma Netlify Function (`/api/manga/mangaplus/pilot`). Se as faixas da Netlify forem banidas, usar proxy intermediário barato (Cloudflare Worker / Deno Deploy) na frente |
 | Catálogo | Só títulos Shueisha (One Piece, JJK, One-Punch Man, Boruto...), com janela de capítulos grátis por obra | Tratar como **fonte complementar** oficial, não substituta de MangaDex/KakaManga |
 | Capas | CDN próprio | Reaproveitar `/api/img` |
 
-### 7.4 Plano de integração (quando aprovado)
+### 7.4 Plano de integração (em andamento)
 
-1. `src/lib/mangaplus.ts` — cliente JSON com chaves `mpls__{titleId}__{chapterId}`.
-2. `source=mangaplus` em `/api/manga/detail|chapters`; descramble no `reader.tsx` via canvas.
-3. Fallback: MangaDex → KakaManga → MangaPlus.
-4. Registrar `Netlify-Vary` no `netlify.toml` e atualizar este doc.
+1. ✅ `src/lib/mangaplus.ts` — cliente JSON (catalogo/ranking, timeout 6.5s, detecção de bloqueio 403/436).
+2. ✅ Rota piloto `/api/manga/mangaplus/pilot` (v2.1.0) — mede a viabilidade nas Functions sem tocar na UI.
+3. ⏳ Se `ok:true`: `source=mangaplus` em `/api/manga/detail|chapters` + descramble no `reader.tsx` via canvas.
+4. ⏳ Se `blocked:true`: Cloudflare Worker/Deno Deploy na frente, depois repetir o passo 3.
+5. ⏳ Fallback: MangaDex → KakaManga → MangaPlus + atualizar este doc.
 
 ---
 
@@ -199,6 +202,7 @@ O viewer retorna `multi_page_image` com `encryptionKey` (0–63). As imagens vê
 | `kakamanga.ts` | 2ª fonte de mangá |
 | `local-store.ts` | Estado local (localStorage + Cache API) |
 | `mangadex.ts` | Fonte primária de mangá |
+| `mangaplus.ts` | **Piloto MangaPlus** (API oficial Shueisha, §7) |
 | `otakulogia.ts` | Catálogo de anime |
 | `tomato.ts` | Tomato 1080p |
 | `utils.ts` | Helpers compartilhados |
