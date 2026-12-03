@@ -191,7 +191,12 @@ export function Header({
      O input é um `combobox` cujo popup é um `listbox` (#ov-instant-results).
      Cada sugestão é uma `option` (#ov-opt-N); Enter abre a opção ativa e
      só cai para a busca completa quando nenhuma está selecionada.       */
-  const [activeIdx, setActiveIdx] = useState(-1);
+  const activeKey = `${debouncedTerm}:${dropdownOpen ? 1 : 0}`;
+  const [activeState, setActiveState] = useState<{ key: string; idx: number }>({
+    key: "",
+    idx: -1,
+  });
+  const activeIdx = activeState.key === activeKey ? activeState.idx : -1;
 
   // Popup listbox visível = dropdown aberto, termo válido e sugestões prontas
   const listboxVisible =
@@ -208,10 +213,6 @@ export function Header({
       ]
     : [];
 
-  useEffect(() => {
-    setActiveIdx(-1);
-  }, [debouncedTerm, dropdownOpen]);
-
   // Mantém a opção ativa visível na lista
   useEffect(() => {
     if (activeIdx < 0) return;
@@ -223,7 +224,7 @@ export function Header({
   const openSuggestion = (opt: (typeof flatOptions)[number] | undefined) => {
     if (!opt) return;
     addRecentSearch(term.trim());
-    setActiveIdx(-1);
+    setActiveState({ key: activeKey, idx: -1 });
     setDropdownOpen(false);
     inputRef.current?.blur();
     if (opt.kind === "a") {
@@ -237,10 +238,16 @@ export function Header({
     if (!listboxVisible || flatOptions.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIdx((i) => Math.min(i + 1, flatOptions.length - 1));
+      setActiveState((prev) => {
+        const cur = prev.key === activeKey ? prev.idx : -1;
+        return { key: activeKey, idx: Math.min(cur + 1, flatOptions.length - 1) };
+      });
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIdx((i) => Math.max(i - 1, -1));
+      setActiveState((prev) => {
+        const cur = prev.key === activeKey ? prev.idx : -1;
+        return { key: activeKey, idx: Math.max(cur - 1, -1) };
+      });
     } else if (e.key === "Enter" && activeIdx >= 0) {
       e.preventDefault();
       openSuggestion(flatOptions[activeIdx]);

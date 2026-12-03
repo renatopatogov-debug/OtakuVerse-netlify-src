@@ -28,6 +28,7 @@ const eslintConfig = [
       "next-env.d.ts",
       "examples/**",
       "skills",
+      "public/arcade/vendor/**",
     ],
   },
 ];

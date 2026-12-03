@@ -8,7 +8,7 @@
 // - Inclui atalhos de teclado, duplo-toque (±10s), velocidade (1x–2x), PiP,
 //   AniSkip OP/ED e contagem automática para o próximo episódio.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, RefreshCw, ServerCog, Wifi } from "lucide-react";
 import type { SkipTimes } from "@/lib/aniskip";
 import {
@@ -152,13 +152,14 @@ export function HlsPlayer({
     }
   };
 
-  const handleTimeUpdate = () => {
+  const { updateSkipForTime } = vc;
+  const handleTimeUpdate = useCallback(() => {
     const v = videoRef.current;
     if (!v) return;
     if (v.currentTime > 0 && Number.isFinite(v.currentTime)) {
       resumeTimeRef.current = v.currentTime;
     }
-    vc.updateSkipForTime(v.currentTime);
+    updateSkipForTime(v.currentTime);
     if (!onProgress) return;
     const now = Date.now();
     if (now - lastSaveRef.current < 5000) return;
@@ -166,7 +167,7 @@ export function HlsPlayer({
     if (v.duration > 0 && Number.isFinite(v.duration)) {
       onProgress(v.currentTime, v.duration);
     }
-  };
+  }, [onProgress, updateSkipForTime]);
 
   useEffect(() => {
     failedRef.current = new Set();

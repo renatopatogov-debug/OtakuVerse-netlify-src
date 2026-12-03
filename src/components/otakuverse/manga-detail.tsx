@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  ExternalLink,
   FileText,
   Loader2,
   Play,
@@ -125,7 +126,7 @@ export function MangaDetail({
     return data?.chapters
       ? { [baseLang]: data.chapters, ...extraMap }
       : extraMap;
-  }, [data?.chapters, baseLang, extraChapters, detailKey]);
+  }, [data, baseLang, extraChapters, detailKey]);
   const loadingLang =
     loadingState.key === detailKey && loadingState.lang === selectedLang;
   const activeLangError =
@@ -180,22 +181,25 @@ export function MangaDetail({
     }
   };
 
-  /** Monta o item do leitor a partir de um capítulo */
+  /** Monta o item do leitor a partir de um capítulo legível no app */
   const readerItemFor = (
     data: MangaDetailResult,
     chapters: MangaDetailResult["chapters"],
     targetId: string,
   ) => {
-    const idx = chapters.findIndex((c) => c.id === targetId);
+    const target = chapters.find((c) => c.id === targetId);
+    if (!target || target.externalUrl) return null;
+    const readable = chapters.filter((x) => !x.externalUrl);
+    const idx = readable.findIndex((c) => c.id === targetId);
     if (idx < 0) return null;
-    const c = chapters[idx];
+    const c = readable[idx];
     return {
       t: "reader" as const,
       chapterId: c.id,
       chapterLabel: c.chapter ? `Cap. ${c.chapter}` : "Capítulo",
       mangaTitle: data.manga.title,
       lang: c.lang,
-      chapters: chapters.map((x) => ({
+      chapters: readable.map((x) => ({
         id: x.id,
         chapter: x.chapter,
         title: x.title,
@@ -307,11 +311,13 @@ export function MangaDetail({
                       chapterLabel: lastRead.episodeTitle ?? "Capítulo",
                       mangaTitle: manga.title,
                       lang: lastRead.lang ?? "pt-br",
-                      chapters: currentChapters.map((x) => ({
-                        id: x.id,
-                        chapter: x.chapter,
-                        title: x.title,
-                      })),
+                      chapters: currentChapters
+                        .filter((x) => !x.externalUrl)
+                        .map((x) => ({
+                          id: x.id,
+                          chapter: x.chapter,
+                          title: x.title,
+                        })),
                       index: 0,
                       mangaId: id,
                       mangaCoverUrl: manga.coverUrl,
@@ -471,7 +477,7 @@ function CollapsibleChapterList({
     const startIdx = readIdx >= 0 ? readIdx : 0;
     return asc
       .slice(startIdx)
-      .filter((c) => !dlSet.has(c.id))
+      .filter((c) => !c.externalUrl && !dlSet.has(c.id))
       .slice(0, 5)
       .map((c) => ({
         chapterId: c.id,
@@ -596,23 +602,31 @@ function CollapsibleChapterList({
     setManualGroups({});
   };
 
-  const renderSingleChapter = (c: ChapterItem) => (
-    <div
-      key={c.id}
-      className="group flex w-full items-center gap-2 rounded-xl border border-border/50 bg-card/60 px-3.5 py-2.5 transition-all hover:border-emerald-500/60 hover:bg-secondary/60 hover:shadow-sm"
-    >
-      <button
-        onClick={() => onSelectChapter(c.id)}
-        className="flex min-w-0 flex-1 items-center gap-3 text-left"
-      >
-        <FileText className="h-4 w-4 shrink-0 text-emerald-400 group-hover:scale-110 transition-transform" />
+  const renderSingleChapter = (c: ChapterItem) => {
+    const externalHref =
+      c.externalUrl && /^https?:\/\//i.test(c.externalUrl)
+        ? c.externalUrl
+        : null;
+
+    const innerContent = (
+      <>
+        <FileText
+          className={cn(
+            "h-4 w-4 shrink-0 transition-transform group-hover:scale-110",
+            externalHref ? "text-sky-400" : "text-emerald-400",
+          )}
+        />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium text-foreground">
             {c.chapter ? `Capítulo ${c.chapter}` : "Capítulo único"}
             {c.title ? ` — ${c.title}` : ""}
           </p>
           <p className="text-[11px] text-muted-foreground">
-            {c.pages > 0 ? `${c.pages} págs · ` : ""}
+            {externalHref
+              ? "Viewer oficial · "
+              : c.pages > 0
+                ? `${c.pages} págs · `
+                : ""}
             {formatDate(c.publishAt)}
             {c.group ? ` · ${c.group}` : ""}
           </p>
@@ -622,7 +636,11 @@ function CollapsibleChapterList({
             <Play className="h-2.5 w-2.5" fill="currentColor" /> LENDO
           </span>
         ) : null}
-        {c.id.startsWith(KAKA_PREFIX) ? (
+        {externalHref ? (
+          <span className="shrink-0 rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-400">
+            Oficial
+          </span>
+        ) : c.id.startsWith(KAKA_PREFIX) ? (
           <span className="shrink-0 rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-400">
             KakaManga
           </span>
@@ -630,21 +648,65 @@ function CollapsibleChapterList({
         <span className="shrink-0 rounded bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
           {c.lang}
         </span>
-      </button>
-      <ChapterDlButton
-        input={{
-          chapterId: c.id,
-          mangaId,
-          mangaTitle,
-          mangaCoverUrl,
-          chapterNumber: c.chapter,
-          label: c.chapter ? `Cap. ${c.chapter}` : "Capítulo único",
-          lang: c.lang,
-        }}
-        className="mr-1"
-      />
-    </div>
-  );
+      </>
+    );
+
+    return (
+      <div
+        key={c.id}
+        className={cn(
+          "group flex w-full items-center gap-2 rounded-xl border border-border/50 bg-card/60 px-3.5 py-2.5 transition-all hover:bg-secondary/60 hover:shadow-sm",
+          externalHref
+            ? "hover:border-sky-500/60"
+            : "hover:border-emerald-500/60",
+        )}
+      >
+        {externalHref ? (
+          <a
+            href={externalHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-w-0 flex-1 items-center gap-3 text-left"
+          >
+            {innerContent}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onSelectChapter(c.id)}
+            className="flex min-w-0 flex-1 items-center gap-3 text-left"
+          >
+            {innerContent}
+          </button>
+        )}
+        {externalHref ? (
+          <a
+            href={externalHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir capítulo no viewer oficial"
+            title="Abrir no viewer oficial"
+            className="mr-1 rounded-lg p-1.5 text-sky-400 transition-colors hover:bg-sky-500/15"
+          >
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        ) : (
+          <ChapterDlButton
+            input={{
+              chapterId: c.id,
+              mangaId,
+              mangaTitle,
+              mangaCoverUrl,
+              chapterNumber: c.chapter,
+              label: c.chapter ? `Cap. ${c.chapter}` : "Capítulo único",
+              lang: c.lang,
+            }}
+            className="mr-1"
+          />
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-3">

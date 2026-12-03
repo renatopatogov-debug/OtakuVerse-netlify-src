@@ -194,7 +194,7 @@ export function LibrarySyncDialog({
     cleanup: () => void;
   } | null>(null);
 
-  const stopQrCamera = useCallback(() => {
+  const cleanupCamera = useCallback(() => {
     if (scanTimerRef.current !== null) {
       cancelAnimationFrame(scanTimerRef.current);
       scanTimerRef.current = null;
@@ -206,23 +206,32 @@ export function LibrarySyncDialog({
     if (qrVideoRef.current) {
       qrVideoRef.current.srcObject = null;
     }
-    setScanningQr(false);
   }, []);
 
-  const stopSession = useCallback(() => {
+  const cleanupResources = useCallback(() => {
     activeSessionRef.current?.cleanup();
     activeSessionRef.current = null;
-    stopQrCamera();
-  }, [stopQrCamera]);
+    cleanupCamera();
+  }, [cleanupCamera]);
+
+  const stopQrCamera = useCallback(() => {
+    cleanupCamera();
+    setScanningQr(false);
+  }, [cleanupCamera]);
+
+  const stopSession = useCallback(() => {
+    cleanupResources();
+    setScanningQr(false);
+  }, [cleanupResources]);
 
   useEffect(() => {
     if (!open) {
-      stopSession();
+      cleanupResources();
     }
     return () => {
-      stopSession();
+      cleanupResources();
     };
-  }, [open, stopSession]);
+  }, [open, cleanupResources]);
 
   const handleDialogOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) {

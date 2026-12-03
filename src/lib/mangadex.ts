@@ -275,37 +275,41 @@ export async function latestMangas(
 export async function langTotals(
   id: string,
 ): Promise<Record<string, number>> {
+  const fetchCount = async (lang: string, externalFlag: "0" | "1"): Promise<number> => {
+    const p = new URLSearchParams({ limit: "1" });
+    p.append("translatedLanguage[]", lang);
+    for (const cr of ["safe", "suggestive"]) p.append("contentRating[]", cr);
+    p.append("includeExternalUrl", externalFlag);
+    try {
+      const json = await mdFetch<{ total: number }>(`/manga/${id}/feed`, p);
+      return Number.isFinite(json.total) ? json.total : 0;
+    } catch {
+      return 0;
+    }
+  };
+
   const entries = await Promise.all(
     LANG_PRIORITY.map(async (lang): Promise<[string, number]> => {
-      const p = new URLSearchParams({ limit: "1" });
-      p.append("translatedLanguage[]", lang);
-      for (const cr of ["safe", "suggestive"])
-        p.append("contentRating[]", cr);
-      p.append("includeExternalUrl", "0");
-      try {
-        const json = await mdFetch<{ total: number }>(
-          `/manga/${id}/feed`,
-          p,
-        );
-        return [lang, json.total];
-      } catch {
-        return [lang, 0];
-      }
+      const [scanTotal, officialTotal] = await Promise.all([
+        fetchCount(lang, "0"),
+        fetchCount(lang, "1"),
+      ]);
+      return [lang, scanTotal + officialTotal];
     }),
   );
   return Object.fromEntries(entries);
 }
 
-function feedParams(lang: string): URLSearchParams {
+function feedParams(lang: string, externalFlag: "0" | "1" = "0"): URLSearchParams {
   const p = new URLSearchParams({ limit: "500", "order[chapter]": "desc" });
   p.append("translatedLanguage[]", lang);
   for (const cr of ["safe", "suggestive"]) p.append("contentRating[]", cr);
-  p.append("includeExternalUrl", "0");
+  p.append("includeExternalUrl", externalFlag);
   p.append("includes[]", "scanlation_group");
   return p;
 }
 
-/** Capítulos de UM idioma selecionado (pagina até 2.000 itens para séries longas). */
+/** Capítulos de UM idioma selecionado (scanlation + oficiais externos em paralelo). */
 export async function chaptersForLang(
   id: string,
   lang: string,
@@ -322,45 +326,71 @@ export async function chaptersForLang(
     };
     relationships: { id: string; type: string; attributes?: { name?: string } }[];
   };
-  const mapItem = (c: FeedItem): ChapterItem => ({
-    id: c.id,
-    chapter: c.attributes.chapter,
-    title: c.attributes.title,
-    lang: c.attributes.translatedLanguage,
-    pages: c.attributes.pages,
-    group:
-      c.relationships.find((r) => r.type === "scanlation_group")?.attributes
-        ?.name ?? null,
-    publishAt: c.attributes.publishAt,
-  });
+  const mapItem = (c: FeedItem): ChapterItem => {
+    const rawExt = c.attributes.externalUrl?.trim() || null;
+    const externalUrl = rawExt && /^https?:\/\//i.test(rawExt) ? rawExt : null;
+    return {
+      id: c.id,
+      chapter: c.attributes.chapter,
+      title: c.attributes.title,
+      lang: c.attributes.translatedLanguage,
+      pages: c.attributes.pages,
+      group:
+        c.relationships.find((r) => r.type === "scanlation_group")?.attributes
+          ?.name ?? null,
+      publishAt: c.attributes.publishAt,
+      externalUrl,
+    };
+  };
 
-  const p0 = feedParams(lang);
-  p0.set("limit", "500");
-  p0.set("offset", "0");
-  const first = await mdFetch<{ total: number; data: FeedItem[] }>(
-    `/manga/${id}/feed`,
-    p0,
-  );
-
-  const allRaw: FeedItem[] = [...(first.data ?? [])];
-  const maxTotal = Math.min(first.total ?? 0, 2000);
-  if (maxTotal > 500) {
-    const offsets: number[] = [];
-    for (let off = 500; off < maxTotal; off += 500) offsets.push(off);
-    const pages = await Promise.allSettled(
-      offsets.map((off) => {
-        const p = feedParams(lang);
-        p.set("limit", "500");
-        p.set("offset", String(off));
-        return mdFetch<{ total: number; data: FeedItem[] }>(`/manga/${id}/feed`, p);
-      }),
+  const fetchSlice = async (
+    externalFlag: "0" | "1",
+  ): Promise<{ total: number; items: FeedItem[] }> => {
+    const p0 = feedParams(lang, externalFlag);
+    p0.set("limit", "500");
+    p0.set("offset", "0");
+    const first = await mdFetch<{ total: number; data: FeedItem[] }>(
+      `/manga/${id}/feed`,
+      p0,
     );
-    for (const res of pages) {
-      if (res.status === "fulfilled" && res.value.data?.length) {
-        allRaw.push(...res.value.data);
+    const items: FeedItem[] = [...(first.data ?? [])];
+    const maxTotal = Math.min(first.total ?? 0, 2000);
+    if (maxTotal > 500) {
+      const offsets: number[] = [];
+      for (let off = 500; off < maxTotal; off += 500) offsets.push(off);
+      const pages = await Promise.allSettled(
+        offsets.map((off) => {
+          const p = feedParams(lang, externalFlag);
+          p.set("limit", "500");
+          p.set("offset", String(off));
+          return mdFetch<{ total: number; data: FeedItem[] }>(
+            `/manga/${id}/feed`,
+            p,
+          );
+        }),
+      );
+      for (const res of pages) {
+        if (res.status === "fulfilled" && res.value.data?.length) {
+          items.push(...res.value.data);
+        }
       }
     }
+    return { total: first.total ?? items.length, items };
+  };
+
+  const [scanRes, officialRes] = await Promise.allSettled([
+    fetchSlice("0"),
+    fetchSlice("1"),
+  ]);
+
+  if (scanRes.status === "rejected" && officialRes.status === "rejected") {
+    throw scanRes.reason;
   }
+
+  const allRaw: FeedItem[] = [
+    ...(officialRes.status === "fulfilled" ? officialRes.value.items : []),
+    ...(scanRes.status === "fulfilled" ? scanRes.value.items : []),
+  ];
 
   const seen = new Set<string>();
   const chapters: ChapterItem[] = [];
@@ -369,7 +399,26 @@ export async function chaptersForLang(
     seen.add(item.id);
     chapters.push(mapItem(item));
   }
-  return { chapters, total: first.total };
+
+  // Ordena por número de capítulo decrescente; em empate, capítulo oficial primeiro
+  chapters.sort((a, b) => {
+    const na = a.chapter ? parseFloat(a.chapter) : NaN;
+    const nb = b.chapter ? parseFloat(b.chapter) : NaN;
+    if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) {
+      return nb - na;
+    }
+    if (!Number.isNaN(nb) && Number.isNaN(na)) return 1;
+    if (!Number.isNaN(na) && Number.isNaN(nb)) return -1;
+    const extDiff = (b.externalUrl ? 1 : 0) - (a.externalUrl ? 1 : 0);
+    if (extDiff !== 0) return extDiff;
+    return b.publishAt.localeCompare(a.publishAt);
+  });
+
+  const total =
+    (scanRes.status === "fulfilled" ? scanRes.value.total : 0) +
+    (officialRes.status === "fulfilled" ? officialRes.value.total : 0);
+
+  return { chapters, total: Math.max(total, chapters.length) };
 }
 
 /** Busca leve apenas dos metadados/capa de um mangá (ideal para previews OG). */
