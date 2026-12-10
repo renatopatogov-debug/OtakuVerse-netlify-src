@@ -19,7 +19,7 @@ import {
   Star,
 } from "lucide-react";
 import { fetchJson, useAsync } from "./use-async";
-import { GENRE_PT, Poster } from "./cards";
+import { MediaDetailHero } from "./media-detail-hero";
 import { HlsPlayer, type PlayerSource } from "./hls-player";
 import { FavButton, normalizeAudio } from "./library";
 import type { Nav } from "./types";
@@ -304,95 +304,59 @@ export function SfhdDetail({
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho */}
-      <div className="relative overflow-hidden rounded-2xl border border-border/60">
-        {data.backdropUrl ? (
-          <img
-            src={data.backdropUrl}
-            alt=""
-            className="h-40 w-full object-cover sm:h-56"
-            loading="lazy"
-          />
-        ) : (
-          <div className="h-28 w-full bg-gradient-to-r from-sky-950/60 via-zinc-900 to-fuchsia-950/60 sm:h-40" />
-        )}
-        <div className="flex flex-col gap-4 p-4 sm:flex-row sm:p-5">
-          <div className="-mt-16 w-28 shrink-0 sm:-mt-24 sm:w-36">
-            <div className="aspect-[2/3] w-full overflow-hidden rounded-xl border border-border/60 shadow-xl">
-              <Poster
-                src={data.coverUrl}
-                alt={data.title}
-                icon="anime"
-                className="h-full w-full"
-              />
-            </div>
-          </div>
-          <div className="min-w-0 flex-1 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-sky-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                FONTE HLS
+      <MediaDetailHero
+        title={data.title}
+        posterUrl={data.coverUrl}
+        bannerUrl={data.backdropUrl}
+        genres={data.genres}
+        description={data.description}
+        descriptionLimit={400}
+        eyebrow={
+          <>
+            <span className="rounded bg-info-700 px-1.5 py-0.5 text-[11px] font-bold text-white">
+              FONTE HLS
+            </span>
+            <span className="text-xs text-muted-foreground">animesfhd.net</span>
+            {data.category ? (
+              <span className="flex items-center gap-1 rounded bg-secondary px-1.5 py-0.5 text-xs font-semibold text-info-ink">
+                <Languages className="h-3 w-3" />
+                {data.category === "dublado" ? "Dublado" : "Legendado"}
               </span>
-              <span className="text-[11px] text-muted-foreground">
-                animesfhd.net
+            ) : null}
+            {data.year ? (
+              <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Clock3 className="h-3 w-3" /> {data.year}
               </span>
-              {data.category ? (
-                <span className="flex items-center gap-1 rounded bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold text-sky-300">
-                  <Languages className="h-3 w-3" />
-                  {data.category === "dublado" ? "Dublado" : "Legendado"}
-                </span>
-              ) : null}
-              {data.year ? (
-                <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                  <Clock3 className="h-3 w-3" /> {data.year}
-                </span>
-              ) : null}
-              {statusPt ? (
-                <span className="text-[11px] text-muted-foreground">
-                  · {statusPt}
-                </span>
-              ) : null}
-              <FavButton
-                entry={{
-                  key: `sfhd:${data.seriesId}`,
-                  kind: "anime",
-                  title: data.title,
-                  posterUrl: data.coverUrl,
-                  seriesId: data.seriesId,
-                  year: data.year ?? null,
-                }}
-              />
-            </div>
-            <h1 className="text-2xl font-bold leading-tight">{data.title}</h1>
-            {data.altTitles.length > 0 ? (
-              <p className="text-xs italic text-muted-foreground">
-                {data.altTitles.slice(0, 3).join(" · ")}
-              </p>
             ) : null}
-            {data.genres.length > 0 ? (
-              <div className="flex flex-wrap gap-1.5">
-                {data.genres.slice(0, 6).map((g) => (
-                  <span
-                    key={g}
-                    className="rounded-full border border-border/60 bg-secondary/60 px-2.5 py-0.5 text-[11px] text-muted-foreground"
-                  >
-                    {GENRE_PT[g] ?? g}
-                  </span>
-                ))}
-              </div>
+            {statusPt ? (
+              <span className="text-xs text-muted-foreground">· {statusPt}</span>
             ) : null}
+            <FavButton
+              entry={{
+                key: `sfhd:${data.seriesId}`,
+                kind: "anime",
+                title: data.title,
+                posterUrl: data.coverUrl,
+                seriesId: data.seriesId,
+                year: data.year ?? null,
+              }}
+            />
+          </>
+        }
+        subtitle={
+          data.altTitles.length > 0 ? (
+            <p className="mt-1 text-xs italic text-muted-foreground">
+              {data.altTitles.slice(0, 3).join(" · ")}
+            </p>
+          ) : null
+        }
+      >
             {data.malId ? (
               <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
                 <BookMarked className="h-3 w-3" />
                 MAL id {data.malId} · casamento automático com AniList/ani.zip
               </p>
             ) : null}
-            {data.description ? (
-              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                {data.description.slice(0, 400)}
-                {data.description.length > 400 ? "..." : ""}
-              </p>
-            ) : null}
-
             {/* Atalho para a outra versão (LEG↔DUB) */}
             {wantsOther ? (
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -404,7 +368,7 @@ export function SfhdDetail({
                         seriesId: other.seriesId!,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-950/40 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-950/70"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-success-500/40 bg-success-500/15 px-3 py-1.5 text-xs font-semibold text-success-ink transition-colors hover:bg-success-500/25"
                   >
                     <ArrowRightLeft className="h-3.5 w-3.5" />
                     Ver versão {audioPref === "dub" ? "dublada" : "legendada"}
@@ -415,14 +379,14 @@ export function SfhdDetail({
                     versão {audioPref === "dub" ? "dublada" : "legendada"}...
                   </span>
                 ) : other.state === "notfound" ? (
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     Versão {audioPref === "dub" ? "dublada" : "legendada"} não
                     encontrada no animesfhd.
                   </span>
                 ) : (
                   <button
                     onClick={findOtherVersion}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-950/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-950/60"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-success-500/40 bg-success-500/10 px-3 py-1.5 text-xs font-semibold text-success-ink transition-colors hover:bg-success-500/20"
                   >
                     <ArrowRightLeft className="h-3.5 w-3.5" />
                     Procurar versão {audioPref === "dub" ? "dublada" : "legendada"}
@@ -430,31 +394,29 @@ export function SfhdDetail({
                 )}
               </div>
             ) : null}
-          </div>
-        </div>
-      </div>
+      </MediaDetailHero>
 
       {/* Player */}
       {selected ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <PlayCircle className="h-5 w-5 text-sky-400" />
+            <PlayCircle className="h-5 w-5 text-info-ink" />
             <h2 className="text-lg font-bold">
               Episódio {selected.number}
               {selected.title ? ` — ${selected.title}` : ""}
             </h2>
-            <span className="flex items-center gap-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-400">
-              <Star className="h-2.5 w-2.5" fill="currentColor" /> HLS
+            <span className="flex items-center gap-1 rounded bg-black/80 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
+              <Star className="h-3 w-3" fill="currentColor" /> HLS
             </span>
             {(() => {
               const p = progressByEp.get(selected.id);
               return p && p.pct > 0 && !p.watched ? (
-                <span className="rounded bg-fuchsia-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded bg-fuchsia-600/95 px-2 py-0.5 text-[11px] font-bold text-white">
                   {p.pct}% assistido
                 </span>
               ) : p?.watched ? (
-                <span className="flex items-center gap-1 rounded bg-emerald-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                  <CheckCircle2 className="h-2.5 w-2.5" /> ASSISTIDO
+                <span className="flex items-center gap-1 rounded bg-emerald-700/95 px-2 py-0.5 text-[11px] font-bold text-white">
+                  <CheckCircle2 className="h-3 w-3" /> ASSISTIDO
                 </span>
               ) : null;
             })()}
@@ -540,7 +502,7 @@ export function SfhdDetail({
                         className="h-10 w-16 rounded-md object-cover"
                       />
                       {p?.watched ? (
-                        <span className="absolute -right-1 -top-1 rounded-full bg-emerald-600 text-white">
+                        <span className="absolute -right-1 -top-1 rounded-full bg-emerald-700 text-white">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                         </span>
                       ) : null}
@@ -567,11 +529,11 @@ export function SfhdDetail({
                     </span>
                   </span>
                   {p?.watched ? (
-                    <span className="shrink-0 text-[9px] font-bold uppercase text-emerald-400">
+                    <span className="shrink-0 text-[11px] font-bold uppercase text-success-ink">
                       visto
                     </span>
                   ) : p && !p.watched && p.pct > 0 ? (
-                    <span className="shrink-0 text-[9px] font-bold text-fuchsia-400">
+                    <span className="shrink-0 text-[11px] font-bold text-brand-ink">
                       {p.pct}%
                     </span>
                   ) : null}

@@ -54,15 +54,16 @@ export function ChapterDlButton({
   return (
     <>
       <button
+        type="button"
         onClick={onClick}
         disabled={!!running}
         className={cn(
-          "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
+          "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors sm:h-9 sm:w-9",
           downloaded
-            ? "border-success-500/60 text-success-400 hover:bg-success-950/40"
+            ? "border-success-500/60 text-success-ink hover:bg-success-500/10"
             : failed
-              ? "border-warning-500/60 text-warning-400 hover:bg-warning-950/40"
-              : "border-border text-muted-foreground hover:border-success-500/60 hover:text-success-400",
+              ? "border-warning-500/60 text-warning-ink hover:bg-warning-500/10"
+              : "border-border text-muted-foreground hover:border-success-500/60 hover:text-success-ink",
           running && "cursor-wait opacity-80",
           className,
         )}
@@ -79,9 +80,9 @@ export function ChapterDlButton({
       >
         {running ? (
           pct !== null ? (
-            <span className="text-[9px] font-bold tabular-nums">{pct}%</span>
+            <span className="text-[11px] font-bold tabular-nums">{pct}%</span>
           ) : (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" />
           )
         ) : downloaded ? (
           <CheckCircle2 className="h-4 w-4" />

@@ -363,7 +363,7 @@ export function MangaDetail({
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-emerald-400" />
+            <BookOpen className="h-5 w-5 text-success-ink" />
             <h2 className="text-lg font-bold">Capítulos</h2>
             {!loadingLang && currentChapters.length > 0 ? (
               <span className="rounded-full bg-secondary/80 px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
@@ -379,9 +379,9 @@ export function MangaDetail({
                 key={opt.key}
                 onClick={() => handleSelectLang(opt.key)}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  "min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                   selectedLang === opt.key
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-700 text-white shadow-sm"
                     : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                 )}
               >
@@ -393,7 +393,7 @@ export function MangaDetail({
 
         {loadingLang ? (
           <div className="flex justify-center rounded-2xl border border-border/60 bg-card/30 py-12">
-            <div className="flex items-center gap-2 text-sm text-emerald-400">
+            <div className="flex items-center gap-2 text-sm text-success-ink">
               <Loader2 className="h-5 w-5 animate-spin" />
               <span>Carregando capítulos do idioma...</span>
             </div>
@@ -619,7 +619,7 @@ function CollapsibleChapterList({
         <FileText
           className={cn(
             "h-4 w-4 shrink-0 transition-transform group-hover:scale-110",
-            externalHref ? "text-sky-400" : "text-emerald-400",
+            externalHref ? "text-info-ink" : "text-success-ink",
           )}
         />
         <div className="min-w-0 flex-1">
@@ -627,9 +627,9 @@ function CollapsibleChapterList({
             {c.chapter ? `Capítulo ${c.chapter}` : "Capítulo único"}
             {c.title ? ` — ${c.title}` : ""}
           </p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {externalHref
-              ? "Viewer oficial · "
+              ? "Ler no site oficial · "
               : c.pages > 0
                 ? `${c.pages} págs · `
                 : ""}
@@ -638,20 +638,20 @@ function CollapsibleChapterList({
           </p>
         </div>
         {lastReadId === c.id ? (
-          <span className="flex shrink-0 items-center gap-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white shadow">
+          <span className="flex shrink-0 items-center gap-1 rounded bg-emerald-700 px-1.5 py-0.5 text-[11px] font-bold text-white shadow">
             <Play className="h-2.5 w-2.5" fill="currentColor" /> LENDO
           </span>
         ) : null}
         {externalHref ? (
-          <span className="shrink-0 rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-400">
+          <span className="shrink-0 rounded bg-info-500/15 px-2 py-0.5 text-[11px] font-bold uppercase text-info-ink">
             Oficial
           </span>
         ) : c.id.startsWith(KAKA_PREFIX) ? (
-          <span className="shrink-0 rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-400">
+          <span className="shrink-0 rounded bg-warning-500/15 px-2 py-0.5 text-[11px] font-bold uppercase text-warning-ink">
             KakaManga
           </span>
         ) : null}
-        <span className="shrink-0 rounded bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
+        <span className="shrink-0 rounded bg-secondary px-2 py-0.5 text-[11px] font-bold uppercase text-muted-foreground">
           {c.lang}
         </span>
       </>
@@ -663,8 +663,8 @@ function CollapsibleChapterList({
         className={cn(
           "group flex w-full items-center gap-2 rounded-xl border border-border/50 bg-card/60 px-3.5 py-2.5 transition-all hover:bg-secondary/60 hover:shadow-sm",
           externalHref
-            ? "hover:border-sky-500/60"
-            : "hover:border-emerald-500/60",
+            ? "hover:border-info-500/60"
+            : "hover:border-success-500/60",
         )}
       >
         {externalHref ? (
@@ -672,7 +672,7 @@ function CollapsibleChapterList({
             href={externalHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-w-0 flex-1 items-center gap-3 text-left"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
           >
             {innerContent}
           </a>
@@ -680,7 +680,7 @@ function CollapsibleChapterList({
           <button
             type="button"
             onClick={() => onSelectChapter(c.id)}
-            className="flex min-w-0 flex-1 items-center gap-3 text-left"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
           >
             {innerContent}
           </button>
@@ -690,9 +690,9 @@ function CollapsibleChapterList({
             href={externalHref}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Abrir capítulo no viewer oficial"
-            title="Abrir no viewer oficial"
-            className="mr-1 rounded-lg p-1.5 text-sky-400 transition-colors hover:bg-sky-500/15"
+            aria-label="Abrir capítulo no site oficial"
+            title="Abrir no site oficial"
+            className="mr-1 inline-flex h-11 w-11 items-center justify-center rounded-lg text-info-ink transition-colors hover:bg-info-500/15 sm:h-9 sm:w-9"
           >
             <ExternalLink className="h-4 w-4" />
           </a>
@@ -810,7 +810,7 @@ function CollapsibleChapterList({
                     <span className="text-sm font-bold text-foreground">
                       {group.label}
                     </span>
-                    <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 border border-emerald-500/20">
+                    <span className="rounded-full border border-success-500/25 bg-success-500/10 px-2.5 py-0.5 text-xs font-semibold text-success-ink">
                       {group.count} caps
                     </span>
                   </div>
@@ -818,7 +818,7 @@ function CollapsibleChapterList({
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <span>{isOpen ? "Recolher" : "Expandir"}</span>
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-emerald-400" />
+                      <ChevronUp className="h-4 w-4 text-success-ink" />
                     ) : (
                       <ChevronDown className="h-4 w-4" />
                     )}

@@ -148,7 +148,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-2">
-        <Clapperboard className="h-6 w-6 text-fuchsia-400" />
+        <Clapperboard className="h-6 w-6 text-brand-ink" />
         <h1 className="text-2xl font-bold">Animes</h1>
         {!loading && (
           <span className="ml-auto text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
               if (e.target.value.trim()) setCategoryId("");
             }}
             placeholder="Buscar anime por nome..."
-            className="h-10 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-fuchsia-500/70 focus:outline-none focus:ring-1 focus:ring-fuchsia-500/70"
+            className="h-11 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-brand-500/70 focus:outline-none focus:ring-1 focus:ring-brand-500/70 sm:h-10"
             aria-label="Buscar anime por nome"
           />
           {debounced !== term.trim() && (

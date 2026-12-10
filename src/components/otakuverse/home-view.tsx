@@ -23,7 +23,7 @@ function ShelfTitle({
 }) {
   return (
     <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-      <span className="text-brand-400">{icon}</span>
+      <span className="text-brand-ink">{icon}</span>
       {children}
     </h2>
   );
@@ -75,7 +75,7 @@ export function HomeView({ nav }: { nav: Nav }) {
                 />
               </div>
               <div className="min-w-0">
-                <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand-400">
+                <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand-ink">
                   <Flame className="h-3.5 w-3.5" /> Lançamento recente
                 </p>
                 <h3 className="truncate text-xl font-bold md:text-3xl">
@@ -84,7 +84,7 @@ export function HomeView({ nav }: { nav: Nav }) {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {featured.year ?? ""} {featured.audioMix ? `• ${featured.audioMix}` : ""}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur transition-colors group-hover:bg-brand-600">
+                <span className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border/70 bg-secondary/90 px-4 py-2 text-sm font-semibold text-foreground transition-colors group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white">
                   Ver episódios →
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function HomeView({ nav }: { nav: Nav }) {
       <section>
         <ShelfTitle
           icon={
-            <span className="text-success-400">
+            <span className="text-success-ink">
               <BookOpen className="h-5 w-5" />
             </span>
           }

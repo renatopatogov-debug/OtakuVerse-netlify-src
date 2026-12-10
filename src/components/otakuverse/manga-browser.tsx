@@ -139,7 +139,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-2">
-        <BookOpen className="h-6 w-6 text-emerald-400" />
+        <BookOpen className="h-6 w-6 text-success-ink" />
         <h1 className="text-2xl font-bold">Mangás</h1>
         {!loading && (
           <span className="ml-auto text-sm text-muted-foreground">
@@ -154,7 +154,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder="Buscar mangá por nome (via MangaDex)..."
-            className="h-10 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-emerald-500/70 focus:outline-none focus:ring-1 focus:ring-emerald-500/70"
+            className="h-11 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-success-500/70 focus:outline-none focus:ring-1 focus:ring-success-500/70 sm:h-10"
             aria-label="Buscar mangá por nome"
           />
           {debounced !== term.trim() && (

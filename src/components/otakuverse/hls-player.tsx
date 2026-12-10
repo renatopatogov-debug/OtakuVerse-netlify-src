@@ -390,7 +390,7 @@ export function HlsPlayer({
             )}
             {s.label} · {s.provider}
             {s.direct ? (
-              <span className="text-[9px] uppercase text-emerald-400">
+              <span className="text-[11px] font-semibold uppercase text-success-ink">
                 direto
               </span>
             ) : null}
@@ -403,7 +403,7 @@ export function HlsPlayer({
               setStatus({ key: "", value: "loading" });
               setNonce((n) => n + 1); // remonta o <video> e refaz o effect
             }}
-            className="ml-auto flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-950/30 px-2.5 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-950/60"
+            className="ml-auto flex min-h-9 items-center gap-1.5 rounded-lg border border-warning-500/40 bg-warning-500/15 px-3 py-1.5 text-xs font-semibold text-warning-ink hover:bg-warning-500/25"
           >
             <RefreshCw className="h-3 w-3" /> Tentar novamente
           </button>

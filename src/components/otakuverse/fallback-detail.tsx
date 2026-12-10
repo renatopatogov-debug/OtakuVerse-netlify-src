@@ -11,7 +11,8 @@ import {
   Star,
 } from "lucide-react";
 import { fetchJson, useAsync } from "./use-async";
-import { GENRE_PT, Poster } from "./cards";
+import { Poster } from "./cards";
+import { MediaDetailHero } from "./media-detail-hero";
 import { FavButton } from "./library";
 import type { Nav } from "./types";
 import {
@@ -292,85 +293,47 @@ export function FallbackDetail({
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho com banner/poster */}
-      <div className="relative overflow-hidden rounded-2xl border border-border/60">
-        {data.anilist?.bannerImage ? (
-          <img
-            src={data.anilist.bannerImage}
-            alt=""
-            className="h-40 w-full object-cover sm:h-56"
-            loading="lazy"
-          />
-        ) : (
-          <div className="h-28 w-full bg-gradient-to-r from-amber-950/60 via-zinc-900 to-fuchsia-950/60 sm:h-40" />
-        )}
-        <div className="flex flex-col gap-4 p-4 sm:flex-row sm:p-5">
-          <div className="-mt-16 w-28 shrink-0 sm:-mt-24 sm:w-36">
-            <div className="aspect-[2/3] w-full overflow-hidden rounded-xl border border-border/60 shadow-xl">
-              <Poster
-                src={data.posterUrl}
-                alt={data.title}
-                icon="anime"
-                className="h-full w-full"
-              />
-            </div>
-          </div>
-          <div className="min-w-0 flex-1 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-amber-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                FONTE ALTERNATIVA
+      <MediaDetailHero
+        title={data.title}
+        posterUrl={data.posterUrl}
+        bannerUrl={data.anilist?.bannerImage}
+        genres={data.anilist?.genres ?? undefined}
+        description={data.synopsis}
+        descriptionLimit={400}
+        eyebrow={
+          <>
+            <span className="rounded bg-warning-700 px-1.5 py-0.5 text-[11px] font-bold text-white">
+              FONTE ALTERNATIVA
+            </span>
+            <span className="text-xs text-muted-foreground">
+              assistiranimesonline.net
+            </span>
+            <FavButton
+              entry={{
+                key: `fb:${data.slug}`,
+                kind: "anime",
+                title: data.title,
+                posterUrl: data.posterUrl,
+                slug: data.slug,
+                year: null,
+              }}
+            />
+            {score10 ? (
+              <span className="flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 text-xs font-bold text-warning-400">
+                <Star className="h-3 w-3" fill="currentColor" /> {score10}{" "}
+                <span className="font-normal text-muted-foreground">(AniList)</span>
               </span>
-              <span className="text-[11px] text-muted-foreground">
-                assistiranimesonline.net
-              </span>
-              <FavButton
-                entry={{
-                  key: `fb:${data.slug}`,
-                  kind: "anime",
-                  title: data.title,
-                  posterUrl: data.posterUrl,
-                  slug: data.slug,
-                  year: null,
-                }}
-              />
-              {score10 ? (
-                <span className="flex items-center gap-1 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-400">
-                  <Star className="h-3 w-3" fill="currentColor" /> {score10}{" "}
-                  <span className="font-normal text-muted-foreground">
-                    (AniList)
-                  </span>
-                </span>
-              ) : null}
-            </div>
-            <h1 className="text-2xl font-bold leading-tight">{data.title}</h1>
-            {data.anilist?.genres?.length ? (
-              <div className="flex flex-wrap gap-1.5">
-                {data.anilist.genres.slice(0, 6).map((g) => (
-                  <span
-                    key={g}
-                    className="rounded-full border border-border/60 bg-secondary/60 px-2.5 py-0.5 text-[11px] text-muted-foreground"
-                  >
-                    {GENRE_PT[g] ?? g}
-                  </span>
-                ))}
-              </div>
             ) : null}
-            {data.synopsis ? (
-              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                {data.synopsis.slice(0, 400)}
-                {(data.synopsis.length ?? 0) > 400 ? "..." : ""}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* Player via myembed (construído com o TMDB ID do catálogo) */}
       {data.tmdbId ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <PlayCircle className="h-5 w-5 text-amber-400" />
+              <PlayCircle className="h-5 w-5 text-warning-ink" />
               <h2 className="text-lg font-bold">
                 Episódio {ep}
                 {data.episodes.find((e) => e.number === ep)?.title
@@ -381,15 +344,15 @@ export function FallbackDetail({
             <button
               type="button"
               onClick={() => setCompatIframe((v) => !v)}
-              className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              className={`min-h-10 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 compatIframe
-                  ? "border-amber-500/60 bg-amber-950/50 text-amber-300 hover:bg-amber-950/70"
-                  : "border-emerald-500/40 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-950/50"
+                  ? "border-warning-500/60 bg-warning-500/15 text-warning-ink hover:bg-warning-500/25"
+                  : "border-success-500/40 bg-success-500/15 text-success-ink hover:bg-success-500/25"
               }`}
             >
               {compatIframe
-                ? "Modo compatibilidade ativo (reativar bloqueio de pop-ups)"
-                : "Bloqueio de pop-ups ativo · Player não abriu?"}
+                ? "Modo compatibilidade ativo (reativar proteção)"
+                : "Proteção de pop-ups ativa · Vídeo não abriu?"}
             </button>
           </div>
           <div className="overflow-hidden rounded-xl border border-border/60 bg-black">
@@ -409,11 +372,10 @@ export function FallbackDetail({
               className="aspect-video w-full"
             />
           </div>
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Player alternativo (myembed) construído a partir do TMDB ID{" "}
-            {data.tmdbId}. Pop-ups e redirecionamentos externos ficam bloqueados
-            por padrão; se algum servidor interno exigir liberação para iniciar o
-            vídeo, use o botão acima para alternar o modo de compatibilidade.
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Fonte alternativa com bloqueio padrão de pop-ups e redirecionamentos.
+            Se o reprodutor exigir liberação para iniciar o vídeo, use o botão
+            acima para alternar para o modo de compatibilidade.
           </p>
         </div>
       ) : (
@@ -436,7 +398,7 @@ export function FallbackDetail({
             {data.episodes.length > visible ? (
               <button
                 onClick={() => setVisible((v) => v + EP_CHUNK)}
-                className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-950/60"
+                className="min-h-10 rounded-lg border border-warning-500/40 bg-warning-500/15 px-3 py-1.5 text-xs font-semibold text-warning-ink hover:bg-warning-500/25"
               >
                 Mostrar mais ({data.episodes.length - visible} restantes)
               </button>
@@ -453,28 +415,28 @@ export function FallbackDetail({
                     trackEpisode(e.number);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className={`flex items-center gap-3 rounded-xl border p-2.5 text-left transition-colors ${
+                  className={`flex min-h-12 items-center gap-3 rounded-xl border p-2.5 text-left transition-colors ${
                     e.number === ep
-                      ? "border-amber-500/70 bg-amber-950/40"
-                      : "border-border/60 bg-card/60 hover:border-amber-500/40 hover:bg-secondary/60"
+                      ? "border-warning-500/70 bg-warning-500/10"
+                      : "border-border/60 bg-card/60 hover:border-warning-500/40 hover:bg-secondary/60"
                   }`}
                   aria-label={`Assistir episódio ${e.number}${e.title ? ` — ${e.title}` : ""}`}
                 >
                   <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs font-bold">
                     {e.number}
                     {p?.watched ? (
-                      <CheckCircle2 className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-emerald-600 text-white" />
+                      <CheckCircle2 className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-emerald-700 text-white" />
                     ) : null}
                   </span>
                   <span className="line-clamp-2 flex-1 text-xs leading-snug text-muted-foreground">
                     {e.title ?? `Episódio ${e.number}`}
                   </span>
                   {p && !p.watched && p.pct ? (
-                    <span className="shrink-0 text-[9px] font-bold text-fuchsia-400">
+                    <span className="shrink-0 text-[11px] font-bold text-brand-ink">
                       {p.pct}%
                     </span>
                   ) : p?.watched ? (
-                    <span className="shrink-0 text-[9px] font-bold uppercase text-emerald-400">
+                    <span className="shrink-0 text-[11px] font-bold uppercase text-success-ink">
                       visto
                     </span>
                   ) : null}

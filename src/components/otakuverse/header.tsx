@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
+  Check,
   Clapperboard,
   Clock,
   Download as DownloadIcon,
@@ -30,16 +31,20 @@ import { Poster, type AnimeItemUI, type MangaItemUI } from "./cards";
 import { fetchJson } from "./use-async";
 import type { StackItem } from "./types";
 
-const NEXT_THEME: Record<ThemePref, ThemePref> = {
-  dark: "amoled",
-  amoled: "light",
-  light: "dark",
-};
+const THEME_OPTIONS: readonly {
+  id: ThemePref;
+  label: string;
+  hint: string;
+}[] = [
+  { id: "dark", label: "Escuro padrão", hint: "Cinza profundo" },
+  { id: "amoled", label: "Preto AMOLED", hint: "Preto puro (#000)" },
+  { id: "light", label: "Claro", hint: "Alto contraste diurno" },
+];
 
 const THEME_LABELS: Record<ThemePref, string> = {
-  dark: "Tema: Escuro",
-  amoled: "Tema: Preto AMOLED",
-  light: "Tema: Claro",
+  dark: "Aparência: Escuro padrão",
+  amoled: "Aparência: Preto AMOLED",
+  light: "Aparência: Claro",
 };
 
 export function Header({
@@ -69,6 +74,7 @@ export function Header({
       : termState.value;
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [debouncedTerm, setDebouncedTerm] = useState("");
   const [liveState, setLiveState] = useState<{
     q: string;
@@ -78,6 +84,7 @@ export function Header({
 
   const formBoxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const themeMenuRef = useRef<HTMLDivElement>(null);
 
   const { entries: favs } = useFavorites();
   const { entries: dls } = useDownloads();
@@ -90,15 +97,22 @@ export function Header({
       const k = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && k === "k") {
         e.preventDefault();
+        setThemeMenuOpen(false);
         inputRef.current?.focus();
         inputRef.current?.select();
         setDropdownOpen(true);
         return;
       }
-      if (e.key === "Escape" && dropdownOpen) {
-        setDropdownOpen(false);
-        inputRef.current?.blur();
-        return;
+      if (e.key === "Escape") {
+        if (themeMenuOpen) {
+          setThemeMenuOpen(false);
+          return;
+        }
+        if (dropdownOpen) {
+          setDropdownOpen(false);
+          inputRef.current?.blur();
+          return;
+        }
       }
       if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const t = e.target as HTMLElement | null;
@@ -112,25 +126,30 @@ export function Header({
           return;
         }
         e.preventDefault();
+        setThemeMenuOpen(false);
         inputRef.current?.focus();
         setDropdownOpen(true);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [dropdownOpen]);
+  }, [dropdownOpen, themeMenuOpen]);
 
-  // Fecha o dropdown ao clicar fora
+  // Fecha dropdown de busca e popover de tema ao clicar fora
   useEffect(() => {
-    if (!dropdownOpen) return;
+    if (!dropdownOpen && !themeMenuOpen) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (formBoxRef.current && !formBoxRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (dropdownOpen && formBoxRef.current && !formBoxRef.current.contains(target)) {
         setDropdownOpen(false);
+      }
+      if (themeMenuOpen && themeMenuRef.current && !themeMenuRef.current.contains(target)) {
+        setThemeMenuOpen(false);
       }
     };
     window.addEventListener("pointerdown", onPointerDown);
     return () => window.removeEventListener("pointerdown", onPointerDown);
-  }, [dropdownOpen]);
+  }, [dropdownOpen, themeMenuOpen]);
 
   // Debounce da busca instantânea (280ms)
   useEffect(() => {
@@ -291,12 +310,12 @@ export function Header({
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-7xl items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+        <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5">
           {canBack ? (
             <button
               type="button"
               onClick={onBack}
-              className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:min-h-10 sm:min-w-10"
               aria-label="Voltar"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -304,15 +323,19 @@ export function Header({
           ) : null}
 
           <button
+            type="button"
             onClick={() => onNavigate({ t: "home" })}
-            className="flex shrink-0 items-center gap-2"
+            className={cn(
+              "min-h-10 shrink-0 items-center gap-2 rounded-lg px-1",
+              canBack ? "hidden sm:inline-flex" : "inline-flex",
+            )}
             aria-label="OtakuVerse — Início"
           >
             <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-grape-700 shadow-md shadow-brand-950/50">
               <Sparkles className="h-4 w-4 text-white" />
             </span>
             <span className="hidden text-lg font-extrabold tracking-tight sm:block">
-              <span className="bg-gradient-to-r from-brand-400 to-grape-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand-ink to-grape-ink bg-clip-text text-transparent">
                 OtakuVerse
               </span>
             </span>
@@ -359,8 +382,8 @@ export function Header({
                   setDropdownOpen(true);
                 }}
                 onKeyDown={onSearchKeyDown}
-                placeholder="Buscar animes e mangás..."
-                className="h-10 w-full rounded-lg border border-input bg-card/70 pl-9 pr-8 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-500/70 focus:outline-none focus:ring-1 focus:ring-brand-500/70 lg:pr-14"
+                placeholder="Buscar..."
+                className="h-11 w-full rounded-lg border border-input bg-card/70 pl-9 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-500/70 focus:outline-none focus:ring-1 focus:ring-brand-500/70 sm:h-10 lg:pr-14"
                 aria-label="Buscar animes e mangás"
                 role="combobox"
                 aria-expanded={listboxVisible}
@@ -379,13 +402,13 @@ export function Header({
                     setTermState({ queryKey: searchQuery, value: "" });
                     inputRef.current?.focus();
                   }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
+                  className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground before:absolute before:-inset-1.5 hover:text-foreground"
                   aria-label="Limpar busca"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-border/80 bg-secondary/70 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground lg:inline">
+                <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-border/80 bg-secondary/70 px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground lg:inline">
                   Ctrl K
                 </kbd>
               )}
@@ -395,15 +418,15 @@ export function Header({
               (term.trim().length >= 2 || recentSearches.length > 0) ? (
                 <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-[75vh] overflow-y-auto rounded-xl border border-border/80 bg-popover p-2.5 text-popover-foreground shadow-2xl">
                   {term.trim().length < 2 ? (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between px-1.5">
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                           Buscas recentes
                         </span>
                         <button
                           type="button"
                           onClick={clearRecentSearches}
-                          className="text-[11px] text-muted-foreground hover:text-foreground"
+                          className="min-h-8 rounded px-2 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
                         >
                           Limpar
                         </button>
@@ -414,9 +437,9 @@ export function Header({
                             key={r}
                             type="button"
                             onClick={() => submitSearch(r)}
-                            className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-secondary/60 px-2.5 py-1 text-xs font-medium hover:border-brand-500/50 hover:text-foreground"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border/70 bg-secondary/60 px-3 py-1 text-xs font-medium hover:border-brand-500/50 hover:text-foreground"
                           >
-                            <Clock className="h-3 w-3 text-muted-foreground" />
+                            <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                             {r}
                           </button>
                         ))}
@@ -424,7 +447,7 @@ export function Header({
                     </div>
                   ) : liveLoading ? (
                     <div className="flex items-center justify-center gap-2 py-6 text-xs text-muted-foreground">
-                      <Loader2 className="h-4 w-4 animate-spin text-brand-400" />
+                      <Loader2 className="h-4 w-4 animate-spin text-brand-ink" />
                       Buscando sugestões...
                     </div>
                   ) : liveAnimes.length === 0 && liveMangas.length === 0 ? (
@@ -435,7 +458,7 @@ export function Header({
                       <button
                         type="button"
                         onClick={() => submitSearch(term)}
-                        className="rounded-lg bg-brand-600/90 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
+                        className="min-h-10 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-500"
                       >
                         Pesquisar em todas as fontes (Enter)
                       </button>
@@ -449,7 +472,7 @@ export function Header({
                       >
                       {liveAnimes.length > 0 ? (
                         <div>
-                          <p className="mb-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-400">
+                          <p className="mb-1 px-1.5 text-xs font-bold uppercase tracking-wider text-brand-ink">
                             Animes
                           </p>
                           <div className="space-y-1">
@@ -462,7 +485,7 @@ export function Header({
                                 aria-selected={i === activeIdx}
                                 onClick={() => openSuggestion(flatOptions[i])}
                                 className={cn(
-                                  "flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80",
+                                  "flex min-h-11 w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80",
                                   i === activeIdx && "bg-secondary/80",
                                 )}
                               >
@@ -478,7 +501,7 @@ export function Header({
                                   <p className="truncate text-xs font-semibold">
                                     {a.name}
                                   </p>
-                                  <p className="text-[11px] text-muted-foreground">
+                                  <p className="text-xs text-muted-foreground">
                                     Anime{a.year ? ` · ${a.year}` : ""}
                                   </p>
                                 </div>
@@ -490,7 +513,7 @@ export function Header({
 
                       {liveMangas.length > 0 ? (
                         <div>
-                          <p className="mb-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-success-400">
+                          <p className="mb-1 px-1.5 text-xs font-bold uppercase tracking-wider text-success-ink">
                             Mangás
                           </p>
                           <div className="space-y-1">
@@ -507,7 +530,7 @@ export function Header({
                                   openSuggestion(flatOptions[liveAnimes.length + i])
                                 }
                                 className={cn(
-                                  "flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80",
+                                  "flex min-h-11 w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-secondary/80",
                                   liveAnimes.length + i === activeIdx &&
                                     "bg-secondary/80",
                                 )}
@@ -524,7 +547,7 @@ export function Header({
                                   <p className="truncate text-xs font-semibold">
                                     {m.title}
                                   </p>
-                                  <p className="text-[11px] text-muted-foreground">
+                                  <p className="text-xs text-muted-foreground">
                                     Mangá{m.year ? ` · ${m.year}` : ""}
                                   </p>
                                 </div>
@@ -538,7 +561,7 @@ export function Header({
                       <button
                         type="button"
                         onClick={() => submitSearch(term)}
-                        className="w-full rounded-lg border border-border/70 bg-secondary/60 py-1.5 text-center text-xs font-semibold hover:bg-secondary"
+                        className="min-h-10 w-full rounded-lg border border-border/70 bg-secondary/60 py-2 text-center text-xs font-semibold hover:bg-secondary"
                       >
                         Ver todos os resultados para “{term.trim()}” (Enter)
                       </button>
@@ -548,48 +571,95 @@ export function Header({
               ) : null}
             </form>
 
-            {/* Alternar tema (Escuro / AMOLED / Claro) */}
-            <button
-              type="button"
-              onClick={() => setTheme(NEXT_THEME[theme])}
-              className="relative shrink-0 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              aria-label={THEME_LABELS[theme]}
-              title={`${THEME_LABELS[theme]} (clique para alternar)`}
-            >
-              {theme === "light" ? (
-                <Sun className="h-5 w-5 text-warning-500" />
-              ) : (
-                <Moon
-                  className={cn(
-                    "h-5 w-5",
-                    theme === "amoled" && "text-brand-400",
-                  )}
-                />
-              )}
-              {theme === "amoled" ? (
-                <span className="absolute -bottom-0.5 right-0 rounded bg-brand-600 px-1 text-[7px] font-extrabold leading-tight text-white">
-                  OLED
-                </span>
-              ) : null}
-            </button>
+            {/* Seletor de Aparência (Escuro / Preto AMOLED / Claro) */}
+            <div ref={themeMenuRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setDropdownOpen(false);
+                  setThemeMenuOpen((o) => !o);
+                }}
+                aria-expanded={themeMenuOpen}
+                aria-haspopup="menu"
+                className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:min-h-10 sm:min-w-10"
+                aria-label={THEME_LABELS[theme]}
+                title={THEME_LABELS[theme]}
+              >
+                {theme === "light" ? (
+                  <Sun className="h-5 w-5 text-warning-ink" />
+                ) : (
+                  <Moon
+                    className={cn(
+                      "h-5 w-5",
+                      theme === "amoled" && "text-brand-ink",
+                    )}
+                  />
+                )}
+              </button>
 
-            {/* Downloads offline */}
+              {themeMenuOpen ? (
+                <div
+                  role="menu"
+                  aria-label="Selecionar aparência"
+                  className="absolute right-0 top-[calc(100%+6px)] z-50 w-56 rounded-xl border border-border/80 bg-popover p-1.5 text-popover-foreground shadow-2xl"
+                >
+                  <p className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+                    Aparência
+                  </p>
+                  {THEME_OPTIONS.map((opt) => {
+                    const selected = theme === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={selected}
+                        onClick={() => {
+                          setTheme(opt.id);
+                          setThemeMenuOpen(false);
+                        }}
+                        className={cn(
+                          "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors sm:min-h-10",
+                          selected
+                            ? "bg-secondary text-foreground"
+                            : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
+                        )}
+                      >
+                        <span>
+                          <span className="block text-sm font-medium leading-tight">
+                            {opt.label}
+                          </span>
+                          <span className="block text-xs text-muted-foreground">
+                            {opt.hint}
+                          </span>
+                        </span>
+                        {selected ? (
+                          <Check className="h-4 w-4 shrink-0 text-brand-ink" />
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+
+            {/* Downloads offline (desktop) */}
             <button
               type="button"
               onClick={() => onNavigate({ t: "downloads" })}
               aria-current={active === "downloads" ? "page" : undefined}
               className={cn(
-                "relative hidden shrink-0 rounded-lg p-2 transition-colors sm:inline-flex",
+                "relative hidden min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg transition-colors sm:inline-flex",
                 active === "downloads"
-                  ? "bg-secondary text-success-400"
-                  : "text-muted-foreground hover:bg-secondary hover:text-success-300",
+                  ? "bg-secondary text-success-ink"
+                  : "text-muted-foreground hover:bg-secondary hover:text-success-ink",
               )}
               aria-label={`Downloads offline (${dls.length})`}
               title="Downloads offline"
             >
               <DownloadIcon className="h-5 w-5" />
               {dls.length > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-600 px-1 text-[9px] font-bold text-white shadow">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-700 px-1 text-[10px] font-bold text-white shadow">
                   {dls.length > 99 ? "99+" : dls.length}
                 </span>
               ) : null}
@@ -601,10 +671,10 @@ export function Header({
               onClick={() => onNavigate({ t: "favorites" })}
               aria-current={active === "favorites" ? "page" : undefined}
               className={cn(
-                "relative shrink-0 rounded-lg p-2 transition-colors",
+                "relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg transition-colors sm:min-h-10 sm:min-w-10",
                 active === "favorites"
-                  ? "bg-secondary text-love-400"
-                  : "text-muted-foreground hover:bg-secondary hover:text-love-300",
+                  ? "bg-secondary text-love-ink"
+                  : "text-muted-foreground hover:bg-secondary hover:text-love-ink",
               )}
               aria-label={`Meus favoritos (${favs.length})`}
               title="Meus favoritos"
@@ -617,7 +687,7 @@ export function Header({
                 fill={favs.length > 0 ? "currentColor" : "none"}
               />
               {favs.length > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-love-600 px-1 text-[9px] font-bold text-white shadow">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-love-600 px-1 text-[10px] font-bold text-white shadow">
                   {favs.length > 99 ? "99+" : favs.length}
                 </span>
               ) : null}
@@ -629,7 +699,7 @@ export function Header({
       {/* Bottom Tab Bar nativa no Mobile (oculta dentro do leitor imersivo) */}
       {showMobileBottomNav ? (
         <nav
-          className="fixed inset-x-0 bottom-0 z-50 flex border-t border-border/60 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-50 flex border-t border-border/60 bg-background/95 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
           aria-label="Navegação mobile"
         >
           {tabs.map((tab) => (
@@ -639,26 +709,26 @@ export function Header({
               onClick={() => onNavigate(tab.item)}
               aria-current={active === tab.key ? "page" : undefined}
               className={cn(
-                "relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold transition-colors",
+                "relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold transition-colors",
                 active === tab.key
-                  ? "text-brand-400"
+                  ? "text-brand-ink"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
               {tab.key === "home" ? (
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-5 w-5" />
               ) : tab.key === "animes" ? (
-                <Clapperboard className="h-4 w-4" />
+                <Clapperboard className="h-5 w-5" />
               ) : tab.key === "mangas" ? (
-                <BookOpen className="h-4 w-4" />
+                <BookOpen className="h-5 w-5" />
               ) : tab.key === "arcade" ? (
-                <Gamepad2 className="h-4 w-4" />
+                <Gamepad2 className="h-5 w-5" />
               ) : (
-                <DownloadIcon className="h-4 w-4" />
+                <DownloadIcon className="h-5 w-5" />
               )}
               <span>{tab.label}</span>
               {tab.key === "downloads" && dls.length > 0 ? (
-                <span className="absolute right-[24%] top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-success-600 px-1 text-[8px] font-bold text-white">
+                <span className="absolute right-[22%] top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-700 px-1 text-[10px] font-bold text-white">
                   {dls.length > 9 ? "9+" : dls.length}
                 </span>
               ) : null}

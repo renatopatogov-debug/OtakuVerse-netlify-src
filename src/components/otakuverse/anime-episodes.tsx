@@ -43,11 +43,11 @@ export function SeasonPicker({
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex min-w-0 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary"
+        className="flex min-h-11 min-w-0 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary sm:min-h-10"
       >
-        <TvMinimalPlay className="h-4 w-4 shrink-0 text-fuchsia-400" />
+        <TvMinimalPlay className="h-4 w-4 shrink-0 text-brand-ink" />
         <span className="max-w-[240px] truncate">{cur?.name ?? "Temporadas"}</span>
-        <span className="shrink-0 text-[10px] text-muted-foreground">
+        <span className="shrink-0 text-xs text-muted-foreground">
           {seasons.length} temporadas
         </span>
         <ChevronDown
@@ -195,11 +195,11 @@ export function AnimeEpisodeList({
                         </span>
                       ) : null}
                       {watched ? (
-                        <span className="absolute right-1 top-1 flex items-center gap-0.5 rounded bg-emerald-600/90 px-1 py-0.5 text-[9px] font-bold text-white">
+                        <span className="absolute right-1 top-1 flex items-center gap-0.5 rounded bg-emerald-700/95 px-1.5 py-0.5 text-[10px] font-bold text-white">
                           <CheckCircle2 className="h-2.5 w-2.5" /> ASSISTIDO
                         </span>
                       ) : pct != null && pct > 0 ? (
-                        <span className="absolute right-1 top-1 rounded bg-fuchsia-600/90 px-1 py-0.5 text-[9px] font-bold text-white">
+                        <span className="absolute right-1 top-1 rounded bg-fuchsia-600/95 px-1.5 py-0.5 text-[10px] font-bold text-white">
                           {pct}%
                         </span>
                       ) : null}
@@ -213,19 +213,19 @@ export function AnimeEpisodeList({
                       ) : null}
                     </div>
                     <div className="min-w-0 flex-1 py-1">
-                      <p className="text-xs font-semibold text-fuchsia-400">
+                      <p className="text-xs font-semibold text-brand-ink">
                         EP {n ?? "?"}
                       </p>
                       <p className="line-clamp-2 text-sm font-medium leading-snug">
                         {zipT || ep.title || "Episódio"}
                       </p>
                       {zipT && ep.title ? (
-                        <p className="mt-0.5 line-clamp-1 text-[10px] text-muted-foreground/70">
+                        <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
                           {ep.title}
                         </p>
                       ) : null}
                       {ep.audioType ? (
-                        <p className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">
+                        <p className="mt-1 text-[11px] uppercase tracking-wide text-muted-foreground">
                           {ep.audioType}
                         </p>
                       ) : null}

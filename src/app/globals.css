@@ -136,6 +136,14 @@
   --color-info-800: var(--color-sky-800);
   --color-info-900: var(--color-sky-900);
   --color-info-950: var(--color-sky-950);
+
+  /* Tokens adaptativos de texto/ícone com contraste WCAG AA (>= 4.5:1) em Light, Dark e AMOLED */
+  --color-brand-ink: var(--brand-ink);
+  --color-grape-ink: var(--grape-ink);
+  --color-success-ink: var(--success-ink);
+  --color-warning-ink: var(--warning-ink);
+  --color-love-ink: var(--love-ink);
+  --color-info-ink: var(--info-ink);
 }
 
 :root {
@@ -171,6 +179,12 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --brand-ink: oklch(0.47 0.24 323);
+  --grape-ink: oklch(0.46 0.23 290);
+  --success-ink: oklch(0.44 0.14 163);
+  --warning-ink: oklch(0.47 0.14 55);
+  --love-ink: oklch(0.47 0.20 15);
+  --info-ink: oklch(0.46 0.15 235);
 }
 
 .dark {
@@ -206,6 +220,12 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --brand-ink: var(--color-fuchsia-400);
+  --grape-ink: var(--color-violet-400);
+  --success-ink: var(--color-emerald-400);
+  --warning-ink: var(--color-amber-400);
+  --love-ink: var(--color-rose-400);
+  --info-ink: var(--color-sky-400);
 }
 
 .dark.amoled {
@@ -318,10 +338,21 @@
 
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
   .animate-fade-up,
   .heart-pop,
   .progress-glow,
-  .resume-glow {
-    animation: none;
+  .resume-glow,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+  .transition-transform,
+  .transition-all {
+    transition-duration: 0.01ms !important;
   }
 }

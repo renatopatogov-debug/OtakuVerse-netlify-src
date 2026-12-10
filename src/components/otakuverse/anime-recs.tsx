@@ -69,11 +69,11 @@ export function AnimeRecs({
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 line-clamp-2 text-xs font-medium leading-tight group-hover:text-brand-300">
+              <p className="mt-2 line-clamp-2 text-xs font-medium leading-tight group-hover:text-brand-ink">
                 {title}
               </p>
               {m.seasonYear ? (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {m.seasonYear}
                 </p>
               ) : null}
@@ -81,7 +81,7 @@ export function AnimeRecs({
           );
         })}
       </div>
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         Toque em um título para abrir direto no catálogo (ou buscar se ainda não estiver indexado).
       </p>
     </section>

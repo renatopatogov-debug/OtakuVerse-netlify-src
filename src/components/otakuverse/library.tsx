@@ -36,10 +36,10 @@ export function FavButton({
         toggle(entry);
       }}
       className={cn(
-        "group/fav inline-flex items-center gap-1.5 rounded-full border backdrop-blur transition-all duration-200 active:scale-90",
+        "group/fav inline-flex min-h-11 items-center gap-1.5 rounded-full border transition-all duration-200 active:scale-90 sm:min-h-9",
         active
-          ? "border-love-500/60 bg-love-950/50 text-love-400"
-          : "border-white/20 bg-black/40 text-muted-foreground hover:border-love-500/40 hover:text-love-300",
+          ? "border-love-500/60 bg-love-500/15 text-love-ink"
+          : "border-border/70 bg-card/85 text-muted-foreground hover:border-love-500/50 hover:text-love-ink",
         size === "lg" ? "px-4 py-2 text-sm font-semibold" : "px-3 py-1.5 text-xs font-semibold",
         className,
       )}
@@ -82,7 +82,7 @@ export function AudioPrefToggle({
       <Volume2 className="mx-1 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
       {(
         [
-          { key: "leg", label: "Legendado", short: "LEG", cls: "bg-success-600 text-white" },
+          { key: "leg", label: "Legendado", short: "LEG", cls: "bg-success-700 text-white" },
           { key: "dub", label: "Dublado", short: "DUB", cls: "bg-brand-600 text-white" },
         ] as const
       ).map((opt) => (

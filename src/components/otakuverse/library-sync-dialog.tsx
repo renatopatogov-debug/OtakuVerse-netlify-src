@@ -25,134 +25,18 @@ import {
   importLibraryBackup,
 } from "@/lib/local-store";
 import { cn } from "@/lib/utils";
-
-const SHORT_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-function randomHex(bytesLen: number): string {
-  const arr = crypto.getRandomValues(new Uint8Array(bytesLen));
-  return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function randomSecret(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  let bin = "";
-  bytes.forEach((b) => {
-    bin += String.fromCharCode(b);
-  });
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function randomShortCode(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(6));
-  return Array.from(bytes, (b) => SHORT_CHARS[b % SHORT_CHARS.length]).join("");
-}
-
-function formatCode(c: string): string {
-  return c.length === 6 ? `${c.slice(0, 3)}-${c.slice(3)}` : c;
-}
-
-async function deriveAesKey(secret: string): Promise<CryptoKey | null> {
-  if (!secret || !crypto?.subtle) return null;
-  const hash = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(`p2p-share-v2:${secret}`),
-  );
-  return crypto.subtle.importKey(
-    "raw",
-    hash,
-    { name: "AES-GCM" },
-    false,
-    ["encrypt", "decrypt"],
-  );
-}
-
-async function encryptPayload(
-  secret: string,
-  obj: Record<string, unknown>,
-): Promise<Record<string, unknown>> {
-  const key = await deriveAesKey(secret);
-  if (!key) return obj;
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const plain = new TextEncoder().encode(JSON.stringify(obj));
-  const cipher = new Uint8Array(
-    await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain),
-  );
-  const toB64 = (arr: Uint8Array) => {
-    let s = "";
-    arr.forEach((b) => {
-      s += String.fromCharCode(b);
-    });
-    return btoa(s);
-  };
-  return { _e2e: 1, iv: toB64(iv), ct: toB64(cipher) };
-}
-
-async function decryptPayload(
-  secret: string,
-  payload: Record<string, unknown>,
-): Promise<Record<string, unknown>> {
-  if (payload._e2e !== 1) return payload;
-  const key = await deriveAesKey(secret);
-  if (!key) throw new Error("WebCrypto indisponível neste navegador.");
-  const fromB64 = (b64: string) =>
-    Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-  const buf = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: fromB64(String(payload.iv ?? "")) },
-    key,
-    fromB64(String(payload.ct ?? "")),
-  );
-  return JSON.parse(new TextDecoder().decode(buf)) as Record<string, unknown>;
-}
-
-function loadScriptOnce(srcs: string[], check: () => boolean): Promise<boolean> {
-  if (check()) return Promise.resolve(true);
-  return new Promise((resolve) => {
-    let idx = 0;
-    const tryNext = () => {
-      if (check()) {
-        resolve(true);
-        return;
-      }
-      if (idx >= srcs.length) {
-        resolve(false);
-        return;
-      }
-      const s = document.createElement("script");
-      s.src = srcs[idx++];
-      s.async = true;
-      s.onload = () => resolve(check());
-      s.onerror = tryNext;
-      document.head.appendChild(s);
-    };
-    tryNext();
-  });
-}
-
-function parseSyncInput(
-  raw: string,
-): { kind: "room"; roomId: string; secret: string } | { kind: "code"; code: string } | null {
-  const txt = raw.trim();
-  if (!txt) return null;
-  if (txt.includes("sync=")) {
-    try {
-      const url = new URL(txt, window.location.origin);
-      const param = url.searchParams.get("sync");
-      if (param) return parseSyncInput(param);
-    } catch {
-      const m = txt.match(/[?&]sync=([^&#\s]+)/i);
-      if (m) return parseSyncInput(decodeURIComponent(m[1]));
-    }
-  }
-  const mToken = txt.match(/^([a-zA-Z0-9_-]{6,48})\.([A-Za-z0-9_-]{16,64})$/);
-  if (mToken) {
-    return { kind: "room", roomId: mToken[1], secret: mToken[2] };
-  }
-  const cleanCode = txt.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (/^[A-Z0-9]{6}$/.test(cleanCode)) {
-    return { kind: "code", code: cleanCode };
-  }
-  return null;
-}
+import {
+  decryptPayload,
+  encryptPayload,
+  fetchIceServers,
+  formatCode,
+  loadJsQrLib,
+  loadQrCodeLib,
+  parseSyncInput,
+  randomHex,
+  randomSecret,
+  randomShortCode,
+} from "./sync-helpers";
 
 type SyncPhase =
   | { state: "idle" }
@@ -241,17 +125,6 @@ export function LibrarySyncDialog({
     onOpenChange(nextOpen);
   };
 
-  const fetchIceServers = async (): Promise<RTCIceServer[]> => {
-    try {
-      const r = await fetch("/api/ghostchat/ice", { cache: "no-store" });
-      const json = (await r.json()) as { iceServers?: RTCIceServer[] };
-      if (json.iceServers?.length) return json.iceServers;
-    } catch {
-      /* fallback STUN padrão */
-    }
-    return [{ urls: "stun:stun.l.google.com:19302" }];
-  };
-
   const startSender = useCallback(async () => {
     stopSession();
     const roomId = `lib_${randomHex(8)}`;
@@ -309,7 +182,7 @@ export function LibrarySyncDialog({
 
       const startPeerOffer = async () => {
         if (closed || pc) return;
-        setPhase({ state: "connecting", label: "Estabelecendo túnel WebRTC criptografado..." });
+        setPhase({ state: "connecting", label: "Estabelecendo conexão direta criptografada..." });
         pc = new RTCPeerConnection({ iceServers, iceCandidatePoolSize: 4 });
         const dc = pc.createDataChannel("otv-sync", { ordered: true });
 
@@ -620,13 +493,7 @@ export function LibrarySyncDialog({
     let alive = true;
     const box = qrBoxRef.current;
     box.innerHTML = "";
-    loadScriptOnce(
-      [
-        "/arcade/vendor/qrcode.min.js",
-        "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
-      ],
-      () => typeof (window as unknown as { QRCode?: unknown }).QRCode === "function",
-    ).then((ok) => {
+    loadQrCodeLib().then((ok) => {
       if (!alive || !ok || !qrBoxRef.current) return;
       const QrCtor = (
         window as unknown as {
@@ -666,14 +533,7 @@ export function LibrarySyncDialog({
       });
       scanStreamRef.current = stream;
       setScanningQr(true);
-      await loadScriptOnce(
-        [
-          "/arcade/vendor/jsQR.min.js",
-          "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js",
-        ],
-        () =>
-          typeof (window as unknown as { jsQR?: unknown }).jsQR === "function",
-      );
+      await loadJsQrLib();
 
       requestAnimationFrame(() => {
         const video = qrVideoRef.current;
@@ -758,12 +618,12 @@ export function LibrarySyncDialog({
       <DialogContent className="sm:max-w-md border-border/80 bg-card text-foreground">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Smartphone className="h-5 w-5 text-fuchsia-400" />
-            Sincronizar Dispositivos (P2P)
+            <Smartphone className="h-5 w-5 text-brand-ink" />
+            Sincronizar dispositivos
           </DialogTitle>
           <DialogDescription>
             Transfira favoritos e histórico direto entre PC e celular com
-            criptografia WebRTC, sem servidor ou login.
+            conexão criptografada de ponta a ponta, sem login.
           </DialogDescription>
         </DialogHeader>
 
@@ -776,9 +636,9 @@ export function LibrarySyncDialog({
               setTab("send");
             }}
             className={cn(
-              "rounded-lg py-1.5 text-xs font-semibold transition-colors",
+              "min-h-10 rounded-lg py-2 text-xs font-semibold transition-colors",
               tab === "send"
-                ? "bg-fuchsia-600 text-white"
+                ? "bg-brand-600 text-white"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -792,9 +652,9 @@ export function LibrarySyncDialog({
               setTab("receive");
             }}
             className={cn(
-              "rounded-lg py-1.5 text-xs font-semibold transition-colors",
+              "min-h-10 rounded-lg py-2 text-xs font-semibold transition-colors",
               tab === "receive"
-                ? "bg-emerald-600 text-white"
+                ? "bg-emerald-700 text-white"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -892,9 +752,9 @@ export function LibrarySyncDialog({
                   type="button"
                   onClick={() => setMergeMode("merge")}
                   className={cn(
-                    "rounded px-2.5 py-1 text-[11px] font-semibold",
+                    "min-h-9 rounded px-3 py-1.5 text-xs font-semibold",
                     mergeMode === "merge"
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-emerald-700 text-white"
                       : "text-muted-foreground",
                   )}
                 >
@@ -904,7 +764,7 @@ export function LibrarySyncDialog({
                   type="button"
                   onClick={() => setMergeMode("replace")}
                   className={cn(
-                    "rounded px-2.5 py-1 text-[11px] font-semibold",
+                    "min-h-9 rounded px-3 py-1.5 text-xs font-semibold",
                     mergeMode === "replace"
                       ? "bg-rose-600 text-white"
                       : "text-muted-foreground",
@@ -930,7 +790,7 @@ export function LibrarySyncDialog({
                 <button
                   type="button"
                   onClick={stopQrCamera}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-950/30 py-2 text-xs font-semibold text-rose-300"
+                  className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-love-500/50 bg-love-500/15 py-2 text-xs font-semibold text-love-ink sm:min-h-10"
                 >
                   <CircleStop className="h-4 w-4" /> Fechar câmera
                 </button>
@@ -939,7 +799,7 @@ export function LibrarySyncDialog({
               <button
                 type="button"
                 onClick={startQrCamera}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/30 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-950/50"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-success-500/40 bg-success-500/15 py-2.5 text-xs font-bold text-success-ink hover:bg-success-500/25 sm:min-h-10"
               >
                 <Camera className="h-4 w-4" /> Escanear QR Code pela câmera
               </button>
@@ -950,14 +810,14 @@ export function LibrarySyncDialog({
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value)}
                 placeholder="Código (ex: K7M-9P2) ou link..."
-                className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm"
+                className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm sm:h-10"
                 aria-label="Código rápido ou link de sincronização"
               />
               <button
                 type="button"
                 onClick={() => startReceiver(manualInput)}
                 disabled={!manualInput.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 text-xs font-bold text-white hover:bg-emerald-600 disabled:opacity-50 sm:min-h-10"
               >
                 <Send className="h-3.5 w-3.5" /> Conectar
               </button>
@@ -966,12 +826,12 @@ export function LibrarySyncDialog({
         )}
 
         {phase.state === "connecting" ? (
-          <div className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-950/20 px-3 py-2 text-xs text-amber-300">
+          <div className="flex items-center gap-2 rounded-lg border border-warning-500/40 bg-warning-500/15 px-3 py-2 text-xs text-warning-ink">
             <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
             <span>{phase.label}</span>
           </div>
         ) : phase.state === "done" ? (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-950/30 px-3 py-2.5 text-xs font-semibold text-emerald-300">
+          <div className="flex items-center gap-2 rounded-lg border border-success-500/50 bg-success-500/15 px-3 py-2.5 text-xs font-semibold text-success-ink">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{phase.message}</span>
           </div>

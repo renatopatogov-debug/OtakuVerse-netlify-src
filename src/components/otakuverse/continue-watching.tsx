@@ -118,8 +118,8 @@ function ContinueCard({
           <div className="absolute left-1.5 top-1.5 flex items-center gap-1">
             <span
               className={cn(
-                "rounded px-1.5 py-0.5 text-[10px] font-bold text-white",
-                isManga ? "bg-emerald-600/90" : "bg-black/75 backdrop-blur",
+                "rounded px-1.5 py-0.5 text-[11px] font-bold text-white",
+                isManga ? "bg-emerald-700/95" : "bg-black/80",
               )}
             >
               {isManga ? `CAP ${entry.episodeNumber ?? "?"}` : `EP ${entry.episodeNumber ?? "?"}`}
@@ -127,8 +127,8 @@ function ContinueCard({
             {!isManga && entry.audio ? (
               <span
                 className={cn(
-                  "rounded px-1 py-0.5 text-[9px] font-bold text-white",
-                  entry.audio === "dublado" ? "bg-fuchsia-600/90" : "bg-emerald-600/90",
+                  "rounded px-1.5 py-0.5 text-[11px] font-bold text-white",
+                  entry.audio === "dublado" ? "bg-fuchsia-600/95" : "bg-emerald-700/95",
                 )}
               >
                 {entry.audio === "dublado" ? "DUB" : "LEG"}
@@ -155,10 +155,10 @@ function ContinueCard({
         </div>
 
         {/* Título + tempo */}
-        <p className="mt-2 line-clamp-1 text-sm font-medium leading-tight group-hover:text-fuchsia-300">
+        <p className="mt-2 line-clamp-1 text-sm font-medium leading-tight group-hover:text-brand-ink">
           {entry.title}
         </p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {entry.episodeTitle
             ? entry.episodeTitle
             : isManga
@@ -174,12 +174,13 @@ function ContinueCard({
 
       {/* Remover */}
       <button
+        type="button"
         onClick={() => remove(entry.key)}
-        className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1 text-white/80 opacity-90 backdrop-blur transition-all hover:bg-rose-950/90 hover:text-rose-300 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+        className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/90 opacity-95 transition-all before:absolute before:-inset-1.5 hover:bg-rose-950/95 hover:text-rose-200 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
         aria-label={`Remover ${entry.title} do histórico`}
         title="Remover do histórico"
       >
-        <X className="h-3.5 w-3.5" />
+        <X className="h-4 w-4" />
       </button>
     </div>
   );
@@ -195,17 +196,18 @@ export function ContinueWatching({ nav }: { nav: Nav }) {
     <section className="animate-fade-up" aria-label="Continuar assistindo">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-bold">
-          <span className="text-fuchsia-400">
+          <span className="text-brand-ink">
             <History className="h-5 w-5" />
           </span>
           Continuar assistindo
         </h2>
         <button
+          type="button"
           onClick={() => setConfirmClearOpen(true)}
-          className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-rose-300"
+          className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-love-ink"
           aria-label="Limpar histórico"
         >
-          <Trash2 className="h-3 w-3" /> Limpar
+          <Trash2 className="h-3.5 w-3.5" /> Limpar
         </button>
       </div>
       <div className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pb-1">

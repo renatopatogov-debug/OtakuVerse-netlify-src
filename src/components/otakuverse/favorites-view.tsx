@@ -59,7 +59,7 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
         {tag ? (
           <span
             className={cn(
-              "absolute left-1.5 top-1.5 rounded px-1.5 py-0.5 text-[9px] font-bold text-white",
+              "absolute left-1.5 top-1.5 rounded px-1.5 py-0.5 text-[11px] font-bold text-white",
               tag.cls,
             )}
           >
@@ -69,19 +69,19 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
         {fav.audioMix ? (
           <div className="absolute right-1.5 top-1.5 flex gap-1">
             {fav.audioMix.toUpperCase().includes("DUB") ? (
-              <span className="rounded bg-fuchsia-600/90 px-1 py-0.5 text-[9px] font-bold text-white">
+              <span className="rounded bg-fuchsia-600/95 px-1.5 py-0.5 text-[11px] font-bold text-white">
                 DUB
               </span>
             ) : null}
             {fav.audioMix.toUpperCase().includes("LEG") ? (
-              <span className="rounded bg-emerald-600/90 px-1 py-0.5 text-[9px] font-bold text-white">
+              <span className="rounded bg-emerald-700/95 px-1.5 py-0.5 text-[11px] font-bold text-white">
                 LEG
               </span>
             ) : null}
           </div>
         ) : null}
       </div>
-      <p className="mt-2 line-clamp-2 text-sm font-medium leading-tight group-hover:text-rose-300">
+      <p className="mt-2 line-clamp-2 text-sm font-medium leading-tight group-hover:text-love-ink">
         {fav.title}
       </p>
       {fav.year ? (
@@ -108,11 +108,11 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
         <button
           type="button"
           onClick={() => toggle(fav)}
-          className="pointer-events-auto absolute bottom-1.5 right-1.5 z-10 rounded-full bg-black/70 p-1.5 text-white/80 opacity-90 backdrop-blur transition-all hover:bg-rose-950/90 hover:text-rose-300 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+          className="pointer-events-auto absolute bottom-1.5 right-1.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/90 opacity-95 transition-all before:absolute before:-inset-1.5 hover:bg-rose-950/95 hover:text-rose-200 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
           aria-label={`Remover ${fav.title} dos favoritos`}
           title="Remover dos favoritos"
         >
-          <Trash2 className="h-3.5 w-3.5" />
+          <Trash2 className="h-4 w-4" />
         </button>
       </div>
     </div>
@@ -262,7 +262,7 @@ export function FavoritesView({
       {entries.length === 0 ? (
         <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-border/70 py-16 text-center animate-fade-up">
           <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
-            <Heart className="h-7 w-7 text-rose-400/70" />
+            <Heart className="h-7 w-7 text-love-ink/75" />
             <span
               className="absolute inset-0 animate-ping rounded-full bg-rose-500/10"
               aria-hidden
@@ -281,7 +281,7 @@ export function FavoritesView({
           {animes.length > 0 ? (
             <section className="animate-fade-up">
               <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-                <span className="text-fuchsia-400">
+                <span className="text-brand-ink">
                   <Clapperboard className="h-5 w-5" />
                 </span>
                 Animes{" "}
@@ -300,7 +300,7 @@ export function FavoritesView({
           {mangas.length > 0 ? (
             <section className="animate-fade-up">
               <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-                <span className="text-emerald-400">
+                <span className="text-success-ink">
                   <BookOpen className="h-5 w-5" />
                 </span>
                 Mangás{" "}

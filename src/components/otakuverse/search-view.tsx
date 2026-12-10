@@ -35,14 +35,14 @@ export function SearchView({ q, nav }: { q: string; nav: Nav }) {
       <div>
         <h1 className="text-2xl font-bold">
           Resultados para{" "}
-          <span className="text-brand-400">“{q}”</span>
+          <span className="text-brand-ink">“{q}”</span>
         </h1>
       </div>
 
       {/* Animes */}
       <section>
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-          <Clapperboard className="h-5 w-5 text-brand-400" />
+          <Clapperboard className="h-5 w-5 text-brand-ink" />
           Animes
           {animes.data ? (
             <span className="text-sm font-normal text-muted-foreground">
@@ -70,8 +70,8 @@ export function SearchView({ q, nav }: { q: string; nav: Nav }) {
           </div>
         ) : (
           <div className="space-y-5">
-            <div className="flex items-center gap-2 rounded-xl border border-border/60 py-8 text-sm text-muted-foreground">
-              <SearchX className="h-4 w-4" /> Nenhum anime encontrado na fonte
+            <div className="flex items-center gap-2 rounded-xl border border-border/60 px-4 py-8 text-sm text-muted-foreground">
+              <SearchX className="h-4 w-4 shrink-0" /> Nenhum anime encontrado na fonte
               primária.
             </div>
             <FallbackSection q={q} nav={nav} />
@@ -82,7 +82,7 @@ export function SearchView({ q, nav }: { q: string; nav: Nav }) {
       {/* Mangás */}
       <section>
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-          <BookOpen className="h-5 w-5 text-success-400" />
+          <BookOpen className="h-5 w-5 text-success-ink" />
           Mangás
           {mangas.data ? (
             <span className="text-sm font-normal text-muted-foreground">
@@ -105,8 +105,8 @@ export function SearchView({ q, nav }: { q: string; nav: Nav }) {
             ))}
           </div>
         ) : (
-          <div className="flex items-center gap-2 rounded-xl border border-border/60 py-8 text-sm text-muted-foreground">
-            <SearchX className="h-4 w-4" /> Nenhum mangá encontrado.
+          <div className="flex items-center gap-2 rounded-xl border border-border/60 px-4 py-8 text-sm text-muted-foreground">
+            <SearchX className="h-4 w-4 shrink-0" /> Nenhum mangá encontrado.
           </div>
         )}
       </section>

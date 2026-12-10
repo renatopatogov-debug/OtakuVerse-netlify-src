@@ -11,7 +11,8 @@ import {
   Youtube,
 } from "lucide-react";
 import { fetchJson, useAsync } from "./use-async";
-import { AudioBadges, GENRE_PT, Poster } from "./cards";
+import { AudioBadges, Poster } from "./cards";
+import { MediaDetailHero } from "./media-detail-hero";
 import { TrailerDialog } from "./hero";
 import {
   AudioPrefToggle,
@@ -308,94 +309,57 @@ function AnimeDetailContent({
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho — banner HD do AniList quando disponível */}
-      <section className="relative overflow-hidden rounded-2xl border border-border/60">
-        <div className="absolute inset-0">
-          {media?.bannerImage ? (
-            <img
-              src={media.bannerImage}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <Poster
-              src={anime.posterUrl}
-              alt=""
-              icon="anime"
-              className="h-full w-full scale-110 opacity-25 blur-lg"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/30" />
-          {media?.bannerImage ? (
-            <div className="absolute inset-0 bg-gradient-to-r from-background/70 to-transparent" />
-          ) : null}
-        </div>
-        <div className="relative flex flex-col gap-5 p-5 sm:flex-row md:p-8">
-          <div className="w-32 shrink-0 self-start overflow-hidden rounded-xl shadow-2xl sm:w-40 md:w-48">
-            <Poster
-              src={media?.coverImage?.extraLarge || anime.posterUrl}
-              alt={anime.name}
-              icon="anime"
-              className="aspect-[2/3] h-auto w-full"
-            />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-extrabold leading-tight md:text-4xl">
-              {anime.name}
-            </h1>
+      <MediaDetailHero
+        title={anime.name}
+        posterUrl={media?.coverImage?.extraLarge || anime.posterUrl}
+        bannerUrl={media?.bannerImage}
+        genres={media?.genres ?? undefined}
+        description={anime.synopsis || media?.description}
+        subtitle={
+          <>
             {anime.nameEn && anime.nameEn !== anime.name ? (
               <p className="mt-1 text-sm text-muted-foreground">{anime.nameEn}</p>
             ) : null}
             {enrich.data?.titlePtBr &&
             enrich.data.titlePtBr !== anime.name &&
             enrich.data.titlePtBr !== anime.nameEn ? (
-              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-950/40 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-success-500/40 bg-success-500/10 px-2.5 py-0.5 text-xs font-medium text-success-ink">
                 <Languages className="h-3 w-3" />
                 {enrich.data.titlePtBr}
               </p>
             ) : null}
-
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-              {media?.averageScore ? (
-                <span className="inline-flex items-center gap-1 rounded bg-amber-950/70 px-2 py-1 font-bold text-amber-400">
-                  <Star className="h-3.5 w-3.5" fill="currentColor" />
-                  {(media.averageScore / 10).toFixed(1)}
-                  <span className="text-[10px] font-medium text-amber-200/70">
-                    AniList
-                  </span>
+          </>
+        }
+        meta={
+          <>
+            {media?.averageScore ? (
+              <span className="inline-flex items-center gap-1 rounded bg-warning-500/15 px-2 py-1 font-bold text-warning-ink">
+                <Star className="h-3.5 w-3.5" fill="currentColor" />
+                {(media.averageScore / 10).toFixed(1)}
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  AniList
                 </span>
-              ) : null}
-              {anime.year ? (
-                <span className="rounded bg-secondary px-2 py-1 font-medium">
-                  {anime.year}
-                </span>
-              ) : null}
-              {anime.status ? (
-                <span className="rounded bg-secondary px-2 py-1 font-medium">
-                  {anime.status}
-                </span>
-              ) : null}
-              <AudioBadges audioMix={anime.audioMix} />
-              {anime.hasNewEpisode ? (
-                <span className="animate-pulse rounded bg-amber-500 px-2 py-1 font-bold text-black">
-                  NOVO EP
-                </span>
-              ) : null}
-            </div>
-
-            {media?.genres?.length ? (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {media.genres.slice(0, 6).map((g) => (
-                  <span
-                    key={g}
-                    className="rounded-full border border-fuchsia-500/30 bg-fuchsia-950/30 px-2.5 py-0.5 text-[11px] font-medium text-fuchsia-200"
-                  >
-                    {GENRE_PT[g] ?? g}
-                  </span>
-                ))}
-              </div>
+              </span>
             ) : null}
-
+            {anime.year ? (
+              <span className="rounded bg-secondary px-2 py-1 font-medium">
+                {anime.year}
+              </span>
+            ) : null}
+            {anime.status ? (
+              <span className="rounded bg-secondary px-2 py-1 font-medium">
+                {anime.status}
+              </span>
+            ) : null}
+            <AudioBadges audioMix={anime.audioMix} />
+            {anime.hasNewEpisode ? (
+              <span className="animate-pulse rounded bg-warning-500 px-2 py-1 font-bold text-black">
+                NOVO EP
+              </span>
+            ) : null}
+          </>
+        }
+      >
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span>
                 <strong className="text-foreground">{detail.seasons.length}</strong>{" "}
@@ -452,14 +416,7 @@ function AnimeDetailContent({
                 />
               </div>
             ) : null}
-            {anime.synopsis || media?.description ? (
-              <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                {anime.synopsis || media?.description}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </section>
+      </MediaDetailHero>
 
       <TrailerDialog
         media={trailerOpen ? media : null}
@@ -536,13 +493,13 @@ function AnimeDetailContent({
               </div>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
-                  <Globe className="h-4 w-4 text-sky-400" />
+                  <Globe className="h-4 w-4 text-info-ink" />
                   Também em animesfhd.net
-                  <span className="rounded bg-sky-600/90 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                  <span className="rounded bg-info-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
                     HLS
                   </span>
                   {sfhdMatch.data && sfhdMatch.data.matches.length > 1 ? (
-                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[9px] font-semibold text-muted-foreground">
+                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
                       {sfhdMatch.data.matches.length} versões
                     </span>
                   ) : null}
@@ -554,7 +511,7 @@ function AnimeDetailContent({
                   {audioPref &&
                   sfhdPick.category &&
                   normalizeAudio(sfhdPick.category) !== audioPref ? (
-                    <span className="text-amber-400">
+                    <span className="text-warning-ink">
                       {" "}
                       · versão {audioPref === "dub" ? "dublada" : "legendada"} não
                       encontrada nesta fonte
@@ -572,7 +529,7 @@ function AnimeDetailContent({
                       seriesId: sfhdOther.seriesId,
                     })
                   }
-                  className="rounded-lg border border-border/70 bg-card/60 px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                  className="min-h-10 rounded-lg border border-border/70 bg-card/60 px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
                   title={`Versão ${sfhdOther.category === "dublado" ? "dublada" : "legendada"} no animesfhd`}
                 >
                   Ver {sfhdOther.category === "dublado" ? "dublado" : "legendado"}
@@ -585,7 +542,7 @@ function AnimeDetailContent({
                     seriesId: sfhdPick.seriesId,
                   })
                 }
-                className="rounded-lg border border-sky-500/50 bg-sky-950/40 px-4 py-2 text-sm font-semibold text-sky-300 transition-colors hover:bg-sky-950/70"
+                className="min-h-10 rounded-lg border border-info-500/50 bg-info-500/15 px-4 py-2 text-sm font-semibold text-info-ink transition-colors hover:bg-info-500/25"
               >
                 Abrir fonte HLS
               </button>
@@ -596,7 +553,7 @@ function AnimeDetailContent({
 
       {/* Fonte Tomato (1080p FHD) alternativa */}
       {tomatoPick ? (
-        <section className="rounded-2xl border border-rose-500/25 bg-rose-950/10 p-4 sm:p-5">
+        <section className="rounded-2xl border border-love-500/25 bg-love-500/5 p-4 sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <div className="h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-border/60">
@@ -609,13 +566,13 @@ function AnimeDetailContent({
               </div>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
-                  <Sparkles className="h-4 w-4 text-rose-400" />
+                  <Sparkles className="h-4 w-4 text-love-ink" />
                   Também disponível no Tomato
-                  <span className="rounded bg-rose-600/90 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                  <span className="rounded bg-love-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
                     1080p FHD
                   </span>
                   {tomatoPick.seasons.length > 1 ? (
-                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[9px] font-semibold text-muted-foreground">
+                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
                       {tomatoPick.seasons.length} temporadas/versões
                     </span>
                   ) : null}

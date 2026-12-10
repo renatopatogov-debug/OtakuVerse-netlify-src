@@ -347,7 +347,7 @@ export function TrendingSection({ nav }: { nav: Nav }) {
   if (trending.loading && !trending.data) {
     return (
       <div
-        className="relative h-[400px] animate-pulse rounded-2xl bg-zinc-800/60 md:h-[500px]"
+        className="relative h-[400px] animate-pulse rounded-2xl bg-secondary/60 md:h-[500px]"
         aria-label="Carregando destaques"
       />
     );
@@ -363,7 +363,7 @@ export function TrendingSection({ nav }: { nav: Nav }) {
       <HeroCarousel items={items} nav={nav} />
       <section>
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-          <Flame className="h-5 w-5 text-amber-400" />
+          <Flame className="h-5 w-5 text-warning-ink" />
           Em alta agora
           <span className="text-xs font-normal text-muted-foreground">
             via AniList

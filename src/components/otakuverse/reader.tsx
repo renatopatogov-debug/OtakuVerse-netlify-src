@@ -462,22 +462,22 @@ function ReaderSession({
           </span>
         </p>
 
-        <span className="rounded bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
+        <span className="rounded bg-secondary px-2 py-0.5 text-xs font-bold uppercase text-muted-foreground">
           {item.lang}
         </span>
 
         {/* Controles do leitor: Modo (Webtoon/RTL/LTR), Largura e Imersivo */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => updatePrefs({ mode: nextMode() })}
-            className="inline-flex items-center gap-1 rounded-lg border border-border/70 bg-secondary/70 px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border/70 bg-secondary/70 px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-success-500/50 hover:text-success-ink"
             title="Alternar modo de leitura (Webtoon / Mangá RTL / Ocidental LTR)"
           >
             {prefs.mode === "webtoon" ? (
-              <ScrollText className="h-3.5 w-3.5 text-emerald-400" />
+              <ScrollText className="h-3.5 w-3.5 text-success-ink" />
             ) : (
-              <Columns2 className="h-3.5 w-3.5 text-emerald-400" />
+              <Columns2 className="h-3.5 w-3.5 text-success-ink" />
             )}
             {MODE_LABELS[prefs.mode]}
           </button>
@@ -700,7 +700,7 @@ function ReaderSession({
             !showBars && "pointer-events-none translate-y-12 opacity-0",
           )}
         >
-          <span className="shrink-0 font-bold tabular-nums text-emerald-400">
+          <span className="shrink-0 font-bold tabular-nums text-success-ink">
             {clampedPage}/{totalPages}
           </span>
           <input
