@@ -181,9 +181,12 @@ export function ArcadeView() {
             key={item.id}
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-b from-card/90 to-card/50 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-950/25"
           >
+            {/* Área clicável do card: o link acessível/teclado é o botão "Jogar / Abrir" abaixo. */}
             <a
               href={item.url}
-              className="flex flex-1 flex-col gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="flex flex-1 flex-col gap-3 rounded-xl focus-visible:outline-none"
             >
               <div className="flex items-center justify-between">
                 <span className="text-4xl transition-transform duration-300 group-hover:scale-110">
@@ -213,7 +216,8 @@ export function ArcadeView() {
             <div className="mt-6 flex items-center gap-1.5 border-t border-border/40 pt-3">
               <a
                 href={item.url}
-                className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-grape-600 py-2.5 text-center text-xs font-semibold text-white shadow transition-all hover:brightness-110 group-hover:shadow-brand-950/40 sm:min-h-10"
+                aria-label={`Jogar ${item.title} (${item.category})`}
+                className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-grape-600 py-2.5 text-center text-xs font-semibold text-white shadow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70 group-hover:shadow-brand-950/40 sm:min-h-10"
               >
                 <span>Jogar / Abrir</span>
               </a>

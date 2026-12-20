@@ -274,6 +274,24 @@ export function FavoritesView({
               Toque no coração em qualquer anime ou mangá para guardá-lo aqui —
               ou use Sync QR / Importar JSON para trazer de outro dispositivo.
             </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => nav.replaceAll({ t: "animes" })}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-500/50 bg-brand-500/15 px-4 py-2 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
+              >
+                <Clapperboard className="h-4 w-4" />
+                Explorar animes
+              </button>
+              <button
+                type="button"
+                onClick={() => nav.replaceAll({ t: "mangas" })}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-success-500/50 bg-success-500/15 px-4 py-2 text-sm font-semibold text-success-ink transition-colors hover:bg-success-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
+              >
+                <BookOpen className="h-4 w-4" />
+                Explorar mangás
+              </button>
+            </div>
           </div>
         </div>
       ) : (

@@ -283,10 +283,11 @@ export function MangaDetail({
                 {STATUS_PT[manga.status] ?? manga.status}
               </span>
             ) : null}
-            <span className="rounded bg-success-600/80 px-2 py-1 font-bold text-white">
+            <span className="rounded bg-success-700 px-2 py-1 font-bold text-white">
               {data.source === "kakamanga" ? "KakaManga" : "MangaDex"}
             </span>
             <FavButton
+              size="lg"
               entry={{
                 key: `mg:${manga.id}`,
                 kind: "manga",
@@ -761,7 +762,7 @@ function CollapsibleChapterList({
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por capítulo (ex: 12)..."
             aria-label="Buscar capítulo por número ou título"
-            className="h-8 w-full rounded-lg border border-input/60 bg-background/80 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-success-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
+            className="h-10 w-full rounded-lg border border-input/60 bg-background/80 pl-8 pr-3 text-sm sm:h-9 sm:text-xs text-foreground placeholder:text-muted-foreground focus:border-success-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
           />
         </div>
 
@@ -786,7 +787,7 @@ function CollapsibleChapterList({
             <button
               type="button"
               onClick={startBatchDownload}
-              className="inline-flex items-center gap-1 rounded-lg border border-success-500/50 bg-success-500/15 px-2.5 py-1.5 text-xs font-semibold text-success-ink transition-colors hover:bg-success-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
+              className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-success-500/50 bg-success-500/15 px-3 py-1.5 text-xs font-semibold text-success-ink transition-colors hover:bg-success-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
               title={`Baixar ${nextFiveInputs.length} ${nextFiveInputs.length === 1 ? "capítulo" : "próximos capítulos"} em sequência`}
             >
               <Download className="h-3.5 w-3.5" />
@@ -798,7 +799,7 @@ function CollapsibleChapterList({
 
           <button
             onClick={() => setSortAsc(!sortAsc)}
-            className="inline-flex items-center gap-1 rounded-lg border border-border/60 bg-secondary/50 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-border/60 bg-secondary/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             title="Alternar ordem de exibição"
           >
             <ArrowUpDown className="h-3.5 w-3.5" />
@@ -809,13 +810,13 @@ function CollapsibleChapterList({
             <>
               <button
                 onClick={expandAll}
-                className="rounded-lg border border-border/60 bg-secondary/50 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="min-h-10 rounded-lg border border-border/60 bg-secondary/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 Expandir Tudo
               </button>
               <button
                 onClick={collapseAll}
-                className="rounded-lg border border-border/60 bg-secondary/50 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="min-h-10 rounded-lg border border-border/60 bg-secondary/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 Recolher Tudo
               </button>
@@ -840,7 +841,7 @@ function CollapsibleChapterList({
               >
                 <button
                   onClick={() => toggleGroup(group.id)}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/40"
+                  className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-2">

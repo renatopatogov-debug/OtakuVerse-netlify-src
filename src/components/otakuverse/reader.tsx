@@ -455,7 +455,7 @@ function ReaderSession({
           !showBars && "pointer-events-none -translate-y-4 opacity-0",
         )}
       >
-        <p className="min-w-0 flex-1 truncate text-sm font-semibold">
+        <p className="w-full min-w-0 text-sm font-semibold sm:w-auto sm:flex-1 sm:truncate">
           {item.mangaTitle}{" "}
           <span className="font-normal text-muted-foreground">
             — {item.chapterLabel}
@@ -471,8 +471,9 @@ function ReaderSession({
           <button
             type="button"
             onClick={() => updatePrefs({ mode: nextMode() })}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border/70 bg-secondary/70 px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-success-500/50 hover:text-success-ink"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border/70 bg-secondary/70 px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-success-500/50 hover:text-success-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
             title="Alternar modo de leitura (Webtoon / Mangá RTL / Ocidental LTR)"
+            aria-label={`Modo de leitura: ${MODE_LABELS[prefs.mode]}. Tocar para alternar`}
           >
             {prefs.mode === "webtoon" ? (
               <ScrollText className="h-3.5 w-3.5 text-success-ink" />
@@ -485,8 +486,9 @@ function ReaderSession({
           <button
             type="button"
             onClick={() => updatePrefs({ width: nextWidth() })}
-            className="inline-flex items-center gap-1 rounded-lg border border-border/70 bg-secondary/70 px-2.5 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1 rounded-lg border border-border/70 bg-secondary/70 px-2.5 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
             title="Alternar largura das páginas"
+            aria-label={`Largura das páginas: ${WIDTH_LABELS[prefs.width]}. Tocar para alternar`}
           >
             <Maximize2 className="h-3 w-3" />
             <span className="hidden sm:inline">{WIDTH_LABELS[prefs.width]}</span>
@@ -501,12 +503,13 @@ function ReaderSession({
             }}
             aria-pressed={prefs.immersive}
             className={cn(
-              "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition-colors",
+              "inline-flex min-h-10 min-w-10 items-center justify-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60",
               prefs.immersive
                 ? "border-success-500/60 bg-success-500/15 text-success-ink"
                 : "border-border/70 bg-secondary/70 text-muted-foreground hover:text-foreground",
             )}
             title="Modo Imersivo (atalho H ou toque no centro da página)"
+            aria-label="Modo imersivo: esconder barras de leitura"
           >
             {prefs.immersive ? (
               <EyeOff className="h-3.5 w-3.5" />
@@ -535,7 +538,7 @@ function ReaderSession({
           <button
             onClick={() => goRelative(1)}
             disabled={!canPrev}
-            className="rounded-lg border border-border p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-40"
+            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 disabled:opacity-40"
             aria-label="Capítulo anterior (mais antigo)"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -543,7 +546,7 @@ function ReaderSession({
           <button
             onClick={() => goRelative(-1)}
             disabled={!canNext}
-            className="rounded-lg border border-border p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-40"
+            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 disabled:opacity-40"
             aria-label="Próximo capítulo (mais novo)"
           >
             <ChevronRight className="h-4 w-4" />

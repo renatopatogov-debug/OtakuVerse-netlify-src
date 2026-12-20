@@ -158,8 +158,8 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
       </div>
 
       {/* Filtros */}
-      <div className="grid gap-3 sm:grid-cols-[1fr_200px_190px]">
-        <div className="relative">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1fr_200px_190px]">
+        <div className="relative col-span-2 sm:col-span-1">
           <input
             value={term}
             onChange={(e) => {
@@ -177,7 +177,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="h-10 w-full whitespace-nowrap rounded-lg border border-input bg-card/70 px-3 text-sm leading-none text-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
+          className="h-11 w-full min-w-0 truncate whitespace-nowrap rounded-lg border border-input bg-card/70 px-3 text-sm leading-none text-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 sm:h-10"
           aria-label="Filtrar por gênero"
         >
           <option value="">Todos os gêneros</option>
@@ -196,7 +196,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
               ? "Filtro de áudio disponível apenas por categoria ou lançamentos"
               : undefined
           }
-          className="h-10 w-full whitespace-nowrap rounded-lg border border-input bg-card/70 px-3 text-sm leading-none text-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-11 w-full min-w-0 truncate whitespace-nowrap rounded-lg border border-input bg-card/70 px-3 text-sm leading-none text-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:cursor-not-allowed disabled:opacity-50 sm:h-10"
           aria-label="Filtrar por áudio"
         >
           <option value="">Dublado e legendado</option>
@@ -204,7 +204,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
           <option value="LEG">Legendado</option>
         </select>
         {mode.kind === "search" ? (
-          <p className="text-xs text-muted-foreground sm:col-span-3">
+          <p className="col-span-2 text-xs text-muted-foreground sm:col-span-3">
             Filtro de áudio disponível apenas por gênero ou lançamentos; na busca por nome aparecem todas as versões.
           </p>
         ) : null}

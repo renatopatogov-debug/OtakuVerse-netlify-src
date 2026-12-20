@@ -6,6 +6,7 @@ import {
   Globe,
   Languages,
   Loader2,
+  Play,
   Sparkles,
   Star,
   Youtube,
@@ -227,6 +228,11 @@ function AnimeDetailContent({
     return [...eps].sort((a, b) => numOf(a) - numOf(b));
   }, [detail, seasonIdx, seasons]);
 
+  const firstEpisode = episodes[0] ?? null;
+  const firstEpisodeNum = firstEpisode
+    ? (epNumFromTitle(firstEpisode.title) ?? firstEpisode.episodeNumber ?? null)
+    : null;
+
   const inProgressIdx = episodes.findIndex((ep) => {
     const entry = olEntryFor(ep.id);
     return entry != null && !isWatched(entry) && (watchPercent(entry) ?? 0) > 0;
@@ -383,25 +389,41 @@ function AnimeDetailContent({
           </>
         }
       >
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
               <span>
                 <strong className="text-foreground">{detail.seasons.length}</strong>{" "}
-                temporadas
+                {detail.seasons.length === 1 ? "temporada" : "temporadas"}
               </span>
               <span>
                 <strong className="text-foreground">{detail.episodes.length}</strong>{" "}
-                episódios
+                {detail.episodes.length === 1 ? "episódio" : "episódios"}
               </span>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              {firstEpisode && !lastWatched?.episodeId && !playing ? (
+                <button
+                  type="button"
+                  onClick={() => selectEpisode(firstEpisode)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-950/40 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70"
+                >
+                  <Play className="h-4 w-4" fill="currentColor" />
+                  {firstEpisodeNum != null
+                    ? `Assistir EP ${firstEpisodeNum}`
+                    : "Assistir"}
+                </button>
+              ) : null}
               {media?.trailer?.site === "youtube" ? (
                 <button
+                  type="button"
                   onClick={() => setTrailerOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-black/60"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-secondary/80 px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
                 >
                   <Youtube className="h-4 w-4 text-red-500" />
                   Trailer
                 </button>
               ) : null}
               <FavButton
+                size="lg"
                 entry={{
                   key: `ol:${anime.upstreamCid}`,
                   kind: "anime",
@@ -498,7 +520,7 @@ function AnimeDetailContent({
         playingEpId={playing?.ep.id ?? null}
         anizip={anizip}
         entryFor={olEntryFor}
-        showCompactAudioPref={seasons.length <= 1}
+        showCompactAudioPref={false}
         onSelectEpisode={(ep) => selectEpisode(ep)}
       />
 
@@ -519,7 +541,7 @@ function AnimeDetailContent({
                 <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
                   <Globe className="h-4 w-4 text-info-ink" />
                   Também em animesfhd.net
-                  <span className="rounded bg-info-600 px-1.5 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded bg-info-700 px-1.5 py-0.5 text-xs font-bold text-white">
                     HLS
                   </span>
                   {sfhdMatch.data && sfhdMatch.data.matches.length > 1 ? (

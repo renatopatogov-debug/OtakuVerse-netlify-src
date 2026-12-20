@@ -25,6 +25,13 @@ import { cn } from "@/lib/utils";
 
 const EP_GROUP_SIZE = 25;
 
+/** Tira o prefixo redundante "T01 EP. 01 - " (o número do episódio já aparece no selo "EP n"). */
+function cleanEpTitle(title: string | null | undefined): string {
+  if (!title) return "";
+  const cleaned = title.replace(/^\s*T\d+\s*EP\.?\s*\d+\s*[-–:]\s*/i, "").trim();
+  return cleaned || title;
+}
+
 export function SeasonPicker({
   seasons,
   seasonIdx,
@@ -221,12 +228,12 @@ export function AnimeEpisodeList({
                       <p className="text-xs font-semibold text-brand-ink">
                         EP {n ?? "?"}
                       </p>
-                      <p className="line-clamp-2 text-sm font-medium leading-snug">
-                        {zipT || ep.title || "Episódio"}
+                      <p className="line-clamp-3 text-sm font-medium leading-snug">
+                        {zipT || cleanEpTitle(ep.title) || "Episódio"}
                       </p>
                       {zipT && ep.title ? (
                         <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
-                          {ep.title}
+                          {cleanEpTitle(ep.title)}
                         </p>
                       ) : null}
                       {ep.audioType ? (

@@ -77,7 +77,7 @@ function FallbackCard({
             className="h-full w-full"
           />
         </div>
-        <span className="absolute left-1.5 top-1.5 rounded bg-amber-600/90 px-1.5 py-0.5 text-xs font-bold text-white">
+        <span className="absolute left-1.5 top-1.5 rounded bg-amber-700 px-1.5 py-0.5 text-xs font-bold text-white">
           {item.source === "anip"
             ? "FALLBACK"
             : item.source === "sfhd"
@@ -85,7 +85,7 @@ function FallbackCard({
               : "FONTES"}
         </span>
         {item.source === "sfhd" ? (
-          <span className="absolute right-1.5 top-1.5 rounded bg-info-600/90 px-1.5 py-0.5 text-xs font-bold text-white">
+          <span className="absolute right-1.5 top-1.5 rounded bg-info-700 px-1.5 py-0.5 text-xs font-bold text-white">
             FHD
           </span>
         ) : null}
