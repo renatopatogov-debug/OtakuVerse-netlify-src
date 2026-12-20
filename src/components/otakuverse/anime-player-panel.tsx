@@ -308,7 +308,7 @@ export function AnimePlayerPanel({
   }, [mode, primaryUrl, tomatoPick, sfhdPick, onModeChange]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-fuchsia-500/30 bg-black shadow-2xl shadow-fuchsia-950/30">
+    <div className="overflow-hidden rounded-2xl border border-brand-500/30 bg-black shadow-2xl shadow-brand-950/30">
       {tomatoStatus.status === "ready" ? (
         <div className="space-y-2 px-2 pt-2 sm:px-3 sm:pt-3">
           <HlsPlayer
@@ -368,7 +368,7 @@ export function AnimePlayerPanel({
               );
             }}
           />
-          <p className="flex items-center gap-1.5 px-1 pb-1 text-[11px] text-rose-400">
+          <p className="flex items-center gap-1.5 px-1 pb-1 text-xs text-love-400">
             <Sparkles className="h-3.5 w-3.5" />
             Tocando pela fonte Tomato (1080p FHD
             {tomatoStatus.data.isDubbed ? " · dublado" : " · legendado"}).
@@ -442,7 +442,7 @@ export function AnimePlayerPanel({
               );
             }}
           />
-          <p className="flex items-center gap-1.5 px-1 pb-1 text-[11px] text-sky-300">
+          <p className="flex items-center gap-1.5 px-1 pb-1 text-xs text-info-300">
             <TvMinimalPlay className="h-3.5 w-3.5" />
             Tocando pela fonte HLS (animesfhd.net
             {sfhdPick?.category === "dublado" ? " · dublado" : " · legendado"})
@@ -570,7 +570,7 @@ export function AnimePlayerPanel({
                   className={cn(
                     "rounded px-2.5 py-1 text-xs font-bold transition-colors",
                     quality === q
-                      ? "bg-fuchsia-600 text-white"
+                      ? "bg-brand-600 text-white"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -592,13 +592,13 @@ export function AnimePlayerPanel({
           <button
             onClick={() => onModeChange("tomato", true)}
             disabled={tomatoStatus.status === "loading"}
-            className="flex items-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-950/40 px-2.5 py-1.5 text-xs font-semibold text-rose-300 transition-colors hover:bg-rose-950/70 disabled:opacity-60"
+            className="flex items-center gap-1.5 rounded-lg border border-love-500/50 bg-love-500/15 px-2.5 py-1.5 text-xs font-semibold text-love-ink transition-colors hover:bg-love-500/25 disabled:opacity-60"
             title="Trocar para a fonte Tomato (1080p FHD)"
           >
             {tomatoStatus.status === "loading" ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Sparkles className="h-3.5 w-3.5 text-rose-400" />
+              <Sparkles className="h-3.5 w-3.5 text-love-ink" />
             )}
             Tomato
           </button>
@@ -607,7 +607,7 @@ export function AnimePlayerPanel({
           <button
             onClick={() => onModeChange("sfhd", true)}
             disabled={fallbackStatus.status === "loading"}
-            className="flex items-center gap-1.5 rounded-lg border border-sky-500/50 bg-sky-950/40 px-2.5 py-1.5 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-950/70 disabled:opacity-60"
+            className="flex items-center gap-1.5 rounded-lg border border-info-500/50 bg-info-500/15 px-2.5 py-1.5 text-xs font-semibold text-info-ink transition-colors hover:bg-info-500/25 disabled:opacity-60"
             title="Trocar para a fonte HLS do animesfhd.net"
           >
             {fallbackStatus.status === "loading" ? (

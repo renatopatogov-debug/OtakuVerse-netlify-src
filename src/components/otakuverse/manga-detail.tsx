@@ -229,7 +229,7 @@ export function MangaDetail({
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-success-500" />
       </div>
     );
   }
@@ -250,6 +250,8 @@ export function MangaDetail({
 
   const { manga, author } = data;
   const currentChapters = langChapters[selectedLang] ?? [];
+  const firstReadable =
+    [...currentChapters].reverse().find((c) => !c.externalUrl) ?? null;
 
   return (
     <div className="space-y-6">
@@ -281,7 +283,7 @@ export function MangaDetail({
                 {STATUS_PT[manga.status] ?? manga.status}
               </span>
             ) : null}
-            <span className="rounded bg-emerald-600/80 px-2 py-1 font-bold text-white">
+            <span className="rounded bg-success-600/80 px-2 py-1 font-bold text-white">
               {data.source === "kakamanga" ? "KakaManga" : "MangaDex"}
             </span>
             <FavButton
@@ -336,13 +338,43 @@ export function MangaDetail({
                 }}
               />
             </div>
+          ) : !loadingLang && currentChapters.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {firstReadable ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const item = buildReaderItem(
+                      id,
+                      data,
+                      currentChapters,
+                      firstReadable.id,
+                    );
+                    if (item) nav.push(item);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg bg-success-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-success-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/70"
+                >
+                  <Play className="h-3.5 w-3.5" fill="currentColor" />
+                  Começar a ler
+                  {firstReadable.chapter ? ` (Cap. ${firstReadable.chapter})` : ""}
+                </button>
+              ) : (
+                <a
+                  href="#manga-chapters"
+                  className="inline-flex items-center gap-2 rounded-lg border border-success-500/40 bg-success-500/15 px-4 py-2 text-sm font-semibold text-success-ink transition-colors hover:bg-success-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/70"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  Ver capítulos ({currentChapters.length})
+                </a>
+              )}
+            </div>
           ) : null}
           {manga.tags.length ? (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {manga.tags.map((t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground"
+                  className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
                 >
                   {t}
                 </span>
@@ -360,7 +392,7 @@ export function MangaDetail({
       </section>
 
       {/* Seção de Capítulos Retrátil */}
-      <section className="space-y-4">
+      <section id="manga-chapters" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-success-ink" />
@@ -381,7 +413,7 @@ export function MangaDetail({
                 className={cn(
                   "min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                   selectedLang === opt.key
-                    ? "bg-emerald-700 text-white shadow-sm"
+                    ? "bg-success-700 text-white shadow-sm"
                     : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                 )}
               >
@@ -622,38 +654,42 @@ function CollapsibleChapterList({
             externalHref ? "text-info-ink" : "text-success-ink",
           )}
         />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-foreground">
-            {c.chapter ? `Capítulo ${c.chapter}` : "Capítulo único"}
-            {c.title ? ` — ${c.title}` : ""}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {externalHref
-              ? "Ler no site oficial · "
-              : c.pages > 0
-                ? `${c.pages} págs · `
-                : ""}
-            {formatDate(c.publishAt)}
-            {c.group ? ` · ${c.group}` : ""}
-          </p>
+        <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2.5">
+          <div className="min-w-0 flex-1">
+            <p className="line-clamp-2 text-sm font-medium leading-snug text-foreground sm:truncate">
+              {c.chapter ? `Capítulo ${c.chapter}` : "Capítulo único"}
+              {c.title ? ` — ${c.title}` : ""}
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {externalHref
+                ? "Ler no site oficial · "
+                : c.pages > 0
+                  ? `${c.pages} págs · `
+                  : ""}
+              {formatDate(c.publishAt)}
+              {c.group ? ` · ${c.group}` : ""}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
+            {lastReadId === c.id ? (
+              <span className="flex shrink-0 items-center gap-1 rounded bg-success-700 px-1.5 py-0.5 text-xs font-bold text-white shadow">
+                <Play className="h-2.5 w-2.5" fill="currentColor" /> LENDO
+              </span>
+            ) : null}
+            {externalHref ? (
+              <span className="shrink-0 rounded bg-info-500/15 px-2 py-0.5 text-xs font-bold uppercase text-info-ink">
+                Oficial
+              </span>
+            ) : c.id.startsWith(KAKA_PREFIX) ? (
+              <span className="shrink-0 rounded bg-warning-500/15 px-2 py-0.5 text-xs font-bold uppercase text-warning-ink">
+                KakaManga
+              </span>
+            ) : null}
+            <span className="shrink-0 rounded bg-secondary px-2 py-0.5 text-xs font-bold uppercase text-muted-foreground">
+              {c.lang}
+            </span>
+          </div>
         </div>
-        {lastReadId === c.id ? (
-          <span className="flex shrink-0 items-center gap-1 rounded bg-emerald-700 px-1.5 py-0.5 text-[11px] font-bold text-white shadow">
-            <Play className="h-2.5 w-2.5" fill="currentColor" /> LENDO
-          </span>
-        ) : null}
-        {externalHref ? (
-          <span className="shrink-0 rounded bg-info-500/15 px-2 py-0.5 text-[11px] font-bold uppercase text-info-ink">
-            Oficial
-          </span>
-        ) : c.id.startsWith(KAKA_PREFIX) ? (
-          <span className="shrink-0 rounded bg-warning-500/15 px-2 py-0.5 text-[11px] font-bold uppercase text-warning-ink">
-            KakaManga
-          </span>
-        ) : null}
-        <span className="shrink-0 rounded bg-secondary px-2 py-0.5 text-[11px] font-bold uppercase text-muted-foreground">
-          {c.lang}
-        </span>
       </>
     );
 
@@ -672,7 +708,7 @@ function CollapsibleChapterList({
             href={externalHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500/60 sm:gap-3"
           >
             {innerContent}
           </a>
@@ -680,7 +716,7 @@ function CollapsibleChapterList({
           <button
             type="button"
             onClick={() => onSelectChapter(c.id)}
-            className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 sm:gap-3"
           >
             {innerContent}
           </button>
@@ -724,13 +760,14 @@ function CollapsibleChapterList({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por capítulo (ex: 12)..."
-            className="h-8 w-full rounded-lg border border-input/60 bg-background/80 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            aria-label="Buscar capítulo por número ou título"
+            className="h-8 w-full rounded-lg border border-input/60 bg-background/80 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-success-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           {batch?.running ? (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-success-500/50 bg-success-500/15 px-2.5 py-1 text-xs font-semibold text-success-ink">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               <span>
                 {batch.done}/{batch.total} ({batch.label})
@@ -738,7 +775,7 @@ function CollapsibleChapterList({
               <button
                 type="button"
                 onClick={() => batchAbortRef.current?.abort()}
-                className="ml-1 rounded p-0.5 hover:bg-emerald-900/60"
+                className="ml-1 rounded p-0.5 hover:bg-success-500/25"
                 title="Cancelar download em lote"
                 aria-label="Cancelar download em lote"
               >
@@ -749,7 +786,7 @@ function CollapsibleChapterList({
             <button
               type="button"
               onClick={startBatchDownload}
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/50 bg-emerald-950/30 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-950/60"
+              className="inline-flex items-center gap-1 rounded-lg border border-success-500/50 bg-success-500/15 px-2.5 py-1.5 text-xs font-semibold text-success-ink transition-colors hover:bg-success-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60"
               title={`Baixar ${nextFiveInputs.length} ${nextFiveInputs.length === 1 ? "capítulo" : "próximos capítulos"} em sequência`}
             >
               <Download className="h-3.5 w-3.5" />

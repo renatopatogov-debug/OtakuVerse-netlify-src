@@ -77,7 +77,7 @@ function FallbackCard({
             className="h-full w-full"
           />
         </div>
-        <span className="absolute left-1.5 top-1.5 rounded bg-amber-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
+        <span className="absolute left-1.5 top-1.5 rounded bg-amber-600/90 px-1.5 py-0.5 text-xs font-bold text-white">
           {item.source === "anip"
             ? "FALLBACK"
             : item.source === "sfhd"
@@ -85,12 +85,12 @@ function FallbackCard({
               : "FONTES"}
         </span>
         {item.source === "sfhd" ? (
-          <span className="absolute right-1.5 top-1.5 rounded bg-sky-600/90 px-1.5 py-0.5 text-[9px] font-bold text-white">
+          <span className="absolute right-1.5 top-1.5 rounded bg-info-600/90 px-1.5 py-0.5 text-xs font-bold text-white">
             FHD
           </span>
         ) : null}
         {item.score ? (
-          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-amber-400 backdrop-blur">
+          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-xs font-bold text-amber-400 backdrop-blur">
             <Star className="h-2.5 w-2.5" fill="currentColor" />
             {item.score}
           </span>
@@ -163,7 +163,7 @@ export function FallbackSection({ q, nav }: { q: string; nav: Nav }) {
         A fonte primária não respondeu com resultados para “{q}”. Itens{" "}
         <span className="font-semibold text-amber-300">FALLBACK</span> abrem
         aqui mesmo (assistiranimesonline.net com player próprio),{" "}
-        <span className="font-semibold text-sky-300">HLS</span> também (animesfhd.net
+        <span className="font-semibold text-info-300">HLS</span> também (animesfhd.net
         com streaming HLS e legendas) e os demais abrem na fonte original em
         nova aba.
       </p>
@@ -302,7 +302,7 @@ export function FallbackDetail({
         descriptionLimit={400}
         eyebrow={
           <>
-            <span className="rounded bg-warning-700 px-1.5 py-0.5 text-[11px] font-bold text-white">
+            <span className="rounded bg-warning-700 px-1.5 py-0.5 text-xs font-bold text-white">
               FONTE ALTERNATIVA
             </span>
             <span className="text-xs text-muted-foreground">
@@ -425,18 +425,18 @@ export function FallbackDetail({
                   <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs font-bold">
                     {e.number}
                     {p?.watched ? (
-                      <CheckCircle2 className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-emerald-700 text-white" />
+                      <CheckCircle2 className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-success-700 text-white" />
                     ) : null}
                   </span>
                   <span className="line-clamp-2 flex-1 text-xs leading-snug text-muted-foreground">
                     {e.title ?? `Episódio ${e.number}`}
                   </span>
                   {p && !p.watched && p.pct ? (
-                    <span className="shrink-0 text-[11px] font-bold text-brand-ink">
+                    <span className="shrink-0 text-xs font-bold text-brand-ink">
                       {p.pct}%
                     </span>
                   ) : p?.watched ? (
-                    <span className="shrink-0 text-[11px] font-bold uppercase text-success-ink">
+                    <span className="shrink-0 text-xs font-bold uppercase text-success-ink">
                       visto
                     </span>
                   ) : null}

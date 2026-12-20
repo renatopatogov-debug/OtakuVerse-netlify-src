@@ -80,7 +80,7 @@ export function ChapterDlButton({
       >
         {running ? (
           pct !== null ? (
-            <span className="text-[11px] font-bold tabular-nums">{pct}%</span>
+            <span className="text-xs font-bold tabular-nums">{pct}%</span>
           ) : (
             <Loader2 className="h-4 w-4 animate-spin" />
           )

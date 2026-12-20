@@ -22,20 +22,42 @@
             --bg-tertiary: #23232b;
             --primary: #7289da;
             --primary-hover: #5b6eae;
+            --primary-fill: #4c5fd5;
+            --primary-fill-hover: #3f51b5;
             --success: #3ba55d;
+            --success-fill: #237a40;
+            --success-fill-hover: #1c6434;
             --danger: #ed4245;
+            --danger-fill: #c02b2e;
             --warning: #faa61a;
             --text-primary: #ececf1;
             --text-secondary: #a6a8b3;
-            --text-muted: #6c6f7d;
+            --text-muted: #9296a8;
             --border: #2e2f3a;
+            --border-control: #767a8f;
+            --focus-ring: #9bb2ff;
             --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
             --radius: 14px;
             --radius-sm: 8px;
             --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
         html, body {
             height: 100%;
             height: 100dvh;
@@ -60,7 +82,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
             pointer-events: none;
         }
         .back-pill, .connection-panel {
@@ -68,10 +91,11 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(24, 24, 29, 0.88);
-            border: 1px solid var(--border);
+            background: rgba(24, 24, 29, 0.92);
+            border: 1px solid var(--border-control);
             border-radius: 999px;
-            padding: 7px 14px;
+            padding: 8px 14px;
+            min-height: 36px;
             font-size: 11.5px;
             color: var(--text-primary);
             text-decoration: none;
@@ -165,7 +189,7 @@
             padding: 20px;
             overflow-y: auto;
         }
-        .auth-container { width: 100%; max-width: 440px; margin: auto; padding-top: 36px; }
+        .auth-container { width: 100%; max-width: 440px; margin: auto; padding-top: 64px; }
         .auth-logo { text-align: center; margin-bottom: 22px; }
         .auth-logo h1 { font-size: 2.1rem; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 10px; }
         .auth-logo p { color: var(--text-secondary); font-size: 13px; margin-top: 6px; }
@@ -190,14 +214,22 @@
         .form-group input {
             width: 100%;
             background: var(--bg-tertiary);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-control);
             color: var(--text-primary);
             padding: 12px 14px;
             border-radius: var(--radius-sm);
             font-size: 14px;
             transition: var(--transition);
         }
-        .form-group input:focus { border-color: var(--primary); }
+        .form-group input::placeholder { color: var(--text-muted); opacity: 1; }
+        .form-group input:focus { border-color: var(--focus-ring); }
+        .form-error {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #ff9a9c;
+            display: none;
+        }
+        .form-error.visible { display: block; }
 
         .badge-hint {
             background: rgba(114, 137, 218, 0.1);
@@ -216,10 +248,11 @@
         }
 
         .btn {
-            background: var(--primary);
-            color: white;
+            background: var(--primary-fill);
+            color: #ffffff;
             border: none;
             padding: 12px 18px;
+            min-height: 42px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-weight: 600;
@@ -231,16 +264,18 @@
             font-size: 13.5px;
             text-decoration: none;
         }
-        .btn:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-secondary { background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-primary); }
-        .btn-secondary:hover:not(:disabled) { background: #2d2e38; border-color: var(--primary); }
-        .btn-danger { background: rgba(237, 66, 69, 0.14); border: 1px solid rgba(237, 66, 69, 0.45); color: #ff8688; }
-        .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
-        .btn-success { background: var(--success); }
-        .btn-success:hover:not(:disabled) { background: #2f8c4c; }
+        .btn:hover:not(:disabled) { background: var(--primary-fill-hover); transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-secondary { background: var(--bg-tertiary); border: 1px solid var(--border-control); color: var(--text-primary); }
+        .btn-secondary:hover:not(:disabled) { background: #2d2e38; border-color: var(--focus-ring); }
+        .btn-danger { background: rgba(237, 66, 69, 0.14); border: 1px solid rgba(255, 134, 136, 0.55); color: #ff9a9c; }
+        .btn-danger:hover:not(:disabled) { background: var(--danger-fill); border-color: var(--danger-fill); color: #fff; }
+        .btn-danger-solid { background: var(--danger-fill); color: #fff; }
+        .btn-danger-solid:hover:not(:disabled) { background: #a12225; }
+        .btn-success { background: var(--success-fill); color: #fff; }
+        .btn-success:hover:not(:disabled) { background: var(--success-fill-hover); }
         .btn-full { width: 100%; }
-        .btn-sm { padding: 7px 11px; font-size: 12px; }
+        .btn-sm { padding: 8px 12px; min-height: 36px; font-size: 12px; }
 
         /* Layout Principal */
         #app-container { display: none; width: 100%; height: 100%; }
@@ -277,12 +312,13 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 8px;
+            padding: 6px 10px;
+            min-height: 32px;
             border-radius: 6px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-control);
             transition: var(--transition);
         }
-        .sidebar-back-link:hover { color: #fff; border-color: var(--primary); }
+        .sidebar-back-link:hover { color: #fff; border-color: var(--focus-ring); }
         .net-mini-badge {
             font-size: 11px;
             color: var(--text-secondary);
@@ -302,14 +338,14 @@
         }
         .user-tag { display: flex; flex-direction: column; min-width: 0; }
         .user-tag-name { font-weight: 700; font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .user-tag-status { font-size: 11px; color: var(--success); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+        .user-tag-status { font-size: 11px; color: #67d487; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
         .sidebar-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .sidebar-actions button {
             background: var(--bg-tertiary);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-control);
             color: var(--text-primary);
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             transition: var(--transition);
@@ -317,10 +353,15 @@
             align-items: center;
             justify-content: center;
         }
-        .sidebar-actions button:hover { border-color: var(--primary); color: #fff; }
+        .sidebar-actions button:hover { border-color: var(--focus-ring); color: #fff; }
 
         .contact-list { flex-grow: 1; overflow-y: auto; padding: 10px; }
         .contact-item {
+            width: 100%;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+            background: transparent;
             display: flex;
             align-items: center;
             gap: 11px;
@@ -332,12 +373,12 @@
             transition: var(--transition);
         }
         .contact-item:hover { background: var(--bg-tertiary); }
-        .contact-item.active { background: rgba(114, 137, 218, 0.16); border-color: rgba(114, 137, 218, 0.55); }
+        .contact-item.active { background: rgba(114, 137, 218, 0.18); border-color: rgba(155, 178, 255, 0.65); }
         .contact-avatar {
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #7289da, #5865f2);
+            background: linear-gradient(135deg, #4c5fd5, #5865f2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -347,18 +388,18 @@
             flex-shrink: 0;
         }
         .contact-info { flex-grow: 1; min-width: 0; }
-        .contact-name { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .contact-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-        .contact-sub.typing { color: var(--primary); font-style: italic; font-family: inherit; }
+        .contact-name { font-weight: 600; font-size: 13.5px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .contact-sub { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .contact-sub.typing { color: #9bb2ff; font-style: italic; font-family: inherit; }
         .contact-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
         .unread-badge {
-            background: var(--primary);
+            background: var(--primary-fill);
             color: #fff;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 700;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
@@ -367,20 +408,24 @@
 
         .sidebar-footer { padding: 12px 14px; background: var(--bg-tertiary); border-top: 1px solid var(--border); }
         .shortcode-banner {
+            width: 100%;
+            text-align: left;
+            font: inherit;
+            color: inherit;
             display: flex;
             align-items: center;
             justify-content: space-between;
             background: var(--bg-primary);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-control);
             border-radius: var(--radius-sm);
-            padding: 8px 11px;
+            padding: 9px 11px;
             margin-bottom: 8px;
             cursor: pointer;
             transition: var(--transition);
         }
-        .shortcode-banner:hover { border-color: var(--primary); }
-        .shortcode-label { font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.04em; }
-        .shortcode-val { font-family: monospace; font-size: 15px; font-weight: 700; color: var(--primary); letter-spacing: 1.5px; }
+        .shortcode-banner:hover { border-color: var(--focus-ring); }
+        .shortcode-label { font-size: 10.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.04em; }
+        .shortcode-val { font-family: monospace; font-size: 15px; font-weight: 700; color: #9bb2ff; letter-spacing: 1.5px; }
         .footer-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
         /* Área Principal do Chat */
@@ -394,13 +439,13 @@
             justify-content: space-between;
             gap: 10px;
         }
-        .chat-header-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .chat-header-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
         .menu-toggle {
             background: var(--bg-tertiary);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-control);
             color: var(--text-primary);
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: var(--radius-sm);
             font-size: 15px;
             cursor: pointer;
@@ -409,22 +454,29 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .menu-toggle:hover { border-color: var(--primary); }
+        .menu-toggle:hover { border-color: var(--focus-ring); }
         .chat-user-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .chat-user-sub { font-size: 11px; color: var(--text-muted); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .chat-user-sub.typing { color: var(--primary); font-family: inherit; font-weight: 600; }
+        .chat-user-sub { font-size: 11.5px; color: var(--text-muted); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chat-user-sub.typing { color: #9bb2ff; font-family: inherit; font-weight: 600; }
 
         .chat-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
         .sas-badge {
+            font: inherit;
+            color: var(--text-primary);
             font-size: 12px;
-            padding: 4px 9px;
+            padding: 5px 10px;
+            min-height: 34px;
             border-radius: 999px;
-            background: rgba(59, 165, 93, 0.12);
-            border: 1px solid rgba(59, 165, 93, 0.35);
-            cursor: help;
+            background: rgba(59, 165, 93, 0.16);
+            border: 1px solid rgba(103, 212, 135, 0.55);
+            cursor: pointer;
             letter-spacing: 2px;
-            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
         }
+        .sas-badge:hover { background: rgba(59, 165, 93, 0.26); border-color: #67d487; }
         .peer-pill {
             display: inline-flex;
             align-items: center;
@@ -432,16 +484,16 @@
             padding: 5px 10px;
             border-radius: 999px;
             background: var(--bg-tertiary);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-control);
             font-size: 11.5px;
             color: var(--text-secondary);
         }
         .icon-action-btn {
             background: var(--bg-tertiary);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            width: 32px;
-            height: 32px;
+            border: 1px solid var(--border-control);
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             display: inline-flex;
@@ -449,8 +501,22 @@
             justify-content: center;
             transition: var(--transition);
         }
-        .icon-action-btn:hover { color: #fff; border-color: var(--primary); }
-        .icon-action-btn.danger:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
+        .icon-action-btn:hover { color: #fff; border-color: var(--focus-ring); }
+        .icon-action-btn.danger { margin-left: 4px; border-color: rgba(255, 134, 136, 0.55); color: #ff9a9c; }
+        .icon-action-btn.danger:hover { color: #fff; background: var(--danger-fill); border-color: var(--danger-fill); }
+
+        .recovery-banner {
+            padding: 9px 16px;
+            background: rgba(250, 166, 26, 0.12);
+            border-bottom: 1px solid rgba(250, 166, 26, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12.5px;
+            color: #ffd584;
+        }
 
         #messages {
             flex-grow: 1;
@@ -460,16 +526,30 @@
             flex-direction: column;
             gap: 10px;
         }
-        .empty-chat { margin: auto; text-align: center; color: var(--text-muted); font-size: 13.5px; max-width: 320px; line-height: 1.5; }
-        .empty-chat i { font-size: 38px; margin-bottom: 12px; display: block; opacity: 0.45; color: var(--primary); }
+        .empty-chat { margin: auto; text-align: center; color: var(--text-secondary); font-size: 13.5px; max-width: 390px; line-height: 1.55; }
+        .empty-chat > i { font-size: 38px; margin-bottom: 12px; display: block; color: #9bb2ff; }
+        .empty-chat-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+        .empty-chat-code {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-control);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .empty-chat-code strong { font-family: monospace; font-size: 14px; color: #9bb2ff; letter-spacing: 1px; }
 
         .sys-notice {
             align-self: center;
-            font-size: 11px;
-            color: var(--text-muted);
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            padding: 4px 12px;
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-control);
+            padding: 5px 12px;
             border-radius: 999px;
             text-align: center;
         }
@@ -484,7 +564,7 @@
             position: relative;
         }
         .message.sent {
-            background: var(--primary);
+            background: var(--primary-fill);
             align-self: flex-end;
             border-bottom-right-radius: 4px;
             color: #fff;
@@ -495,17 +575,26 @@
             border-bottom-left-radius: 4px;
             border: 1px solid var(--border);
         }
-        .message-sender { font-size: 11px; color: #9bb2ff; font-weight: 700; margin-bottom: 4px; }
+        .message-sender { font-size: 11.5px; color: #9bb2ff; font-weight: 700; margin-bottom: 4px; }
         .message-meta {
             display: flex;
             align-items: center;
             justify-content: flex-end;
             gap: 5px;
-            font-size: 10px;
-            opacity: 0.78;
+            font-size: 10.5px;
+            opacity: 0.9;
             margin-top: 4px;
         }
         .msg-text { white-space: pre-wrap; }
+        .msg-image-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            display: block;
+            cursor: zoom-in;
+            border-radius: 10px;
+            max-width: 100%;
+        }
         .msg-image {
             display: block;
             max-width: 100%;
@@ -588,52 +677,77 @@
         }
 
         .input-area {
-            padding: 12px 16px;
+            padding: 10px 16px;
             padding-bottom: max(12px, env(safe-area-inset-bottom));
             background: var(--bg-secondary);
             border-top: 1px solid var(--border);
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .input-row {
+            display: flex;
+            align-items: flex-end;
             gap: 9px;
+            width: 100%;
         }
         .input-wrapper {
             flex-grow: 1;
+            min-width: 0;
             display: flex;
-            align-items: center;
-            gap: 8px;
+            align-items: flex-end;
+            gap: 6px;
             background: var(--bg-tertiary);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 5px 14px;
+            border: 1px solid var(--border-control);
+            border-radius: 22px;
+            padding: 5px 12px;
             transition: var(--transition);
         }
-        .input-wrapper:focus-within { border-color: var(--primary); }
-        .input-wrapper input {
+        .input-wrapper:focus-within { border-color: var(--focus-ring); }
+        .input-wrapper textarea {
             flex-grow: 1;
             background: none;
             border: none;
             color: var(--text-primary);
+            font-family: inherit;
             font-size: 14px;
+            line-height: 1.4;
             padding: 7px 0;
             min-width: 0;
+            resize: none;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        .input-wrapper textarea::placeholder { color: var(--text-muted); opacity: 1; }
+        .input-wrapper textarea:focus-visible { outline: none; }
+        .input-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding-left: 12px;
         }
         .tool-btn {
             background: none;
             border: none;
             color: var(--text-secondary);
             cursor: pointer;
-            padding: 6px;
+            min-width: 36px;
+            min-height: 36px;
+            border-radius: 50%;
             font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: var(--transition);
+            flex-shrink: 0;
         }
-        .tool-btn:hover:not(:disabled) { color: var(--primary); }
+        .tool-btn:hover:not(:disabled) { color: #fff; background: rgba(255,255,255,0.06); }
         .tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .send-btn {
-            background: var(--primary);
+            background: var(--primary-fill);
             border: none;
             color: white;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
@@ -642,7 +756,7 @@
             transition: var(--transition);
             flex-shrink: 0;
         }
-        .send-btn:hover:not(:disabled) { background: var(--primary-hover); transform: scale(1.04); }
+        .send-btn:hover:not(:disabled) { background: var(--primary-fill-hover); transform: scale(1.04); }
         .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
         /* Modais */
@@ -670,8 +784,47 @@
         }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
         .modal-title { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .modal-close { background: none; border: none; color: var(--text-secondary); font-size: 18px; cursor: pointer; padding: 4px; }
-        .modal-close:hover { color: var(--text-primary); }
+        .modal-close {
+            background: none;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            min-width: 36px;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover { color: var(--text-primary); border-color: var(--border-control); }
+        .sas-preview-row {
+            font-size: 30px;
+            letter-spacing: 8px;
+            padding: 14px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-control);
+            border-radius: var(--radius-sm);
+            margin: 12px 0;
+            text-align: center;
+        }
+        .modal-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(59, 165, 93, 0.14);
+            border: 1px solid rgba(103, 212, 135, 0.45);
+            color: #d7f5df;
+            margin-bottom: 10px;
+        }
+        .modal-status-pill.offline {
+            background: rgba(250, 166, 26, 0.14);
+            border-color: rgba(250, 166, 26, 0.45);
+            color: #ffd584;
+        }
 
         .my-id-text {
             font-size: 12px;
@@ -738,10 +891,28 @@
             }
             .sidebar-overlay.active { display: block; }
             .mobile-close-btn { display: inline-flex !important; }
+            .sidebar-actions button,
+            .menu-toggle,
+            .icon-action-btn,
+            .tool-btn,
+            .send-btn,
+            .modal-close,
+            .back-pill,
+            .sidebar-back-link {
+                min-width: 44px;
+                min-height: 44px;
+            }
+            .back-pill, .sidebar-back-link { padding: 8px 12px; }
+            .chat-header { padding: 10px 12px; }
             .message { max-width: 88%; font-size: 13.5px; }
-            .input-wrapper input { font-size: 16px; }
+            .input-wrapper textarea { font-size: 16px; }
+            .input-hint { display: none; }
             .peer-pill-label { display: none; }
-            #toast-container { left: 12px; right: 12px; bottom: 74px; max-width: none; }
+            #toast-container { left: 12px; right: 12px; top: 64px; bottom: auto; max-width: none; }
+        }
+        @media (max-width: 420px) {
+            .chat-header-right { gap: 5px; }
+            .sas-badge { padding: 4px 7px; letter-spacing: 0; font-size: 13px; }
         }
     </style>
 </head>
@@ -764,33 +935,38 @@
 
     <!-- Tela Inicial de Sessão -->
     <div id="auth-screen">
-        <div class="auth-container">
+        <main class="auth-container">
             <div class="auth-logo">
-                <h1><i class="fas fa-ghost"></i> GhostChat</h1>
+                <h1><i class="fas fa-ghost" aria-hidden="true"></i> GhostChat</h1>
                 <p>Chat P2P direto entre navegadores · Criptografado &amp; Efêmero</p>
             </div>
 
             <div class="auth-card">
                 <div class="badge-hint" id="auth-hint-box">
-                    <i class="fas fa-shield-alt" style="color:var(--primary); margin-right:5px;"></i>
-                    Você recebe um <strong>Código Curto (6 dígitos)</strong>, QR Code e Link com chave efêmera criptografada. Nada de mensagens fica salvo em servidores.
+                    <i class="fas fa-shield-alt" aria-hidden="true" style="color:var(--primary); margin-right:5px;"></i>
+                    Gera na hora um <strong>Código Rápido (6 caracteres)</strong>, QR Code e Link com chave efêmera criptografada. Nada de mensagens fica salvo em servidores.
                 </div>
 
                 <div class="form-group">
-                    <label for="user-nick"><i class="fas fa-user"></i> Seu Apelido (Nickname)</label>
-                    <input type="text" id="user-nick" placeholder="Ex: Fantasma, Neo, Visitante..." maxlength="24" autofocus>
+                    <label for="user-nick"><i class="fas fa-user" aria-hidden="true"></i> Seu Apelido (Nickname)</label>
+                    <input type="text" id="user-nick" placeholder="Ex: Fantasma, Neo, Visitante..." maxlength="24" autocomplete="nickname" autofocus>
                 </div>
 
                 <div class="form-group">
-                    <label for="initial-peer-input"><i class="fas fa-link"></i> Código ou Chave de Convite (Opcional)</label>
-                    <input type="text" id="initial-peer-input" placeholder="Ex: K7M-9P2, link ou chave gh_..." autocomplete="off">
+                    <label for="initial-peer-input"><i class="fas fa-link" aria-hidden="true"></i> Código Rápido (6 caracteres), Link ou Chave (Opcional)</label>
+                    <input type="text" id="initial-peer-input" placeholder="Ex: K7M-9P2, link ou chave gh_..." autocomplete="off" autocapitalize="characters" spellcheck="false">
                 </div>
 
-                <button class="btn btn-full" id="btn-start-session" type="button">
-                    <i class="fas fa-bolt"></i> Iniciar Sessão P2P
-                </button>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <button class="btn btn-full" id="btn-start-session" type="button">
+                        <i class="fas fa-bolt" aria-hidden="true"></i> Iniciar Sessão P2P
+                    </button>
+                    <button class="btn btn-secondary btn-full" id="btn-auth-scan-qr" type="button">
+                        <i class="fas fa-qrcode" aria-hidden="true"></i> Entrar lendo QR Code pela Câmera
+                    </button>
+                </div>
             </div>
-        </div>
+        </main>
     </div>
 
     <!-- Aplicação Principal do Chat -->
@@ -809,31 +985,31 @@
                 <div class="sidebar-header">
                     <div class="user-tag">
                         <span class="user-tag-name" id="display-my-nick">Usuário</span>
-                        <span class="user-tag-status"><span class="status-dot online"></span> Sessão ativa</span>
+                        <span class="user-tag-status"><span class="status-dot online" aria-hidden="true"></span> Sessão ativa</span>
                     </div>
                     <div class="sidebar-actions">
-                        <button type="button" id="btn-open-new-chat" title="Conectar com alguém"><i class="fas fa-user-plus"></i></button>
-                        <button type="button" id="btn-open-my-key" title="Meu QR Code e Código"><i class="fas fa-qrcode"></i></button>
-                        <button type="button" id="btn-close-sidebar" title="Fechar menu" class="mobile-close-btn" style="display:none;"><i class="fas fa-times"></i></button>
+                        <button type="button" id="btn-open-new-chat" title="Conectar com alguém" aria-label="Conectar com alguém"><i class="fas fa-user-plus" aria-hidden="true"></i></button>
+                        <button type="button" id="btn-reset-session" title="Reiniciar sessão / trocar apelido" aria-label="Reiniciar sessão ou trocar apelido"><i class="fas fa-sign-out-alt" aria-hidden="true"></i></button>
+                        <button type="button" id="btn-close-sidebar" title="Fechar menu" aria-label="Fechar lista de conversas" class="mobile-close-btn" style="display:none;"><i class="fas fa-times" aria-hidden="true"></i></button>
                     </div>
                 </div>
 
                 <div class="contact-list" id="contact-list"></div>
 
                 <div class="sidebar-footer">
-                    <div class="shortcode-banner" id="box-copy-shortcode" title="Clique para copiar seu código curto">
+                    <button type="button" class="shortcode-banner" id="box-copy-shortcode" title="Clique para copiar seu código rápido" aria-label="Copiar meu código rápido">
                         <div>
                             <div class="shortcode-label">Código Rápido</div>
                             <div class="shortcode-val" id="sidebar-short-code">------</div>
                         </div>
-                        <i class="fas fa-copy" style="color:var(--text-secondary);"></i>
-                    </div>
+                        <i class="fas fa-copy" aria-hidden="true" style="color:var(--text-secondary);"></i>
+                    </button>
                     <div class="footer-btn-grid">
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">
-                            <i class="fas fa-link"></i> Copiar Link
+                            <i class="fas fa-link" aria-hidden="true"></i> Copiar Link
                         </button>
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-show-qr">
-                            <i class="fas fa-qrcode"></i> QR / Chave
+                            <i class="fas fa-qrcode" aria-hidden="true"></i> QR / Chave
                         </button>
                     </div>
                 </div>
@@ -842,124 +1018,186 @@
             <main id="chat-main">
                 <div class="chat-header">
                     <div class="chat-header-info">
-                        <button type="button" class="menu-toggle" id="btn-toggle-sidebar" title="Conversas"><i class="fas fa-bars"></i></button>
+                        <button type="button" class="menu-toggle" id="btn-toggle-sidebar" title="Conversas" aria-label="Abrir ou fechar lista de conversas" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
                         <div style="min-width:0;">
-                            <div class="chat-user-title" id="chat-title-info">Selecione uma conversa</div>
-                            <div class="chat-user-sub" id="chat-sub-info">P2P WebRTC Direto</div>
+                            <div class="chat-user-title" id="chat-title-info">GhostChat P2P</div>
+                            <div class="chat-user-sub" id="chat-sub-info">Nenhuma conversa selecionada</div>
                         </div>
                     </div>
                     <div class="chat-header-right hidden" id="chat-peer-controls">
-                        <span class="sas-badge hidden" id="sas-badge" title="Código visual de segurança DTLS: confirme se os 4 emojis são idênticos nos dois aparelhos"></span>
-                        <div class="peer-pill" id="chat-peer-status">
-                            <span class="status-dot offline" id="peer-status-dot"></span>
+                        <button type="button" class="sas-badge hidden" id="sas-badge" title="Verificação visual de segurança DTLS" aria-label="Verificar segurança da conexão com 4 emojis"></button>
+                        <div class="peer-pill" id="chat-peer-status" aria-live="polite">
+                            <span class="status-dot offline" id="peer-status-dot" aria-hidden="true"></span>
                             <span class="peer-pill-label" id="peer-status-text">Aguardando</span>
                         </div>
-                        <button type="button" class="icon-action-btn" id="btn-reconnect-peer" title="Forçar reconexão P2P">
-                            <i class="fas fa-sync-alt"></i>
+                        <button type="button" class="icon-action-btn" id="btn-reconnect-peer" title="Forçar reconexão P2P" aria-label="Forçar reconexão P2P">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i>
                         </button>
-                        <button type="button" class="icon-action-btn danger" id="btn-burn-chat" title="Destruir conversa nos dois lados">
-                            <i class="fas fa-fire"></i>
+                        <button type="button" class="icon-action-btn danger" id="btn-burn-chat" title="Destruir conversa nos dois lados" aria-label="Destruir conversa nos dois aparelhos">
+                            <i class="fas fa-fire" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
 
-                <div id="messages">
-                    <div class="empty-chat">
-                        <i class="fas fa-comments"></i>
-                        Adicione um contato pelo <strong>Código de 6 dígitos</strong>, <strong>QR Code</strong> ou <strong>Link</strong> para iniciar uma conversa direta P2P.
-                    </div>
+                <div class="recovery-banner hidden" id="p2p-recovery-banner" role="status">
+                    <span id="p2p-recovery-text"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> A conexão P2P com este contato está aguardando resposta ou foi bloqueada pela rede.</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-banner-reconnect">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Tentar reconectar
+                    </button>
                 </div>
+
+                <div id="messages"></div>
 
                 <!-- Barra dedicada de gravação de áudio (clique p/ gravar, sem travar no mobile) -->
                 <div class="recording-bar hidden" id="recording-bar">
                     <div class="rec-indicator">
-                        <span class="rec-dot"></span>
+                        <span class="rec-dot" aria-hidden="true"></span>
                         <span id="rec-timer">0:00</span>
                         <span style="font-weight:400; font-size:12px; color:var(--text-secondary);">Gravando voz...</span>
                     </div>
                     <div style="display:flex; gap:8px;">
                         <button type="button" class="btn btn-danger btn-sm" id="btn-cancel-rec">Cancelar</button>
-                        <button type="button" class="btn btn-success btn-sm" id="btn-send-rec"><i class="fas fa-check"></i> Enviar</button>
+                        <button type="button" class="btn btn-success btn-sm" id="btn-send-rec"><i class="fas fa-check" aria-hidden="true"></i> Enviar áudio</button>
                     </div>
                 </div>
 
-                <div class="input-area">
-                    <div class="input-wrapper">
-                        <input type="text" id="msg-input" placeholder="Digite uma mensagem..." maxlength="4000" disabled>
-                        <button type="button" class="tool-btn" title="Enviar imagem ou arquivo (até 100 MB)" id="btn-attach" disabled>
-                            <i class="fas fa-paperclip"></i>
-                        </button>
-                        <button type="button" class="tool-btn" id="record-btn" title="Gravar mensagem de voz" disabled>
-                            <i class="fas fa-microphone"></i>
+                <div class="input-area hidden" id="input-area">
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <textarea id="msg-input" rows="1" placeholder="Digite uma mensagem..." maxlength="4000" aria-label="Mensagem" disabled></textarea>
+                            <button type="button" class="tool-btn" title="Enviar imagem ou arquivo (até 100 MB)" aria-label="Anexar imagem ou arquivo" id="btn-attach" disabled>
+                                <i class="fas fa-paperclip" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="tool-btn" id="record-btn" title="Gravar mensagem de voz" aria-label="Gravar mensagem de voz" disabled>
+                                <i class="fas fa-microphone" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <input type="file" id="hidden-file" class="hidden">
+                        <button type="button" class="send-btn" id="btn-send" title="Enviar mensagem" aria-label="Enviar mensagem" disabled>
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
                         </button>
                     </div>
-                    <input type="file" id="hidden-file" class="hidden">
-                    <button type="button" class="send-btn" id="btn-send" title="Enviar mensagem" disabled>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
+                    <div class="input-hint">Enter envia · Shift+Enter quebra linha · Mensagens trafegam direto P2P</div>
                 </div>
             </main>
         </div>
     </div>
 
     <!-- Modal: Conectar com alguém (Código curto, Link, Chave ou Câmera QR) -->
-    <div class="modal-overlay hidden" id="new-chat-modal">
+    <div class="modal-overlay hidden" id="new-chat-modal" role="dialog" aria-modal="true" aria-labelledby="new-chat-modal-title">
         <div class="modal">
             <div class="modal-header">
-                <div class="modal-title"><i class="fas fa-user-plus" style="color:var(--primary);"></i> Conectar com Alguém</div>
-                <button type="button" class="modal-close" data-close-modal="new-chat-modal"><i class="fas fa-times"></i></button>
+                <div class="modal-title" id="new-chat-modal-title"><i class="fas fa-user-plus" aria-hidden="true" style="color:var(--primary);"></i> Conectar com Alguém</div>
+                <button type="button" class="modal-close" data-close-modal="new-chat-modal" aria-label="Fechar janela"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
 
             <div class="form-group">
-                <label for="contact-key"><i class="fas fa-key"></i> Código Rápido (6 dígitos), Link ou Chave</label>
-                <input type="text" id="contact-key" placeholder="Ex: K7M-9P2 ou cole o link/chave..." autocomplete="off">
+                <label for="contact-key"><i class="fas fa-key" aria-hidden="true"></i> Código Rápido (6 caracteres), Link ou Chave</label>
+                <input type="text" id="contact-key" placeholder="Ex: K7M-9P2 ou cole o link/chave..." autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <div class="form-error" id="connect-error" role="alert"></div>
             </div>
 
             <div style="margin-bottom: 14px; text-align: center;">
                 <button type="button" class="btn btn-secondary btn-full" id="btn-start-qr-scan">
-                    <i class="fas fa-camera"></i> Ler QR Code pela Câmera
+                    <i class="fas fa-camera" aria-hidden="true"></i> Ler QR Code pela Câmera
                 </button>
                 <button type="button" class="btn btn-danger btn-full hidden" id="btn-stop-qr-scan" style="margin-top:8px;">
-                    <i class="fas fa-stop"></i> Fechar Câmera
+                    <i class="fas fa-stop" aria-hidden="true"></i> Fechar Câmera
                 </button>
                 <div class="qr-scan-box hidden" id="qr-scan-box">
                     <video id="qr-video" playsinline muted></video>
                     <div class="qr-scan-guide"></div>
                 </div>
                 <canvas id="qr-canvas" class="hidden"></canvas>
-                <div id="qr-scan-status" style="font-size:12px; color:var(--text-secondary); margin-top:6px;"></div>
+                <div id="qr-scan-status" aria-live="polite" style="font-size:12px; color:var(--text-secondary); margin-top:6px;"></div>
             </div>
 
             <button type="button" class="btn btn-full" id="btn-confirm-connect">
-                <i class="fas fa-link"></i> Conectar e Conversar
+                <i class="fas fa-link" aria-hidden="true"></i> Conectar e Conversar
             </button>
         </div>
     </div>
 
     <!-- Modal: Meu Convite (QR Code, Código Curto, Link e Chave) -->
-    <div class="modal-overlay hidden" id="my-key-modal">
+    <div class="modal-overlay hidden" id="my-key-modal" role="dialog" aria-modal="true" aria-labelledby="my-key-modal-title">
         <div class="modal" style="text-align: center;">
             <div class="modal-header">
-                <div class="modal-title"><i class="fas fa-qrcode" style="color:var(--primary);"></i> Meu Convite P2P</div>
-                <button type="button" class="modal-close" data-close-modal="my-key-modal"><i class="fas fa-times"></i></button>
+                <div class="modal-title" id="my-key-modal-title"><i class="fas fa-qrcode" aria-hidden="true" style="color:var(--primary);"></i> Meu Convite P2P</div>
+                <button type="button" class="modal-close" data-close-modal="my-key-modal" aria-label="Fechar janela"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
 
-            <div class="qr-wrapper" id="qrcode-container"></div>
+            <div class="modal-status-pill" id="modal-code-status">Código ativo na rede (renova a cada 8 min)</div>
+
+            <div>
+                <div class="qr-wrapper" id="qrcode-container"></div>
+            </div>
 
             <div style="margin-top:8px;">
-                <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Código Rápido (válido por 10 min)</div>
-                <div style="font-family:monospace; font-size:22px; font-weight:800; color:var(--primary); letter-spacing:3px; margin:4px 0;" id="modal-short-code">---</div>
+                <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Código Rápido (6 caracteres · válido por 10 min)</div>
+                <div style="font-family:monospace; font-size:22px; font-weight:800; color:#9bb2ff; letter-spacing:3px; margin:4px 0;" id="modal-short-code">---</div>
             </div>
 
             <div class="my-id-text" id="modal-my-invite">...</div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                 <button type="button" class="btn" id="btn-modal-copy-link">
-                    <i class="fas fa-link"></i> Copiar Link
+                    <i class="fas fa-link" aria-hidden="true"></i> Copiar Link
                 </button>
                 <button type="button" class="btn btn-secondary" id="btn-modal-copy-key">
-                    <i class="fas fa-copy"></i> Copiar Chave
+                    <i class="fas fa-copy" aria-hidden="true"></i> Copiar Chave
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Explicação do Código Visual de Segurança (SAS) -->
+    <div class="modal-overlay hidden" id="sas-modal" role="dialog" aria-modal="true" aria-labelledby="sas-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="sas-modal-title"><i class="fas fa-shield-alt" aria-hidden="true" style="color:#67d487;"></i> Verificação de Segurança</div>
+                <button type="button" class="modal-close" data-close-modal="sas-modal" aria-label="Fechar janela"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.5;">
+                Estes 4 emojis são gerados a partir das chaves DTLS desta conexão direta. Confirme por voz ou pessoalmente com <strong id="sas-peer-name" style="color:var(--text-primary);">o contato</strong> que eles são idênticos nos dois aparelhos:
+            </p>
+            <div class="sas-preview-row" id="sas-modal-emojis">----</div>
+            <p style="font-size:12px; color:var(--text-muted); line-height:1.45;">
+                Se os emojis baterem, não há interceptação intermediária entre os dois navegadores.
+            </p>
+            <button type="button" class="btn btn-secondary btn-full" style="margin-top:14px;" data-close-modal="sas-modal">Entendi</button>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmar Destruição da Conversa (Burn) -->
+    <div class="modal-overlay hidden" id="burn-modal" role="dialog" aria-modal="true" aria-labelledby="burn-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="burn-modal-title"><i class="fas fa-fire" aria-hidden="true" style="color:#ff9a9c;"></i> Destruir conversa?</div>
+                <button type="button" class="modal-close" data-close-modal="burn-modal" aria-label="Fechar janela"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.5;">
+                Todas as mensagens, imagens, áudios e arquivos desta conversa com <strong id="burn-peer-name" style="color:var(--text-primary);">este contato</strong> serão apagados imediatamente nos dois aparelhos. Essa ação não pode ser desfeita.
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px;">
+                <button type="button" class="btn btn-secondary" data-close-modal="burn-modal">Cancelar</button>
+                <button type="button" class="btn btn-danger-solid" id="btn-confirm-burn"><i class="fas fa-fire" aria-hidden="true"></i> Destruir conversa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Reiniciar Sessão -->
+    <div class="modal-overlay hidden" id="reset-session-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="reset-modal-title"><i class="fas fa-sign-out-alt" aria-hidden="true" style="color:var(--primary);"></i> Iniciar nova sessão?</div>
+                <button type="button" class="modal-close" data-close-modal="reset-session-modal" aria-label="Fechar janela"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.5;">
+                Voltar à tela inicial encerra suas conexões P2P atuais e apaga todo o histórico da memória deste navegador.
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px;">
+                <button type="button" class="btn btn-secondary" data-close-modal="reset-session-modal">Continuar aqui</button>
+                <button type="button" class="btn btn-danger-solid" id="btn-confirm-reset">Encerrar sessão</button>
             </div>
         </div>
     </div>
@@ -1214,6 +1452,9 @@
         };
 
         /* ---------- Controle de UI / Modais / Sidebar ---------- */
+        let lastModalTrigger = null;
+        const openModalStack = [];
+
         function setNetworkUi(kind, label) {
             const panel = document.getElementById("connection-panel");
             const panelTxt = document.getElementById("connection-panel-text");
@@ -1232,28 +1473,65 @@
         function toggleSidebar(forceOpen) {
             const sb = document.getElementById("sidebar");
             const overlay = document.getElementById("sidebar-overlay");
+            const toggleBtn = document.getElementById("btn-toggle-sidebar");
             const shouldCollapse = typeof forceOpen === "boolean" ? !forceOpen : !sb.classList.contains("collapsed");
             sb.classList.toggle("collapsed", shouldCollapse);
+            if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(!shouldCollapse));
             if (overlay) {
                 overlay.classList.toggle("active", !shouldCollapse && window.innerWidth <= 768);
             }
         }
 
         function openModal(id) {
-            document.getElementById(id)?.classList.remove("hidden");
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (!openModalStack.includes(id)) {
+                if (openModalStack.length === 0) lastModalTrigger = document.activeElement;
+                openModalStack.push(id);
+            }
+            el.classList.remove("hidden");
+            setTimeout(() => {
+                const focusTarget = el.querySelector("input:not([type='hidden']), textarea, button:not(.modal-close), .modal-close");
+                focusTarget?.focus();
+            }, 40);
         }
 
         function closeModal(id) {
             if (id === "new-chat-modal") QrScanner.stop();
-            document.getElementById(id)?.classList.add("hidden");
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add("hidden");
+            const idx = openModalStack.lastIndexOf(id);
+            if (idx !== -1) openModalStack.splice(idx, 1);
+            if (openModalStack.length === 0 && lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+                try { lastModalTrigger.focus(); } catch (_) {}
+                lastModalTrigger = null;
+            }
         }
 
-        function openNewChatModal() {
+        function setConnectError(msg) {
+            const errEl = document.getElementById("connect-error");
+            if (!errEl) return;
+            if (msg) {
+                errEl.textContent = msg;
+                errEl.classList.add("visible");
+            } else {
+                errEl.textContent = "";
+                errEl.classList.remove("visible");
+            }
+        }
+
+        function openNewChatModal(autoScan = false) {
             const input = document.getElementById("contact-key");
             input.value = "";
+            setConnectError("");
             document.getElementById("qr-scan-status").textContent = "";
             openModal("new-chat-modal");
-            setTimeout(() => input.focus(), 60);
+            if (autoScan) {
+                setTimeout(() => QrScanner.start(), 80);
+            } else {
+                setTimeout(() => input.focus(), 60);
+            }
         }
 
         function openMyKeyModal() {
@@ -1261,7 +1539,77 @@
             Utils.renderQR("qrcode-container", inviteUrl);
             document.getElementById("modal-short-code").textContent = Utils.formatShortCode(AppState.myShortCode);
             document.getElementById("modal-my-invite").textContent = inviteUrl;
+            const statusEl = document.getElementById("modal-code-status");
+            if (statusEl) {
+                if (fbConnected || apiRelayAvailable) {
+                    statusEl.className = "modal-status-pill";
+                    statusEl.textContent = "Código ativo na rede (renova a cada 8 min)";
+                } else {
+                    statusEl.className = "modal-status-pill offline";
+                    statusEl.textContent = "Rede de sinalização offline — verifique sua conexão";
+                }
+            }
             openModal("my-key-modal");
+        }
+
+        function openSasModal() {
+            if (!AppState.activeChat?.sas) return;
+            document.getElementById("sas-peer-name").textContent = AppState.activeChat.nick || "o contato";
+            document.getElementById("sas-modal-emojis").textContent = AppState.activeChat.sas;
+            openModal("sas-modal");
+        }
+
+        function renderEmptyNoChat() {
+            const box = document.getElementById("messages");
+            if (!box || AppState.activeChat) return;
+            box.innerHTML = "";
+            const wrap = document.createElement("div");
+            wrap.className = "empty-chat";
+
+            const ic = document.createElement("i");
+            ic.className = "fas fa-comments";
+            ic.setAttribute("aria-hidden", "true");
+
+            const title = document.createElement("div");
+            title.style.cssText = "font-size:15.5px; font-weight:700; color:var(--text-primary); margin-bottom:6px;";
+            title.textContent = "Nenhuma conversa aberta ainda";
+
+            const desc = document.createElement("div");
+            desc.textContent = "Conecte-se com alguém usando um Código Rápido (6 caracteres), QR Code ou Link, ou compartilhe o seu convite.";
+
+            const codePill = document.createElement("button");
+            codePill.type = "button";
+            codePill.className = "empty-chat-code";
+            codePill.style.cursor = "pointer";
+            codePill.setAttribute("aria-label", "Copiar seu código rápido");
+            const codeTxt = document.createElement("span");
+            codeTxt.textContent = "Seu código:";
+            const codeStrong = document.createElement("strong");
+            codeStrong.textContent = Utils.formatShortCode(AppState.myShortCode);
+            const copyIc = document.createElement("i");
+            copyIc.className = "fas fa-copy";
+            copyIc.setAttribute("aria-hidden", "true");
+            codePill.append(codeTxt, codeStrong, copyIc);
+            codePill.onclick = () => Utils.copyToClipboard(Utils.formatShortCode(AppState.myShortCode), "Código rápido copiado!");
+
+            const actions = document.createElement("div");
+            actions.className = "empty-chat-actions";
+
+            const btnConnect = document.createElement("button");
+            btnConnect.type = "button";
+            btnConnect.className = "btn btn-sm";
+            btnConnect.innerHTML = '<i class="fas fa-user-plus" aria-hidden="true"></i> Conectar com Alguém';
+            btnConnect.onclick = () => openNewChatModal(false);
+
+            const btnInvite = document.createElement("button");
+            btnInvite.type = "button";
+            btnInvite.className = "btn btn-secondary btn-sm";
+            btnInvite.innerHTML = '<i class="fas fa-qrcode" aria-hidden="true"></i> Meu Convite / QR';
+            btnInvite.onclick = openMyKeyModal;
+
+            actions.append(btnConnect, btnInvite);
+            wrap.append(ic, title, desc, codePill, actions);
+            box.appendChild(wrap);
         }
 
         /* ---------- Leitor de QR Code via Câmera (BarcodeDetector + jsQR) ---------- */
@@ -1924,16 +2272,27 @@
                     const peerDot = document.getElementById("peer-status-dot");
                     const peerText = document.getElementById("peer-status-text");
                     const controls = document.getElementById("chat-peer-controls");
+                    const banner = document.getElementById("p2p-recovery-banner");
+                    const bannerTxt = document.getElementById("p2p-recovery-text");
                     controls.classList.remove("hidden");
                     if (isOnline) {
                         peerDot.className = "status-dot online";
                         peerText.textContent = "P2P Direto";
-                        peerText.style.color = "var(--success)";
+                        peerText.style.color = "#67d487";
+                        banner?.classList.add("hidden");
                     } else {
                         peerDot.className = "status-dot offline";
-                        peerText.textContent = state === "connecting" ? "Conectando..." : "Aguardando";
-                        peerText.style.color = "var(--text-secondary)";
+                        peerText.textContent = state === "connecting" ? "Conectando..." : state === "failed" ? "Falhou" : "Aguardando";
+                        peerText.style.color = state === "failed" ? "#ff9a9c" : "var(--text-secondary)";
                         document.getElementById("sas-badge").classList.add("hidden");
+                        if (banner && bannerTxt) {
+                            if (state === "failed" || state === "disconnected") {
+                                bannerTxt.innerHTML = '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Conexão P2P interrompida ou bloqueada por firewall/NAT.';
+                                banner.classList.remove("hidden");
+                            } else {
+                                banner.classList.add("hidden");
+                            }
+                        }
                     }
                 }
             }
@@ -2425,18 +2784,23 @@
                     body.className = "msg-text";
                     body.textContent = msg.content || "";
                 } else if (msg.type === "image" && msg.blobUrl) {
+                    const imgBtn = document.createElement("button");
+                    imgBtn.type = "button";
+                    imgBtn.className = "msg-image-btn";
+                    imgBtn.setAttribute("aria-label", `Ampliar imagem ${msg.fileName || ""}`.trim());
+                    imgBtn.onclick = () => window.open(msg.blobUrl, "_blank", "noopener,noreferrer");
                     const img = document.createElement("img");
                     img.className = "msg-image";
                     img.src = msg.blobUrl;
                     img.alt = msg.fileName || "Imagem";
-                    img.onclick = () => window.open(msg.blobUrl, "_blank", "noopener,noreferrer");
-                    body.appendChild(img);
+                    imgBtn.appendChild(img);
+                    body.appendChild(imgBtn);
                 } else if (msg.type === "audio" && msg.blobUrl) {
                     const audio = document.createElement("audio");
                     audio.controls = true;
                     audio.src = msg.blobUrl;
-                    audio.style.maxWidth = "240px";
-                    audio.style.height = "38px";
+                    audio.style.width = "min(260px, 100%)";
+                    audio.style.maxWidth = "100%";
                     body.appendChild(audio);
                 } else if (msg.blobUrl) {
                     const card = document.createElement("div");
@@ -2503,9 +2867,10 @@
             }
 
             AppState.chats.forEach(c => {
-                const div = document.createElement("div");
-                div.className = `contact-item ${AppState.activeChat?.key === c.key ? "active" : ""}`;
-                div.dataset.chatKey = c.key;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `contact-item ${AppState.activeChat?.key === c.key ? "active" : ""}`;
+                btn.dataset.chatKey = c.key;
 
                 const pc = AppState.peerConnections[c.key];
                 const isOnline = pc?.connectionState === "connected" || pc?.chatChannel?.readyState === "open";
@@ -2514,6 +2879,7 @@
 
                 const avatar = document.createElement("div");
                 avatar.className = "contact-avatar";
+                avatar.setAttribute("aria-hidden", "true");
                 avatar.textContent = Utils.getInitials(c.nick);
 
                 const info = document.createElement("div");
@@ -2538,21 +2904,34 @@
                 meta.className = "contact-meta";
                 const dot = document.createElement("div");
                 dot.className = `status-dot ${isOnline ? "online" : "offline"}`;
+                dot.setAttribute("aria-hidden", "true");
+                const statusSr = document.createElement("span");
+                statusSr.className = "sr-only";
+                statusSr.textContent = isOnline ? "Conectado P2P" : "Aguardando conexão";
                 meta.appendChild(dot);
+                meta.appendChild(statusSr);
 
                 if (c.unread > 0) {
                     const badge = document.createElement("span");
                     badge.className = "unread-badge";
                     badge.textContent = c.unread > 99 ? "99+" : String(c.unread);
+                    badge.setAttribute("aria-label", `${c.unread} não lidas`);
                     meta.appendChild(badge);
                 }
 
-                div.appendChild(avatar);
-                div.appendChild(info);
-                div.appendChild(meta);
-                div.onclick = () => selectChat(c, true);
-                list.appendChild(div);
+                btn.appendChild(avatar);
+                btn.appendChild(info);
+                btn.appendChild(meta);
+                btn.onclick = () => selectChat(c, true);
+                list.appendChild(btn);
             });
+        }
+
+        function autoResizeMsgInput() {
+            const el = document.getElementById("msg-input");
+            if (!el) return;
+            el.style.height = "auto";
+            el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
         }
 
         function selectChat(chat, collapseOnMobile = true) {
@@ -2564,10 +2943,12 @@
             sub.textContent = `Chave: ${chat.key}`;
             sub.classList.remove("typing");
 
+            document.getElementById("input-area")?.classList.remove("hidden");
             document.getElementById("msg-input").disabled = false;
             document.getElementById("btn-attach").disabled = false;
             document.getElementById("record-btn").disabled = false;
             document.getElementById("btn-send").disabled = false;
+            autoResizeMsgInput();
 
             const sasBadge = document.getElementById("sas-badge");
             if (chat.sas) {
@@ -2582,7 +2963,7 @@
             if (!chat.messages || chat.messages.length === 0) {
                 const empty = document.createElement("div");
                 empty.className = "empty-chat";
-                empty.innerHTML = '<i class="fas fa-lock"></i>Conexão direta ponta-a-ponta pronta. As mensagens trafegam direto entre os dois navegadores.';
+                empty.innerHTML = '<i class="fas fa-lock" aria-hidden="true"></i>Conexão direta ponta-a-ponta pronta. As mensagens trafegam direto entre os dois navegadores.';
                 box.appendChild(empty);
             } else {
                 chat.messages.forEach(m => {
@@ -2603,78 +2984,147 @@
         }
 
         async function connectFromRawInput(rawValue) {
+            setConnectError("");
             const parsed = Utils.parseInviteInput(rawValue);
             if (!parsed) {
-                Toast.show("Convite inválido", "Informe um código de 6 dígitos (ex: K7M-9P2), um link ou uma chave gh_...", "error");
+                const msg = "Informe um código de 6 caracteres (ex: K7M-9P2), um link ou uma chave gh_...";
+                setConnectError(msg);
+                Toast.show("Convite inválido", msg, "error");
                 return false;
             }
 
-            let targetKey = parsed.key;
-            let targetSecret = parsed.secret || null;
-
-            if (parsed.kind === "code") {
-                if (parsed.code === AppState.myShortCode) {
-                    Toast.show("Aviso", "Esse é o seu próprio código rápido!", "warning");
-                    return false;
-                }
-                Toast.show("Resolvendo código...", `Buscando ${Utils.formatShortCode(parsed.code)}...`, "info");
-                const resolved = await Signaling.resolveShortCode(parsed.code);
-                if (!resolved) {
-                    Toast.show("Código não encontrado", "Verifique se os 6 caracteres estão corretos e se a outra pessoa está com a sessão aberta.", "error");
-                    return false;
-                }
-                const reparsed = Utils.parseInviteInput(resolved);
-                if (!reparsed || reparsed.kind !== "direct") {
-                    Toast.show("Erro", "Destino retornado pelo código é inválido.", "error");
-                    return false;
-                }
-                targetKey = reparsed.key;
-                targetSecret = reparsed.secret || null;
+            const btn = document.getElementById("btn-confirm-connect");
+            const prevHtml = btn ? btn.innerHTML : "";
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Conectando...';
             }
 
-            if (targetKey === AppState.myKey) {
-                Toast.show("Aviso", "Essa é a sua própria chave de sessão!", "warning");
-                return false;
-            }
+            try {
+                let targetKey = parsed.key;
+                let targetSecret = parsed.secret || null;
 
-            const chat = ensureChatEntry(targetKey, "Conectando...", targetSecret);
-            closeModal("new-chat-modal");
-            selectChat(chat, true);
-            Toast.show("Conectando...", "Negociando canal P2P direto...", "info");
-            return true;
+                if (parsed.kind === "code") {
+                    if (parsed.code === AppState.myShortCode) {
+                        setConnectError("Esse é o seu próprio código rápido.");
+                        Toast.show("Aviso", "Esse é o seu próprio código rápido!", "warning");
+                        return false;
+                    }
+                    Toast.show("Resolvendo código...", `Buscando ${Utils.formatShortCode(parsed.code)}...`, "info");
+                    const resolved = await Signaling.resolveShortCode(parsed.code);
+                    if (!resolved) {
+                        const err = "Código não encontrado ou expirado. Confira os 6 caracteres e se a outra pessoa está com a sessão aberta.";
+                        setConnectError(err);
+                        Toast.show("Código não encontrado", err, "error");
+                        return false;
+                    }
+                    const reparsed = Utils.parseInviteInput(resolved);
+                    if (!reparsed || reparsed.kind !== "direct") {
+                        setConnectError("Destino retornado pelo código é inválido.");
+                        Toast.show("Erro", "Destino retornado pelo código é inválido.", "error");
+                        return false;
+                    }
+                    targetKey = reparsed.key;
+                    targetSecret = reparsed.secret || null;
+                }
+
+                if (targetKey === AppState.myKey) {
+                    setConnectError("Essa é a sua própria chave de sessão.");
+                    Toast.show("Aviso", "Essa é a sua própria chave de sessão!", "warning");
+                    return false;
+                }
+
+                const chat = ensureChatEntry(targetKey, "Conectando...", targetSecret);
+                closeModal("new-chat-modal");
+                selectChat(chat, true);
+                Toast.show("Conectando...", "Negociando canal P2P direto...", "info");
+                return true;
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = prevHtml;
+                }
+            }
         }
 
-        async function handleStartSession() {
-            const nickVal = document.getElementById("user-nick").value.trim();
-            const peerVal = document.getElementById("initial-peer-input").value.trim();
-
-            AppState.myNick = nickVal ? nickVal.slice(0, 24) : `Ghost_${Math.floor(100 + Math.random() * 900)}`;
-            AppState.myKey = Utils.generateKey();
-            AppState.mySecret = Utils.generateSecret();
-            AppState.myShortCode = Utils.generateShortCode();
-
-            document.getElementById("display-my-nick").textContent = AppState.myNick;
-            document.getElementById("sidebar-short-code").textContent = Utils.formatShortCode(AppState.myShortCode);
-
-            document.getElementById("auth-screen").style.display = "none";
-            document.getElementById("auth-top-bar").classList.add("hidden");
-            document.getElementById("app-container").style.display = "block";
-
-            // Limpa ?connect= da barra de endereços para não reconectar em F5 acidental
-            if (isHttpOrigin && window.location.search.includes("connect=")) {
-                try { window.history.replaceState(null, "", window.location.pathname); } catch (_) {}
+        async function handleStartSession(autoScanQr = false) {
+            const startBtn = document.getElementById("btn-start-session");
+            const scanBtn = document.getElementById("btn-auth-scan-qr");
+            if (startBtn?.disabled) return;
+            const prevStartHtml = startBtn ? startBtn.innerHTML : "";
+            if (startBtn) {
+                startBtn.disabled = true;
+                startBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Iniciando sessão...';
             }
+            if (scanBtn) scanBtn.disabled = true;
 
-            toggleSidebar(true);
-            renderChats();
-            await Signaling.registerSession();
+            try {
+                const nickVal = document.getElementById("user-nick").value.trim();
+                const peerVal = document.getElementById("initial-peer-input").value.trim();
 
-            const targetToConnect = peerVal || AppState.pendingUrlInvite;
-            if (targetToConnect) {
-                await connectFromRawInput(targetToConnect);
-            } else {
-                Toast.show("Sessão Pronta", `Seu código rápido é ${Utils.formatShortCode(AppState.myShortCode)}`, "success");
+                AppState.myNick = nickVal ? nickVal.slice(0, 24) : `Ghost_${Math.floor(100 + Math.random() * 900)}`;
+                AppState.myKey = Utils.generateKey();
+                AppState.mySecret = Utils.generateSecret();
+                AppState.myShortCode = Utils.generateShortCode();
+
+                document.getElementById("display-my-nick").textContent = AppState.myNick;
+                document.getElementById("sidebar-short-code").textContent = Utils.formatShortCode(AppState.myShortCode);
+
+                document.getElementById("auth-screen").style.display = "none";
+                document.getElementById("auth-top-bar").classList.add("hidden");
+                document.getElementById("app-container").style.display = "block";
+
+                if (isHttpOrigin && window.location.search.includes("connect=")) {
+                    try { window.history.replaceState(null, "", window.location.pathname); } catch (_) {}
+                }
+
+                toggleSidebar(window.innerWidth > 768);
+                renderChats();
+                renderEmptyNoChat();
+                await Signaling.registerSession();
+
+                const targetToConnect = peerVal || AppState.pendingUrlInvite;
+                if (autoScanQr) {
+                    openNewChatModal(true);
+                } else if (targetToConnect) {
+                    await connectFromRawInput(targetToConnect);
+                } else {
+                    Toast.show("Sessão Pronta", `Seu código rápido é ${Utils.formatShortCode(AppState.myShortCode)}`, "success");
+                }
+            } finally {
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerHTML = prevStartHtml;
+                }
+                if (scanBtn) scanBtn.disabled = false;
             }
+        }
+
+        function resetSession() {
+            closeModal("reset-session-modal");
+            QrScanner.stop();
+            AudioManager.cleanupStream();
+            if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+            if (codeRefreshTimer) { clearInterval(codeRefreshTimer); codeRefreshTimer = null; }
+            if (fbInboxRef) { try { fbInboxRef.off(); } catch (_) {} fbInboxRef = null; }
+            Object.keys(AppState.peerConnections).forEach(k => WebRTC.dispose(k));
+            AppState.chats.forEach(c => (c.blobUrls || []).forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} }));
+            AppState.chats = [];
+            AppState.activeChat = null;
+            AppState.myKey = null;
+            AppState.mySecret = null;
+            AppState.myShortCode = null;
+            AppState.pendingUrlInvite = null;
+
+            document.getElementById("chat-peer-controls").classList.add("hidden");
+            document.getElementById("p2p-recovery-banner").classList.add("hidden");
+            document.getElementById("input-area").classList.add("hidden");
+            document.getElementById("chat-title-info").textContent = "GhostChat P2P";
+            document.getElementById("chat-sub-info").textContent = "Nenhuma conversa selecionada";
+            document.getElementById("app-container").style.display = "none";
+            document.getElementById("auth-top-bar").classList.remove("hidden");
+            document.getElementById("auth-screen").style.display = "flex";
+            document.getElementById("user-nick").focus();
         }
 
         function sendMessage() {
@@ -2683,6 +3133,7 @@
             if (!txt) return;
             MessageHandler.sendText(txt);
             input.value = "";
+            autoResizeMsgInput();
         }
 
         /* ---------- Inicialização de Rede (ICE + TURN opcional + Firebase + Fallback HTTP) ---------- */
@@ -2781,17 +3232,26 @@
                 hint.innerHTML = '<i class="fas fa-link" style="margin-right:6px;"></i><strong>Convite P2P detectado!</strong> Digite seu apelido abaixo e clique em Iniciar para conectar automaticamente.';
             }
 
-            document.getElementById("btn-start-session").onclick = handleStartSession;
-            document.getElementById("user-nick").onkeydown = (e) => { if (e.key === "Enter") handleStartSession(); };
-            document.getElementById("initial-peer-input").onkeydown = (e) => { if (e.key === "Enter") handleStartSession(); };
+            document.getElementById("btn-start-session").onclick = () => handleStartSession(false);
+            document.getElementById("btn-auth-scan-qr").onclick = () => handleStartSession(true);
+            document.getElementById("user-nick").onkeydown = (e) => { if (e.key === "Enter") handleStartSession(false); };
+            document.getElementById("initial-peer-input").onkeydown = (e) => { if (e.key === "Enter") handleStartSession(false); };
 
             document.getElementById("btn-toggle-sidebar").onclick = () => toggleSidebar();
             document.getElementById("btn-close-sidebar").onclick = () => toggleSidebar(false);
             document.getElementById("sidebar-overlay").onclick = () => toggleSidebar(false);
 
-            document.getElementById("btn-open-new-chat").onclick = openNewChatModal;
-            document.getElementById("btn-open-my-key").onclick = openMyKeyModal;
+            document.getElementById("btn-open-new-chat").onclick = () => openNewChatModal(false);
+            document.getElementById("btn-reset-session").onclick = () => {
+                if (AppState.chats.some(c => c.messages.length > 0)) {
+                    openModal("reset-session-modal");
+                } else {
+                    resetSession();
+                }
+            };
+            document.getElementById("btn-confirm-reset").onclick = resetSession;
             document.getElementById("btn-show-qr").onclick = openMyKeyModal;
+            document.getElementById("sas-badge").onclick = openSasModal;
 
             document.getElementById("box-copy-shortcode").onclick = () =>
                 Utils.copyToClipboard(Utils.formatShortCode(AppState.myShortCode), "Código rápido copiado!");
@@ -2804,6 +3264,16 @@
 
             document.querySelectorAll("[data-close-modal]").forEach(btn => {
                 btn.onclick = () => closeModal(btn.dataset.closeModal);
+            });
+            document.querySelectorAll(".modal-overlay").forEach(overlay => {
+                overlay.addEventListener("click", (e) => {
+                    if (e.target === overlay && overlay.id) closeModal(overlay.id);
+                });
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && openModalStack.length > 0) {
+                    closeModal(openModalStack[openModalStack.length - 1]);
+                }
             });
 
             document.getElementById("btn-start-qr-scan").onclick = () => QrScanner.start();
@@ -2823,7 +3293,10 @@
                     sendMessage();
                 }
             };
-            msgInput.oninput = () => MessageHandler.notifyTyping();
+            msgInput.oninput = () => {
+                autoResizeMsgInput();
+                MessageHandler.notifyTyping();
+            };
 
             document.getElementById("btn-attach").onclick = () => document.getElementById("hidden-file").click();
             document.getElementById("hidden-file").onchange = (e) => {
@@ -2839,20 +3312,26 @@
             document.getElementById("btn-cancel-rec").onclick = () => AudioManager.finish(true);
             document.getElementById("btn-send-rec").onclick = () => AudioManager.finish(false);
 
-            document.getElementById("btn-reconnect-peer").onclick = () => {
+            const triggerReconnect = () => {
                 if (!AppState.activeChat) return;
                 Toast.show("Reconectando", "Renegociando conexão P2P...", "info");
                 WebRTC.call(AppState.activeChat.key, true);
             };
+            document.getElementById("btn-reconnect-peer").onclick = triggerReconnect;
+            document.getElementById("btn-banner-reconnect").onclick = triggerReconnect;
 
             document.getElementById("btn-burn-chat").onclick = () => {
                 if (!AppState.activeChat) return;
-                if (window.confirm("Destruir todas as mensagens desta conversa nos dois aparelhos?")) {
-                    MessageHandler.clearChatHistory(AppState.activeChat.key, true, "Conversa destruída nos dois lados.");
-                }
+                document.getElementById("burn-peer-name").textContent = AppState.activeChat.nick || "este contato";
+                openModal("burn-modal");
+            };
+            document.getElementById("btn-confirm-burn").onclick = () => {
+                if (!AppState.activeChat) return;
+                MessageHandler.clearChatHistory(AppState.activeChat.key, true, "Conversa destruída nos dois lados.");
+                closeModal("burn-modal");
             };
 
-            window.addEventListener("beforeunload", () => {
+            window.addEventListener("beforeunload", (e) => {
                 QrScanner.stop();
                 AudioManager.cleanupStream();
                 if (AppState.myKey && isHttpOrigin && apiRelayAvailable && navigator.sendBeacon) {
@@ -2862,6 +3341,10 @@
                             new Blob([JSON.stringify({ action: "cleanup", key: AppState.myKey })], { type: "application/json" })
                         );
                     } catch (_) {}
+                }
+                if (AppState.myKey && AppState.chats.some(c => c.messages.length > 0)) {
+                    e.preventDefault();
+                    e.returnValue = "";
                 }
             });
 

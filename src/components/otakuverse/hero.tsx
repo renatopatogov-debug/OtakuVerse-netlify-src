@@ -161,7 +161,7 @@ function HeroCarousel({ items, nav }: { items: AniListMedia[]; nav: Nav }) {
                     loading={i === 0 ? "eager" : "lazy"}
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-950 via-violet-950 to-zinc-950" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-950 via-violet-950 to-zinc-950" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-black/15" />
                 <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-zinc-950/30 to-transparent" />
@@ -169,11 +169,11 @@ function HeroCarousel({ items, nav }: { items: AniListMedia[]; nav: Nav }) {
                 <div className="absolute inset-x-0 bottom-0 p-5 md:p-10">
                   <div className="max-w-2xl">
                     <div className="mb-2 flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/50 bg-amber-950/50 px-2.5 py-1 text-[11px] font-bold text-amber-300 backdrop-blur">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/50 bg-amber-950/50 px-2.5 py-1 text-xs font-bold text-amber-300 backdrop-blur">
                         <Flame className="h-3 w-3" /> #{i + 1} em alta hoje
                       </span>
                       {scoreLabel(m) ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-amber-400 backdrop-blur">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-amber-400 backdrop-blur">
                           <Star className="h-3 w-3" fill="currentColor" />
                           {scoreLabel(m)}
                         </span>
@@ -184,7 +184,10 @@ function HeroCarousel({ items, nav }: { items: AniListMedia[]; nav: Nav }) {
                     </h2>
                     <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-zinc-300 md:text-sm">
                       {m.seasonYear ? <span>{m.seasonYear}</span> : null}
-                      {m.episodes ? <span>• {m.episodes} eps</span> : null}
+                      {m.seasonYear && m.episodes ? (
+                        <span aria-hidden>•</span>
+                      ) : null}
+                      {m.episodes ? <span>{m.episodes} eps</span> : null}
                       {genresLabel(m).map((g) => (
                         <span
                           key={g}
@@ -202,7 +205,7 @@ function HeroCarousel({ items, nav }: { items: AniListMedia[]; nav: Nav }) {
                     <div className="mt-4 flex flex-wrap gap-2.5">
                       <button
                         onClick={() => openAnime(m, nav)}
-                        className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-fuchsia-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-fuchsia-950/50 transition-transform hover:scale-[1.04]"
+                        className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/50 transition-transform hover:scale-[1.04]"
                       >
                         <Play className="h-4 w-4" fill="currentColor" />
                         Assistir
@@ -234,7 +237,7 @@ function HeroCarousel({ items, nav }: { items: AniListMedia[]; nav: Nav }) {
                 className={cn(
                   "h-1.5 rounded-full transition-all",
                   i === idx
-                    ? "w-6 bg-fuchsia-400"
+                    ? "w-6 bg-brand-400"
                     : "w-3 bg-white/40 hover:bg-white/70",
                 )}
               />
@@ -273,11 +276,11 @@ function TrendingCard({
             className="h-full w-full"
           />
         </div>
-        <span className="absolute left-1.5 top-1.5 rounded bg-amber-500/95 px-1.5 py-0.5 text-[10px] font-black text-black">
+        <span className="absolute left-1.5 top-1.5 rounded bg-amber-500/95 px-1.5 py-0.5 text-xs font-black text-black">
           #{rank}
         </span>
         {media.averageScore ? (
-          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-amber-400 backdrop-blur">
+          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-xs font-bold text-amber-400 backdrop-blur">
             <Star className="h-2.5 w-2.5" fill="currentColor" />
             {(media.averageScore / 10).toFixed(1)}
           </span>
@@ -294,20 +297,20 @@ function TrendingCard({
 
 function StaticHero({ nav }: { nav: Nav }) {
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-fuchsia-950/60 via-violet-950/40 to-background px-6 py-10 md:px-12 md:py-14">
+    <section className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-brand-950/60 via-violet-950/40 to-background px-6 py-10 md:px-12 md:py-14">
       <div
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl"
         aria-hidden
       />
       <div className="relative max-w-2xl">
-        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-fuchsia-500/40 bg-fuchsia-950/50 px-3 py-1 text-xs font-medium text-fuchsia-300">
+        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-brand-500/40 bg-brand-950/50 px-3 py-1 text-xs font-medium text-brand-300">
           <Sparkles className="h-3.5 w-3.5" />
           MangaDex + Otakulogia + AniList
         </span>
         <h1 className="text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">
           Animes e Mangás,
           <br />
-          <span className="bg-gradient-to-r from-fuchsia-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-brand-400 via-violet-400 to-success-400 bg-clip-text text-transparent">
             num só lugar.
           </span>
         </h1>
@@ -318,14 +321,14 @@ function StaticHero({ nav }: { nav: Nav }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             onClick={() => nav.replaceAll({ t: "animes" })}
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-fuchsia-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-fuchsia-950/40 transition-transform hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/40 transition-transform hover:scale-[1.03]"
           >
             <Play className="h-4 w-4" />
             Explorar animes
           </button>
           <button
             onClick={() => nav.replaceAll({ t: "mangas" })}
-            className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-5 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-950/70"
+            className="inline-flex items-center gap-2 rounded-lg border border-success-500/50 bg-success-500/15 px-5 py-2.5 text-sm font-semibold text-success-ink transition-colors hover:bg-success-500/25"
           >
             <Clapperboard className="h-4 w-4" />
             Explorar mangás

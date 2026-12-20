@@ -158,7 +158,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
       </div>
 
       {/* Filtros */}
-      <div className="grid gap-3 sm:grid-cols-[1fr_200px_170px]">
+      <div className="grid gap-3 sm:grid-cols-[1fr_200px_190px]">
         <div className="relative">
           <input
             value={term}
@@ -167,7 +167,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
               if (e.target.value.trim()) setCategoryId("");
             }}
             placeholder="Buscar anime por nome..."
-            className="h-11 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-brand-500/70 focus:outline-none focus:ring-1 focus:ring-brand-500/70 sm:h-10"
+            className="h-11 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 sm:h-10"
             aria-label="Buscar anime por nome"
           />
           {debounced !== term.trim() && (
@@ -177,7 +177,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="h-10 rounded-lg border border-input bg-card/70 px-3 text-sm text-foreground focus:border-fuchsia-500/70 focus:outline-none"
+          className="h-10 w-full whitespace-nowrap rounded-lg border border-input bg-card/70 px-3 text-sm leading-none text-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
           aria-label="Filtrar por gênero"
         >
           <option value="">Todos os gêneros</option>
@@ -196,13 +196,18 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
               ? "Filtro de áudio disponível apenas por categoria ou lançamentos"
               : undefined
           }
-          className="h-10 rounded-lg border border-input bg-card/70 px-3 text-sm text-foreground focus:border-fuchsia-500/70 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-10 w-full whitespace-nowrap rounded-lg border border-input bg-card/70 px-3 text-sm leading-none text-foreground focus:border-brand-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:cursor-not-allowed disabled:opacity-50"
           aria-label="Filtrar por áudio"
         >
           <option value="">Dublado e legendado</option>
           <option value="DUB">Dublado</option>
           <option value="LEG">Legendado</option>
         </select>
+        {mode.kind === "search" ? (
+          <p className="text-xs text-muted-foreground sm:col-span-3">
+            Filtro de áudio disponível apenas por gênero ou lançamentos; na busca por nome aparecem todas as versões.
+          </p>
+        ) : null}
       </div>
 
       {/* Resultados */}
@@ -254,7 +259,7 @@ export function AnimeBrowser({ nav }: { nav: Nav }) {
               <button
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="inline-flex items-center gap-2 rounded-lg border border-fuchsia-500/40 bg-fuchsia-950/30 px-6 py-2.5 text-sm font-semibold text-fuchsia-300 transition-colors hover:bg-fuchsia-950/60 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg border border-brand-500/40 bg-brand-500/15 px-6 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-500/25 disabled:opacity-60"
               >
                 {loadingMore ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

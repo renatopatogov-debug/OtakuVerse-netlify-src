@@ -72,13 +72,13 @@ export function SeasonPicker({
               className={cn(
                 "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors",
                 i === seasonIdx
-                  ? "bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-950/40"
+                  ? "bg-brand-600 text-white shadow-lg shadow-brand-950/40"
                   : "border border-border text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
             >
               {s.name}
               {s.audioType ? (
-                <span className="ml-2 text-[10px] opacity-70">{s.audioType}</span>
+                <span className="ml-2 text-xs opacity-70">{s.audioType}</span>
               ) : null}
             </button>
           ))}
@@ -118,6 +118,7 @@ function EpisodeGroups({
 export function AnimeEpisodeList({
   episodes,
   seasonIdx,
+  seasonNumber = 1,
   inProgressIdx,
   playingEpId,
   anizip,
@@ -127,6 +128,7 @@ export function AnimeEpisodeList({
 }: {
   episodes: EpisodeInfo[];
   seasonIdx: number;
+  seasonNumber?: number;
   inProgressIdx: number;
   playingEpId: string | null;
   anizip: AniZipMapping | null;
@@ -134,6 +136,7 @@ export function AnimeEpisodeList({
   onSelectEpisode: (ep: EpisodeInfo) => void;
   showCompactAudioPref: boolean;
 }) {
+  const allowAnizip = seasonNumber <= 1;
   return (
     <section>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -160,9 +163,11 @@ export function AnimeEpisodeList({
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {episodes.slice(s, e).map((ep) => {
                 const n = epNumFromTitle(ep.title) ?? ep.episodeNumber ?? null;
-                const zipT = zipTitlePtBr(anizip, n);
+                const zipT = allowAnizip ? zipTitlePtBr(anizip, n) : null;
                 const thumb =
-                  ep.thumbnailLarge || zipEpisode(anizip, n)?.image || null;
+                  ep.thumbnailLarge ||
+                  (allowAnizip ? zipEpisode(anizip, n)?.image : null) ||
+                  null;
                 const entry = entryFor(ep.id);
                 const pct = entry ? watchPercent(entry) : null;
                 const watched = entry ? isWatched(entry) : false;
@@ -171,9 +176,9 @@ export function AnimeEpisodeList({
                     key={ep.id}
                     onClick={() => onSelectEpisode(ep)}
                     className={cn(
-                      "group flex gap-3 rounded-xl border p-2 text-left transition-all hover:border-fuchsia-500/60 hover:bg-secondary/50",
+                      "group flex gap-3 rounded-xl border p-2 text-left transition-all hover:border-brand-500/60 hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60",
                       playingEpId === ep.id
-                        ? "border-fuchsia-500/60 bg-secondary/50"
+                        ? "border-brand-500/60 bg-secondary/50"
                         : "border-border/60",
                     )}
                   >
@@ -190,23 +195,23 @@ export function AnimeEpisodeList({
                         <Play className="h-7 w-7 text-white" fill="white" />
                       </span>
                       {ep.isNew ? (
-                        <span className="absolute left-1 top-1 rounded bg-amber-500 px-1 text-[9px] font-bold text-black">
+                        <span className="absolute left-1 top-1 rounded bg-amber-500 px-1 text-xs font-bold text-black">
                           NOVO
                         </span>
                       ) : null}
                       {watched ? (
-                        <span className="absolute right-1 top-1 flex items-center gap-0.5 rounded bg-emerald-700/95 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute right-1 top-1 flex items-center gap-0.5 rounded bg-success-700/95 px-1.5 py-0.5 text-xs font-bold text-white">
                           <CheckCircle2 className="h-2.5 w-2.5" /> ASSISTIDO
                         </span>
                       ) : pct != null && pct > 0 ? (
-                        <span className="absolute right-1 top-1 rounded bg-fuchsia-600/95 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute right-1 top-1 rounded bg-brand-600/95 px-1.5 py-0.5 text-xs font-bold text-white">
                           {pct}%
                         </span>
                       ) : null}
                       {pct != null && pct > 0 && !watched ? (
                         <div className="absolute inset-x-0 bottom-0 h-1 bg-black/60">
                           <div
-                            className="h-full bg-gradient-to-r from-fuchsia-500 to-violet-400"
+                            className="h-full bg-gradient-to-r from-brand-500 to-violet-400"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -225,7 +230,7 @@ export function AnimeEpisodeList({
                         </p>
                       ) : null}
                       {ep.audioType ? (
-                        <p className="mt-1 text-[11px] uppercase tracking-wide text-muted-foreground">
+                        <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">
                           {ep.audioType}
                         </p>
                       ) : null}

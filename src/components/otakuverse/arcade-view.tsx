@@ -133,7 +133,7 @@ export function ArcadeView() {
               href={theaterItem.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg bg-fuchsia-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-fuchsia-500"
+              className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
             >
               Nova aba <ExternalLink className="h-3 w-3" />
             </a>
@@ -157,7 +157,7 @@ export function ArcadeView() {
       {/* Header da Seção */}
       <div className="mb-8 flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-600 to-violet-700 shadow-md shadow-fuchsia-950/40">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-violet-700 shadow-md shadow-brand-950/40">
             <Gamepad2 className="h-5 w-5 text-white" />
           </span>
           <span className="text-xs font-bold uppercase tracking-wider text-brand-ink">
@@ -179,11 +179,11 @@ export function ArcadeView() {
         {ARCADE_ITEMS.map((item) => (
           <div
             key={item.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-b from-card/90 to-card/50 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-fuchsia-500/50 hover:shadow-lg hover:shadow-fuchsia-950/25"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-b from-card/90 to-card/50 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-950/25"
           >
             <a
               href={item.url}
-              className="flex flex-1 flex-col gap-3 focus-visible:outline-none"
+              className="flex flex-1 flex-col gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
             >
               <div className="flex items-center justify-between">
                 <span className="text-4xl transition-transform duration-300 group-hover:scale-110">
@@ -191,7 +191,7 @@ export function ArcadeView() {
                 </span>
                 <span
                   className={cn(
-                    "rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider",
+                    "rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider",
                     item.badgeColor,
                   )}
                 >

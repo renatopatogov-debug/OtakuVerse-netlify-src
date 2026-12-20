@@ -156,6 +156,21 @@ export async function fetchSearchAnimes(
   return { total: data.searchAnimes.total, items: data.searchAnimes.items };
 }
 
+function fixMojibake(s: string): string {
+  if (!/[ÃÂ][\u0080-\u00BF]/.test(s)) return s;
+  try {
+    const bytes = Uint8Array.from(s, (ch) => {
+      const code = ch.charCodeAt(0);
+      if (code > 0xff) throw new Error("not latin1");
+      return code;
+    });
+    const decoded = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return decoded;
+  } catch {
+    return s;
+  }
+}
+
 export async function fetchCategories(): Promise<ListResult<CategoryItem>> {
   const data = await gql<{
     categories: { total: number; items: CategoryItem[] };
@@ -165,7 +180,13 @@ export async function fetchCategories(): Promise<ListResult<CategoryItem>> {
     }`,
     { input: { offset: 0, limit: 100 } },
   );
-  return { total: data.categories.total, items: data.categories.items };
+  return {
+    total: data.categories.total,
+    items: data.categories.items.map((c) => ({
+      ...c,
+      name: fixMojibake(c.name),
+    })),
+  };
 }
 
 export async function fetchAnimesByCategory(

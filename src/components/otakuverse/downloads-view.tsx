@@ -122,7 +122,7 @@ export function DownloadsView({ nav }: { nav: Nav }) {
           </p>
           <button
             onClick={() => nav.push({ t: "mangas" })}
-            className="min-h-11 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-600 sm:min-h-10"
+            className="min-h-11 rounded-lg bg-success-700 px-4 py-2 text-sm font-semibold text-white hover:bg-success-600 sm:min-h-10"
           >
             Explorar mangás
           </button>
@@ -189,7 +189,7 @@ export function DownloadsView({ nav }: { nav: Nav }) {
                           };
                           nav.push(item);
                         }}
-                        className="min-h-11 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-600 sm:min-h-9"
+                        className="min-h-11 rounded-lg bg-success-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-success-600 sm:min-h-9"
                       >
                         Ler
                       </button>

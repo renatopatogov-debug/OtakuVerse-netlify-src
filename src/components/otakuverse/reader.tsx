@@ -102,7 +102,7 @@ export function Reader({ item, nav }: { item: ReaderItem; nav: Nav }) {
   if (loading) {
     return (
       <div className="flex min-h-[45vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-success-500" />
       </div>
     );
   }
@@ -503,7 +503,7 @@ function ReaderSession({
             className={cn(
               "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition-colors",
               prefs.immersive
-                ? "border-emerald-500/60 bg-emerald-950/40 text-emerald-300"
+                ? "border-success-500/60 bg-success-500/15 text-success-ink"
                 : "border-border/70 bg-secondary/70 text-muted-foreground hover:text-foreground",
             )}
             title="Modo Imersivo (atalho H ou toque no centro da página)"
@@ -552,7 +552,7 @@ function ReaderSession({
       </div>
 
       {offlineNotice ? (
-        <p className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-2.5 text-center text-xs font-semibold text-emerald-300">
+        <p className="flex items-center justify-center gap-2 rounded-xl border border-success-500/40 bg-success-500/15 p-2.5 text-center text-xs font-semibold text-success-ink">
           <WifiOff className="h-3.5 w-3.5" />
           Sem internet — lendo do download salvo
         </p>
@@ -666,7 +666,7 @@ function ReaderSession({
               <ChevronLeft className="h-3.5 w-3.5" />
               {prefs.mode === "rtl" ? "Próx. pág." : "Pág. ant."}
             </button>
-            <span className="font-semibold tabular-nums text-emerald-300">
+            <span className="font-semibold tabular-nums text-success-300">
               Pág. {clampedPage} / {totalPages}
             </span>
             <button
@@ -685,7 +685,7 @@ function ReaderSession({
         <div className="flex justify-center pb-2">
           <button
             onClick={() => goRelative(-1)}
-            className="rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03]"
+            className="rounded-lg bg-gradient-to-r from-success-600 to-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03]"
           >
             Próximo capítulo →
           </button>
@@ -710,7 +710,7 @@ function ReaderSession({
             value={clampedPage}
             onChange={(e) => jumpToPage(Number(e.target.value))}
             aria-label="Ir para página do capítulo"
-            className="h-1.5 w-full cursor-pointer accent-emerald-500"
+            className="h-1.5 w-full cursor-pointer accent-success-500"
           />
           <span className="w-9 shrink-0 text-right font-semibold tabular-nums text-muted-foreground">
             {pct}%

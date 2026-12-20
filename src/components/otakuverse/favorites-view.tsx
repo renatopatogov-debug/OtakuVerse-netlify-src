@@ -34,10 +34,10 @@ function favTarget(f: FavEntry): StackItem | null {
 }
 
 const SOURCE_TAG: Record<string, { label: string; cls: string }> = {
-  otakulogia: { label: "Otakulogia", cls: "bg-fuchsia-600/90" },
-  sfhd: { label: "HLS · animesfhd", cls: "bg-sky-600/90" },
+  otakulogia: { label: "Otakulogia", cls: "bg-brand-600/90" },
+  sfhd: { label: "HLS · animesfhd", cls: "bg-info-600/90" },
   fallback: { label: "Fonte alternativa", cls: "bg-amber-600/90" },
-  manga: { label: "MangaDex", cls: "bg-emerald-600/90" },
+  manga: { label: "MangaDex", cls: "bg-success-600/90" },
 };
 
 function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
@@ -47,7 +47,7 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
 
   const cardBody = (
     <>
-      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-rose-500/60 group-hover:shadow-lg group-hover:shadow-rose-950/40">
+      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-love-500/60 group-hover:shadow-lg group-hover:shadow-love-950/40">
         <div className="aspect-[2/3] w-full">
           <Poster
             src={fav.posterUrl}
@@ -59,7 +59,7 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
         {tag ? (
           <span
             className={cn(
-              "absolute left-1.5 top-1.5 rounded px-1.5 py-0.5 text-[11px] font-bold text-white",
+              "absolute left-1.5 top-1.5 rounded px-1.5 py-0.5 text-xs font-bold text-white",
               tag.cls,
             )}
           >
@@ -69,12 +69,12 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
         {fav.audioMix ? (
           <div className="absolute right-1.5 top-1.5 flex gap-1">
             {fav.audioMix.toUpperCase().includes("DUB") ? (
-              <span className="rounded bg-fuchsia-600/95 px-1.5 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded bg-brand-600/95 px-1.5 py-0.5 text-xs font-bold text-white">
                 DUB
               </span>
             ) : null}
             {fav.audioMix.toUpperCase().includes("LEG") ? (
-              <span className="rounded bg-emerald-700/95 px-1.5 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded bg-success-700/95 px-1.5 py-0.5 text-xs font-bold text-white">
                 LEG
               </span>
             ) : null}
@@ -108,7 +108,7 @@ function FavCard({ fav, nav }: { fav: FavEntry; nav: Nav }) {
         <button
           type="button"
           onClick={() => toggle(fav)}
-          className="pointer-events-auto absolute bottom-1.5 right-1.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/90 opacity-95 transition-all before:absolute before:-inset-1.5 hover:bg-rose-950/95 hover:text-rose-200 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+          className="pointer-events-auto absolute bottom-1.5 right-1.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/90 opacity-95 transition-all before:absolute before:-inset-1.5 hover:bg-love-950/95 hover:text-love-200 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
           aria-label={`Remover ${fav.title} dos favoritos`}
           title="Remover dos favoritos"
         >
@@ -189,14 +189,14 @@ export function FavoritesView({
   return (
     <div className="space-y-8">
       {/* Cabeçalho + ferramentas Backup & Sync P2P */}
-      <section className="relative overflow-hidden rounded-2xl border border-rose-500/25 bg-gradient-to-br from-rose-500/10 via-card to-card p-6 dark:from-rose-950/40 md:p-8 animate-fade-up">
+      <section className="relative overflow-hidden rounded-2xl border border-love-500/25 bg-gradient-to-br from-love-500/10 via-card to-card p-6 dark:from-love-950/40 md:p-8 animate-fade-up">
         <div
-          className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-rose-500/10 blur-3xl"
+          className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-love-500/10 blur-3xl"
           aria-hidden
         />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-rose-700 shadow-lg shadow-rose-950/50">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-love-500 to-love-700 shadow-lg shadow-love-950/50">
               <Heart className="h-6 w-6 text-white" fill="currentColor" />
             </span>
             <div>
@@ -215,7 +215,7 @@ export function FavoritesView({
             <button
               type="button"
               onClick={() => setSyncOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-fuchsia-600 to-violet-600 px-3 py-2 text-xs font-bold text-white shadow transition-transform hover:scale-[1.02]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 px-3 py-2 text-xs font-bold text-white shadow transition-transform hover:scale-[1.02]"
             >
               <QrCode className="h-3.5 w-3.5" /> Sync QR / P2P
             </button>
@@ -251,7 +251,7 @@ export function FavoritesView({
           className={cn(
             "rounded-xl border px-4 py-2.5 text-xs font-medium",
             notice.ok
-              ? "border-emerald-500/50 bg-emerald-950/30 text-emerald-300"
+              ? "border-success-500/50 bg-success-500/15 text-success-ink"
               : "border-destructive/50 bg-destructive/10 text-destructive",
           )}
         >
@@ -264,7 +264,7 @@ export function FavoritesView({
           <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
             <Heart className="h-7 w-7 text-love-ink/75" />
             <span
-              className="absolute inset-0 animate-ping rounded-full bg-rose-500/10"
+              className="absolute inset-0 animate-ping rounded-full bg-love-500/10"
               aria-hidden
             />
           </span>

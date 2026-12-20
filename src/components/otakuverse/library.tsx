@@ -80,6 +80,9 @@ export function AudioPrefToggle({
       aria-label="Preferência de áudio (legendado ou dublado)"
     >
       <Volume2 className="mx-1 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+      <span className="hidden text-xs font-medium text-muted-foreground sm:inline">
+        Áudio:
+      </span>
       {(
         [
           { key: "leg", label: "Legendado", short: "LEG", cls: "bg-success-700 text-white" },
@@ -90,10 +93,10 @@ export function AudioPrefToggle({
           key={opt.key}
           onClick={() => setPref(pref === opt.key ? null : opt.key)}
           className={cn(
-            "rounded-full px-2.5 py-1 text-xs font-bold transition-all duration-200",
+            "rounded-full px-2.5 py-1 text-xs font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60",
             pref === opt.key
               ? `${opt.cls} shadow-md`
-              : "text-muted-foreground hover:text-foreground",
+              : "bg-secondary/60 text-foreground/80 hover:bg-secondary hover:text-foreground",
           )}
           aria-pressed={pref === opt.key}
           title={

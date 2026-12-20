@@ -48,6 +48,14 @@ import {
 
 /* ---------- Corpo enriquecido (recebe o detail já carregado) ---------- */
 
+/** Extrai o número da temporada do nome ("Temporada 2", "Season 3", "S2", "2ª Temporada"); 0 se não houver. */
+function parseSeasonNumber(name: string): number {
+  const m = name.match(
+    /(?:temporada|season|\btemp\.?)\s*(\d+)|\bs(\d+)\b|(\d+)[ªº]?\s*(?:temporada|season)/i,
+  );
+  return Number(m?.[1] || m?.[2] || m?.[3] || 0);
+}
+
 function AnimeDetailContent({
   detail,
   nav,
@@ -90,9 +98,27 @@ function AnimeDetailContent({
 
   const preferredSeasonIdx = useMemo(() => {
     if (epSeasonIdx >= 0) return epSeasonIdx;
-    if (!audioPref) return 0;
-    const idx = seasons.findIndex((s) => normalizeAudio(s.audioType) === audioPref);
-    return idx >= 0 ? idx : 0;
+    if (seasons.length === 0) return 0;
+    const candidates = audioPref
+      ? seasons
+          .map((s, idx) => ({ s, idx }))
+          .filter(({ s }) => normalizeAudio(s.audioType) === audioPref)
+      : seasons.map((s, idx) => ({ s, idx }));
+    const pool =
+      candidates.length > 0
+        ? candidates
+        : seasons.map((s, idx) => ({ s, idx }));
+    let bestIdx = pool[0].idx;
+    let bestNum = Number.POSITIVE_INFINITY;
+    for (const { s, idx } of pool) {
+      // Temporada sem número no nome conta como a 1ª.
+      const n = parseSeasonNumber(s.name) || 1;
+      if (n < bestNum) {
+        bestNum = n;
+        bestIdx = idx;
+      }
+    }
+    return bestIdx;
   }, [epSeasonIdx, audioPref, seasons]);
 
   const seasonIdx =
@@ -107,10 +133,7 @@ function AnimeDetailContent({
     if (!activeSeason) {
       return { seasonNumber: 1, effectiveAudioPref: seasonAud };
     }
-    const m = activeSeason.name.match(
-      /(?:temporada|season|\btemp\.?|\bs)\s*(\d+)|(\d+)[ªº]?\s*(?:temporada|season)/i,
-    );
-    const parsedNum = Number(m?.[1] || m?.[2] || 0);
+    const parsedNum = parseSeasonNumber(activeSeason.name);
     if (parsedNum > 0) {
       return { seasonNumber: parsedNum, effectiveAudioPref: seasonAud };
     }
@@ -336,7 +359,7 @@ function AnimeDetailContent({
               <span className="inline-flex items-center gap-1 rounded bg-warning-500/15 px-2 py-1 font-bold text-warning-ink">
                 <Star className="h-3.5 w-3.5" fill="currentColor" />
                 {(media.averageScore / 10).toFixed(1)}
-                <span className="text-[11px] font-medium text-muted-foreground">
+                <span className="text-xs font-medium text-muted-foreground">
                   AniList
                 </span>
               </span>
@@ -460,7 +483,7 @@ function AnimeDetailContent({
       ) : (
         <div className="flex items-center gap-3">
           <AudioPrefToggle compact />
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             preferência usada para escolher temporadas e a fonte HLS
           </span>
         </div>
@@ -470,6 +493,7 @@ function AnimeDetailContent({
       <AnimeEpisodeList
         episodes={episodes}
         seasonIdx={seasonIdx}
+        seasonNumber={seasonNumber}
         inProgressIdx={inProgressIdx}
         playingEpId={playing?.ep.id ?? null}
         anizip={anizip}
@@ -480,7 +504,7 @@ function AnimeDetailContent({
 
       {/* Fonte HLS alternativa (animesfhd) casada pelo MAL id — leg/dub */}
       {malId && sfhdPick ? (
-        <section className="rounded-2xl border border-sky-500/25 bg-sky-950/10 p-4 sm:p-5">
+        <section className="rounded-2xl border border-info-500/25 bg-info-950/10 p-4 sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <div className="h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-border/60">
@@ -495,11 +519,11 @@ function AnimeDetailContent({
                 <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
                   <Globe className="h-4 w-4 text-info-ink" />
                   Também em animesfhd.net
-                  <span className="rounded bg-info-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                  <span className="rounded bg-info-600 px-1.5 py-0.5 text-xs font-bold text-white">
                     HLS
                   </span>
                   {sfhdMatch.data && sfhdMatch.data.matches.length > 1 ? (
-                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                    <span className="rounded bg-secondary px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                       {sfhdMatch.data.matches.length} versões
                     </span>
                   ) : null}
@@ -568,11 +592,11 @@ function AnimeDetailContent({
                 <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
                   <Sparkles className="h-4 w-4 text-love-ink" />
                   Também disponível no Tomato
-                  <span className="rounded bg-love-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                  <span className="rounded bg-love-600 px-1.5 py-0.5 text-xs font-bold text-white">
                     1080p FHD
                   </span>
                   {tomatoPick.seasons.length > 1 ? (
-                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                    <span className="rounded bg-secondary px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                       {tomatoPick.seasons.length} temporadas/versões
                     </span>
                   ) : null}
@@ -597,7 +621,7 @@ function AnimeDetailContent({
                     scrollToPlayer();
                   }
                 }}
-                className="rounded-lg border border-rose-500/50 bg-rose-950/40 px-4 py-2 text-sm font-semibold text-rose-300 transition-colors hover:bg-rose-950/70"
+                className="rounded-lg border border-love-500/50 bg-love-500/15 px-4 py-2 text-sm font-semibold text-love-ink transition-colors hover:bg-love-500/25"
               >
                 Assistir no Tomato
               </button>
@@ -634,7 +658,7 @@ export function AnimeDetail({
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-fuchsia-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
       </div>
     );
   }

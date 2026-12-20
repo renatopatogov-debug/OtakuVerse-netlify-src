@@ -437,11 +437,11 @@ export function VideoOsdOverlay({
         <button
           type="button"
           onClick={onSkipClick}
-          className="absolute bottom-16 right-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-black/85 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-fuchsia-600/90 md:bottom-20"
+          className="absolute bottom-16 right-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-black/85 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-brand-600/90 md:bottom-20"
           title="Pular (atalho S)"
         >
           {skipAction.label}
-          <span className="rounded bg-white/15 px-1 text-[10px] font-bold">
+          <span className="rounded bg-white/15 px-1 text-xs font-bold">
             S
           </span>
           <SkipForward className="h-4 w-4" />
@@ -451,10 +451,10 @@ export function VideoOsdOverlay({
       {countdown != null && onNextNow ? (
         <div className="absolute bottom-14 right-3 z-30 flex items-center gap-2.5 rounded-xl border border-white/20 bg-black/85 px-3.5 py-2.5 text-white shadow-2xl backdrop-blur-md sm:bottom-16 sm:right-4">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-zinc-300">
+            <p className="text-xs font-medium text-zinc-300">
               {nextLabel ? `Próximo: ${nextLabel}` : "Próximo episódio"}
             </p>
-            <p className="text-xs font-bold text-fuchsia-300">
+            <p className="text-xs font-bold text-brand-300">
               Iniciando em {countdown}s…
             </p>
           </div>
@@ -464,7 +464,7 @@ export function VideoOsdOverlay({
               onCancelNext?.();
               onNextNow();
             }}
-            className="inline-flex items-center gap-1 rounded-lg bg-fuchsia-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-fuchsia-500"
+            className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-500"
           >
             <Play className="h-3 w-3" fill="currentColor" /> Ir agora
           </button>
@@ -522,9 +522,9 @@ export function VideoExtraBar({
             onClick={() => onRateChange(r)}
             aria-pressed={rate === r}
             className={cn(
-              "rounded-md px-2 py-0.5 text-[11px] font-bold transition-colors",
+              "rounded-md px-2 py-0.5 text-xs font-bold transition-colors",
               rate === r
-                ? "bg-fuchsia-600 text-white"
+                ? "bg-brand-600 text-white"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -539,9 +539,9 @@ export function VideoExtraBar({
           onClick={onTogglePiP}
           aria-pressed={pipActive}
           className={cn(
-            "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors",
+            "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
             pipActive
-              ? "border-fuchsia-500/60 bg-fuchsia-950/40 text-fuchsia-300"
+              ? "border-brand-500/60 bg-brand-500/15 text-brand-ink"
               : "border-border/70 bg-card/60 text-muted-foreground hover:text-foreground",
           )}
           title="Picture-in-Picture"
@@ -551,7 +551,7 @@ export function VideoExtraBar({
         </button>
       ) : null}
 
-      <span className="hidden text-[10px] text-muted-foreground/80 lg:inline">
+      <span className="hidden text-xs text-muted-foreground/80 lg:inline">
         Atalhos: Espaço/K · J/L ou ←/→ (±10s) · F (tela cheia) · M (mudo)
       </span>
 
@@ -562,9 +562,9 @@ export function VideoExtraBar({
             onClick={() => onAutoNextChange(!autoNext)}
             aria-pressed={autoNext}
             className={cn(
-              "rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors",
+              "rounded-lg border px-2 py-1 text-xs font-semibold transition-colors",
               autoNext
-                ? "border-emerald-500/50 bg-emerald-950/40 text-emerald-300"
+                ? "border-success-500/50 bg-success-500/15 text-success-ink"
                 : "border-border/70 bg-card/60 text-muted-foreground hover:text-foreground",
             )}
             title="Iniciar próximo episódio automaticamente após 5 segundos"
@@ -574,7 +574,7 @@ export function VideoExtraBar({
           <button
             type="button"
             onClick={onNextEpisode}
-            className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-fuchsia-600 to-violet-600 px-3 py-1 text-[11px] font-bold text-white shadow transition-transform hover:scale-[1.02]"
+            className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 px-3 py-1 text-xs font-bold text-white shadow transition-transform hover:scale-[1.02]"
           >
             {nextLabel ? `Próximo (${nextLabel})` : "Próximo EP"}
             <ChevronRight className="h-3.5 w-3.5" />

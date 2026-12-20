@@ -150,7 +150,10 @@ export async function fetchTrending(perPage = 8): Promise<AniListMedia[]> {
     }`,
     { perPage },
   );
-  return data.Page.media ?? [];
+  return (data.Page.media ?? []).map((m) => ({
+    ...m,
+    description: cleanDescription(m.description),
+  }));
 }
 
 /* ---------- Notas em lote (aliases) ---------- */

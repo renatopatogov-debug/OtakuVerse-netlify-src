@@ -463,12 +463,12 @@ export function OtakuVerseApp() {
           )}
         >
           <p className="text-xs font-semibold">
-            <span className="bg-gradient-to-r from-fuchsia-400 to-violet-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-400 to-violet-400 bg-clip-text text-transparent">
               OtakuVerse
             </span>{" "}
             — demo de integração anime + mangá
           </p>
-          <p className="max-w-xl text-[11px] leading-relaxed text-muted-foreground">
+          <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
             Projeto educacional que consome as APIs públicas do MangaDex
             (mangás), Otakulogia (animes e streaming), AniList (metadados e
             notas), ani.zip (títulos pt-BR) e AniSkip (pular abertura), com

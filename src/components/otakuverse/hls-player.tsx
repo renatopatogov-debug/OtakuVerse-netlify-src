@@ -367,7 +367,7 @@ export function HlsPlayer({
 
       {/* Fontes: troca manual + honestidade sobre direto/proxy */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Fonte:
         </span>
         {sources.map((s, i) => (
@@ -378,8 +378,8 @@ export function HlsPlayer({
             }}
             className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
               i === idx
-                ? "border-sky-500/70 bg-sky-950/50 text-sky-300"
-                : "border-border/60 bg-card/60 text-muted-foreground hover:border-sky-500/40 hover:text-sky-300"
+                ? "border-info-500/70 bg-info-950/50 text-info-300"
+                : "border-border/60 bg-card/60 text-muted-foreground hover:border-info-500/40 hover:text-info-300"
             }`}
             aria-label={`Trocar para ${s.label} (${s.provider})`}
           >
@@ -390,7 +390,7 @@ export function HlsPlayer({
             )}
             {s.label} · {s.provider}
             {s.direct ? (
-              <span className="text-[11px] font-semibold uppercase text-success-ink">
+              <span className="text-xs font-semibold uppercase text-success-ink">
                 direto
               </span>
             ) : null}

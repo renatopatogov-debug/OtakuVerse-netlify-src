@@ -654,7 +654,7 @@ export function LibrarySyncDialog({
             className={cn(
               "min-h-10 rounded-lg py-2 text-xs font-semibold transition-colors",
               tab === "receive"
-                ? "bg-emerald-700 text-white"
+                ? "bg-success-700 text-white"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -668,18 +668,18 @@ export function LibrarySyncDialog({
               <button
                 type="button"
                 onClick={startSender}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-violet-600 py-3 text-sm font-bold text-white shadow hover:opacity-95"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 py-3 text-sm font-bold text-white shadow hover:opacity-95"
               >
                 <QrCode className="h-4 w-4" /> Gerar QR Code e Código Rápido
               </button>
             ) : phase.state === "waiting-peer" ? (
               <div className="space-y-3 text-center">
-                <div className="flex items-center justify-between rounded-xl border border-fuchsia-500/40 bg-fuchsia-950/20 px-4 py-2.5 text-left">
+                <div className="flex items-center justify-between rounded-xl border border-brand-500/40 bg-brand-950/20 px-4 py-2.5 text-left">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Código rápido (6 dígitos)
                     </p>
-                    <p className="font-mono text-xl font-extrabold tracking-widest text-fuchsia-300">
+                    <p className="font-mono text-xl font-extrabold tracking-widest text-brand-300">
                       {formatCode(phase.code)}
                     </p>
                   </div>
@@ -697,7 +697,7 @@ export function LibrarySyncDialog({
                     className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
                   >
                     {copiedCode ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 text-success-400" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )}
@@ -754,7 +754,7 @@ export function LibrarySyncDialog({
                   className={cn(
                     "min-h-9 rounded px-3 py-1.5 text-xs font-semibold",
                     mergeMode === "merge"
-                      ? "bg-emerald-700 text-white"
+                      ? "bg-success-700 text-white"
                       : "text-muted-foreground",
                   )}
                 >
@@ -766,7 +766,7 @@ export function LibrarySyncDialog({
                   className={cn(
                     "min-h-9 rounded px-3 py-1.5 text-xs font-semibold",
                     mergeMode === "replace"
-                      ? "bg-rose-600 text-white"
+                      ? "bg-love-600 text-white"
                       : "text-muted-foreground",
                   )}
                 >
@@ -817,7 +817,7 @@ export function LibrarySyncDialog({
                 type="button"
                 onClick={() => startReceiver(manualInput)}
                 disabled={!manualInput.trim()}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 text-xs font-bold text-white hover:bg-emerald-600 disabled:opacity-50 sm:min-h-10"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-success-700 px-3.5 text-xs font-bold text-white hover:bg-success-600 disabled:opacity-50 sm:min-h-10"
               >
                 <Send className="h-3.5 w-3.5" /> Conectar
               </button>

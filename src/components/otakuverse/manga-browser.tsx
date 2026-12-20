@@ -154,7 +154,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder="Buscar mangá por nome (via MangaDex)..."
-            className="h-11 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-success-500/70 focus:outline-none focus:ring-1 focus:ring-success-500/70 sm:h-10"
+            className="h-11 w-full rounded-lg border border-input bg-card/70 px-3 text-sm placeholder:text-muted-foreground focus:border-success-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 sm:h-10"
             aria-label="Buscar mangá por nome"
           />
           {debounced !== term.trim() && (
@@ -168,7 +168,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
             value={status}
             onChange={(e) => setStatus(e.target.value)}
             aria-label="Filtrar por status"
-            className="h-10 rounded-lg border border-input bg-card/80 px-2.5 text-xs font-medium text-foreground focus:border-emerald-500/70 focus:outline-none"
+            className="h-9 rounded-lg border border-input bg-card/80 px-2.5 text-xs font-medium leading-tight text-foreground focus:border-success-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 sm:h-10"
           >
             {STATUS_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -181,7 +181,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
             value={demographic}
             onChange={(e) => setDemographic(e.target.value)}
             aria-label="Filtrar por demografia"
-            className="h-10 rounded-lg border border-input bg-card/80 px-2.5 text-xs font-medium text-foreground focus:border-emerald-500/70 focus:outline-none"
+            className="h-9 rounded-lg border border-input bg-card/80 px-2.5 text-xs font-medium leading-tight text-foreground focus:border-success-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 sm:h-10"
           >
             {DEMOGRAPHIC_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -194,7 +194,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             aria-label="Ordenar mangás"
-            className="h-10 rounded-lg border border-input bg-card/80 px-2.5 text-xs font-medium text-foreground focus:border-emerald-500/70 focus:outline-none"
+            className="h-9 rounded-lg border border-input bg-card/80 px-2.5 text-xs font-medium leading-tight text-foreground focus:border-success-500/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-success-500/60 sm:h-10"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -211,7 +211,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
                 setDemographic("");
                 setSort("");
               }}
-              className="inline-flex h-10 items-center gap-1 rounded-lg border border-border/70 bg-secondary/70 px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex h-9 items-center gap-1 rounded-lg border border-border/70 bg-secondary/70 px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:h-10"
             >
               <X className="h-3.5 w-3.5" /> Limpar
             </button>
@@ -251,7 +251,7 @@ export function MangaBrowser({ nav }: { nav: Nav }) {
               <button
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-6 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-950/60 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg border border-success-500/40 bg-success-500/15 px-6 py-2.5 text-sm font-semibold text-success-ink transition-colors hover:bg-success-500/25 disabled:opacity-60"
               >
                 {loadingMore ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

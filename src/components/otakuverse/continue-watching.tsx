@@ -84,7 +84,7 @@ function ContinueCard({
         aria-label={`Continuar ${entry.title}${entry.episodeNumber != null ? (isManga ? `, capítulo ${entry.episodeNumber}` : `, episódio ${entry.episodeNumber}`) : ""}`}
       >
         {/* Capa 16:9 */}
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-fuchsia-500/60 group-hover:shadow-lg group-hover:shadow-fuchsia-950/40">
+        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand-500/60 group-hover:shadow-lg group-hover:shadow-brand-950/40">
           {thumbSrc ? (
             <img
               src={thumbSrc}
@@ -109,7 +109,7 @@ function ContinueCard({
               />
             </>
           ) : (
-            <div className="flex h-full items-center justify-center bg-gradient-to-br from-zinc-800 via-zinc-900 to-fuchsia-950 text-zinc-600">
+            <div className="flex h-full items-center justify-center bg-gradient-to-br from-zinc-800 via-zinc-900 to-brand-950 text-zinc-600">
               {isManga ? <BookOpen className="h-8 w-8" /> : <Play className="h-8 w-8" />}
             </div>
           )}
@@ -118,8 +118,8 @@ function ContinueCard({
           <div className="absolute left-1.5 top-1.5 flex items-center gap-1">
             <span
               className={cn(
-                "rounded px-1.5 py-0.5 text-[11px] font-bold text-white",
-                isManga ? "bg-emerald-700/95" : "bg-black/80",
+                "rounded px-1.5 py-0.5 text-xs font-bold text-white",
+                isManga ? "bg-success-700/95" : "bg-black/80",
               )}
             >
               {isManga ? `CAP ${entry.episodeNumber ?? "?"}` : `EP ${entry.episodeNumber ?? "?"}`}
@@ -127,8 +127,8 @@ function ContinueCard({
             {!isManga && entry.audio ? (
               <span
                 className={cn(
-                  "rounded px-1.5 py-0.5 text-[11px] font-bold text-white",
-                  entry.audio === "dublado" ? "bg-fuchsia-600/95" : "bg-emerald-700/95",
+                  "rounded px-1.5 py-0.5 text-xs font-bold text-white",
+                  entry.audio === "dublado" ? "bg-brand-600/95" : "bg-success-700/95",
                 )}
               >
                 {entry.audio === "dublado" ? "DUB" : "LEG"}
@@ -147,7 +147,7 @@ function ContinueCard({
           {pct != null ? (
             <div className="absolute inset-x-0 bottom-0 h-1.5 bg-black/60">
               <div
-                className="h-full bg-gradient-to-r from-fuchsia-500 to-violet-400 progress-glow"
+                className="h-full bg-gradient-to-r from-brand-500 to-violet-400 progress-glow"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -176,7 +176,7 @@ function ContinueCard({
       <button
         type="button"
         onClick={() => remove(entry.key)}
-        className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/90 opacity-95 transition-all before:absolute before:-inset-1.5 hover:bg-rose-950/95 hover:text-rose-200 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+        className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/90 opacity-95 transition-all before:absolute before:-inset-1.5 hover:bg-love-950/95 hover:text-love-200 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
         aria-label={`Remover ${entry.title} do histórico`}
         title="Remover do histórico"
       >

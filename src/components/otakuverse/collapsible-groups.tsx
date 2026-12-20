@@ -45,7 +45,7 @@ export function RangeAccordion({
               className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/50"
             >
               <span className="text-sm font-semibold">{labelFor(start, end)}</span>
-              <span className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
+              <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
                 {end - start} {unit}
                 <ChevronDown
                   className={cn(

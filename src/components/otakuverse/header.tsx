@@ -408,7 +408,7 @@ export function Header({
                   <X className="h-4 w-4" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-border/80 bg-secondary/70 px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground lg:inline">
+                <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-border/80 bg-secondary/70 px-1.5 py-0.5 text-xs font-semibold text-muted-foreground lg:inline">
                   Ctrl K
                 </kbd>
               )}
@@ -659,7 +659,7 @@ export function Header({
             >
               <DownloadIcon className="h-5 w-5" />
               {dls.length > 0 ? (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-700 px-1 text-[10px] font-bold text-white shadow">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-700 px-1 text-xs font-bold text-white shadow">
                   {dls.length > 99 ? "99+" : dls.length}
                 </span>
               ) : null}
@@ -687,7 +687,7 @@ export function Header({
                 fill={favs.length > 0 ? "currentColor" : "none"}
               />
               {favs.length > 0 ? (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-love-600 px-1 text-[10px] font-bold text-white shadow">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-love-600 px-1 text-xs font-bold text-white shadow">
                   {favs.length > 99 ? "99+" : favs.length}
                 </span>
               ) : null}
@@ -709,7 +709,7 @@ export function Header({
               onClick={() => onNavigate(tab.item)}
               aria-current={active === tab.key ? "page" : undefined}
               className={cn(
-                "relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold transition-colors",
+                "relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-semibold transition-colors",
                 active === tab.key
                   ? "text-brand-ink"
                   : "text-muted-foreground hover:text-foreground",
@@ -728,7 +728,7 @@ export function Header({
               )}
               <span>{tab.label}</span>
               {tab.key === "downloads" && dls.length > 0 ? (
-                <span className="absolute right-[22%] top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-700 px-1 text-[10px] font-bold text-white">
+                <span className="absolute right-[22%] top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-success-700 px-1 text-xs font-bold text-white">
                   {dls.length > 9 ? "9+" : dls.length}
                 </span>
               ) : null}

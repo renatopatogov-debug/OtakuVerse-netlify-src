@@ -241,7 +241,7 @@ export function SfhdDetail({
   if (loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-sky-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-info-500" />
       </div>
     );
   }
@@ -313,7 +313,7 @@ export function SfhdDetail({
         descriptionLimit={400}
         eyebrow={
           <>
-            <span className="rounded bg-info-700 px-1.5 py-0.5 text-[11px] font-bold text-white">
+            <span className="rounded bg-info-700 px-1.5 py-0.5 text-xs font-bold text-white">
               FONTE HLS
             </span>
             <span className="text-xs text-muted-foreground">animesfhd.net</span>
@@ -352,7 +352,7 @@ export function SfhdDetail({
         }
       >
             {data.malId ? (
-              <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
+              <p className="flex items-center gap-1 text-xs text-muted-foreground">
                 <BookMarked className="h-3 w-3" />
                 MAL id {data.malId} · casamento automático com AniList/ani.zip
               </p>
@@ -405,17 +405,17 @@ export function SfhdDetail({
               Episódio {selected.number}
               {selected.title ? ` — ${selected.title}` : ""}
             </h2>
-            <span className="flex items-center gap-1 rounded bg-black/80 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
+            <span className="flex items-center gap-1 rounded bg-black/80 px-2 py-0.5 text-xs font-semibold text-success-400">
               <Star className="h-3 w-3" fill="currentColor" /> HLS
             </span>
             {(() => {
               const p = progressByEp.get(selected.id);
               return p && p.pct > 0 && !p.watched ? (
-                <span className="rounded bg-fuchsia-600/95 px-2 py-0.5 text-[11px] font-bold text-white">
+                <span className="rounded bg-brand-600/95 px-2 py-0.5 text-xs font-bold text-white">
                   {p.pct}% assistido
                 </span>
               ) : p?.watched ? (
-                <span className="flex items-center gap-1 rounded bg-emerald-700/95 px-2 py-0.5 text-[11px] font-bold text-white">
+                <span className="flex items-center gap-1 rounded bg-success-700/95 px-2 py-0.5 text-xs font-bold text-white">
                   <CheckCircle2 className="h-3 w-3" /> ASSISTIDO
                 </span>
               ) : null;
@@ -446,7 +446,7 @@ export function SfhdDetail({
               )
             }
           />
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             Fonte animesfhd.net — quando disponível, o vídeo toca direto da CDN
             (HLS) sem passar por proxy. Os players AniStream/AniTube do site
             ficam instáveis às vezes; use os botões de fonte abaixo do player
@@ -473,7 +473,7 @@ export function SfhdDetail({
             {data.episodes.length > visible ? (
               <button
                 onClick={() => setVisible((v) => v + EP_CHUNK)}
-                className="rounded-lg border border-sky-500/40 bg-sky-950/30 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-950/60"
+                className="rounded-lg border border-info-500/40 bg-info-500/15 px-3 py-1.5 text-xs font-semibold text-info-ink hover:bg-info-500/25"
               >
                 Mostrar mais ({data.episodes.length - visible} restantes)
               </button>
@@ -488,8 +488,8 @@ export function SfhdDetail({
                   onClick={() => selectSfhdEp(e)}
                   className={`flex items-center gap-3 rounded-xl border p-2.5 text-left transition-colors ${
                     selected?.id === e.id
-                      ? "border-sky-500/70 bg-sky-950/40"
-                      : "border-border/60 bg-card/60 hover:border-sky-500/40 hover:bg-secondary/60"
+                      ? "border-info-500/70 bg-info-500/15"
+                      : "border-border/60 bg-card/60 hover:border-info-500/40 hover:bg-secondary/60"
                   }`}
                   aria-label={`Assistir episódio ${e.number}${e.title ? ` — ${e.title}` : ""}`}
                 >
@@ -502,14 +502,14 @@ export function SfhdDetail({
                         className="h-10 w-16 rounded-md object-cover"
                       />
                       {p?.watched ? (
-                        <span className="absolute -right-1 -top-1 rounded-full bg-emerald-700 text-white">
+                        <span className="absolute -right-1 -top-1 rounded-full bg-success-700 text-white">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                         </span>
                       ) : null}
                       {p && !p.watched && p.pct > 0 ? (
                         <span className="absolute inset-x-0 bottom-0 h-1 rounded-b-md bg-black/70">
                           <span
-                            className="block h-full rounded-b-md bg-gradient-to-r from-fuchsia-500 to-violet-400"
+                            className="block h-full rounded-b-md bg-gradient-to-r from-brand-500 to-violet-400"
                             style={{ width: `${p.pct}%` }}
                           />
                         </span>
@@ -529,11 +529,11 @@ export function SfhdDetail({
                     </span>
                   </span>
                   {p?.watched ? (
-                    <span className="shrink-0 text-[11px] font-bold uppercase text-success-ink">
+                    <span className="shrink-0 text-xs font-bold uppercase text-success-ink">
                       visto
                     </span>
                   ) : p && !p.watched && p.pct > 0 ? (
-                    <span className="shrink-0 text-[11px] font-bold text-brand-ink">
+                    <span className="shrink-0 text-xs font-bold text-brand-ink">
                       {p.pct}%
                     </span>
                   ) : null}

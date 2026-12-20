@@ -81,7 +81,7 @@ export function Poster({
           setImgState({ source: src, override: null, failed: true });
         }
       }}
-      className={cn("object-cover", className)}
+      className={cn("block object-cover", className)}
     />
   );
 }
@@ -94,12 +94,12 @@ export function AudioBadges({ audioMix }: { audioMix?: string | null }) {
   return (
     <div className="flex gap-1">
       {parts.includes("DUB") && (
-        <span className="rounded bg-brand-600/95 px-1.5 py-0.5 text-[11px] font-bold text-white">
+        <span className="rounded bg-brand-600/95 px-1.5 py-0.5 text-xs font-bold text-white">
           DUB
         </span>
       )}
       {parts.includes("LEG") && (
-        <span className="rounded bg-success-700/95 px-1.5 py-0.5 text-[11px] font-bold text-white">
+        <span className="rounded bg-success-700/95 px-1.5 py-0.5 text-xs font-bold text-white">
           LEG
         </span>
       )}
@@ -117,7 +117,7 @@ const STATUS_PT: Record<string, string> = {
 export function StatusBadge({ status }: { status?: string | null }) {
   if (!status) return null;
   return (
-    <span className="rounded bg-secondary/95 px-1.5 py-0.5 text-[11px] font-medium text-secondary-foreground">
+    <span className="rounded bg-secondary/95 px-1.5 py-0.5 text-xs font-medium text-secondary-foreground">
       {STATUS_PT[status] ?? status}
     </span>
   );
@@ -151,24 +151,26 @@ export function AnimeCard({
       aria-label={`Ver ${anime.name}`}
     >
       <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand-500/60 group-hover:shadow-lg group-hover:shadow-brand-950/40">
-        <div className="aspect-[2/3] w-full">
+        <div className="relative aspect-[2/3] w-full overflow-hidden">
           <Poster
             src={anime.posterUrl}
             alt={anime.name}
             icon="anime"
-            className="h-full w-full"
+            className="absolute inset-0 h-full w-full"
           />
         </div>
-        {anime.hasNewEpisode && (
-          <span className="absolute left-1.5 top-1.5 animate-pulse rounded bg-warning-500 px-1.5 py-0.5 text-[11px] font-bold text-black">
-            NOVO EP
-          </span>
-        )}
-        <div className="absolute right-1.5 top-1.5">
+        <div className="pointer-events-none absolute inset-x-1.5 top-1.5 flex flex-wrap items-start justify-between gap-1">
+          {anime.hasNewEpisode ? (
+            <span className="animate-pulse rounded bg-warning-500 px-1.5 py-0.5 text-xs font-bold leading-tight text-black sm:text-xs">
+              NOVO EP
+            </span>
+          ) : (
+            <span />
+          )}
           <AudioBadges audioMix={anime.audioMix} />
         </div>
         {score ? (
-          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 text-[11px] font-bold text-warning-400">
+          <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 text-xs font-bold text-warning-400">
             <Star className="h-3 w-3" fill="currentColor" />
             {(score / 10).toFixed(1)}
           </span>
@@ -208,12 +210,12 @@ export function MangaCard({
       aria-label={`Ver ${manga.title}`}
     >
       <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-success-500/60 group-hover:shadow-lg group-hover:shadow-success-950/40">
-        <div className="aspect-[2/3] w-full">
+        <div className="relative aspect-[2/3] w-full overflow-hidden">
           <Poster
             src={manga.coverUrl}
             alt={manga.title}
             icon="manga"
-            className="h-full w-full"
+            className="absolute inset-0 h-full w-full"
           />
         </div>
         <div className="absolute left-1.5 top-1.5">
